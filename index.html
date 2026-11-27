@@ -1,7 +1,4 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
+<!DOCTYPE html<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -3031,13 +3028,13 @@ const SUPABASE_CFG_KEY = 'strannik_mirov_supabase_cfg_v1';
 const SUPABASE_SESSION_KEY = 'strannik_mirov_supabase_session_v1';
 const LAST_BACKUP_KEY = 'strannik_mirov_last_backup_v1';
 const BACKUP_SNOOZE_KEY = 'strannik_mirov_backup_snooze_v1';
-const APP_VERSION = 'v28';
+const APP_VERSION = 'v29';
 const COMBAT_STORAGE_KEY = 'strannik_mirov_combat_v1';
 const STAT_KEYS = ['str','dex','int','cha','stealth','aim'];
 const AUTO_COMBAT_KEYS = ['defense','initiative','meleeAttack','rangedAttack','magicAttack'];
 
 const DEFAULT_SUPABASE_URL = 'https://qmvsdclencabuqtfywpf.supabase.co';
-const DEFAULT_SUPABASE_ANON_KEY = '';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_C3pgJz5x82uYpgnFAzfjbw_IOPn5YIl';
 
 function loadChars(){
   try{
@@ -6586,6 +6583,14 @@ function updateCloudStatusUI(state, customText){
   }
 }
 
+function isEditingSheetField(){
+  const ae = document.activeElement;
+  if(!ae) return false;
+  const tag = ae.tagName;
+  if(tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') return false;
+  return Boolean(ae.closest('#view-sheet'));
+}
+
 function scheduleCloudSync(){
   const session = getSavedSession();
   if(!session || !session.user) return;
@@ -6593,7 +6598,7 @@ function scheduleCloudSync(){
   updateCloudStatusUI('syncing', 'Ожидание сохранения...');
   cloudSyncTimer = setTimeout(()=>{
     syncWithCloud({ silent: true });
-  }, 1200);
+  }, 2500);
 }
 
 function ensureSafetyBackup(){
@@ -6666,6 +6671,8 @@ async function syncWithCloud(opts = {}){
     let unmigratedLocalCount = 0;
     let newlyDetectedConflicts = 0;
     let staffUpdatedCount = 0;
+    let cloudUpdatedCurrent = false;
+    const sentTimestamps = new Map();
 
     characters.forEach(localChar => {
       const cid = localChar.id;
@@ -6706,6 +6713,10 @@ async function syncWithCloud(opts = {}){
           : (cloudTime > localTime + 500 || cloudModifiedByStaff);
 
         if(!localChar._dirty){
+          const cloudChanged = comparableCharSignature(localChar) !== comparableCharSignature(cloudData);
+          if(cloudChanged && cid === currentCharId){
+            cloudUpdatedCurrent = true;
+          }
           if(cloudTime > baseCloudTime + 500 && cloudModifiedByStaff){
             staffUpdatedCount++;
           }
@@ -6765,6 +6776,11 @@ async function syncWithCloud(opts = {}){
     });
 
     if(toUpsert.length > 0){
+      toUpsert.forEach(u => {
+        const curItem = mergedMap.get(u.client_id);
+        sentTimestamps.set(u.client_id, curItem ? (Number(curItem.updatedAt) || 0) : 0);
+      });
+
       const upRes = await sbFetch('/rest/v1/characters?on_conflict=user_id,client_id', {
         method: 'POST',
         headers: { 'Prefer': 'resolution=merge-duplicates,return=representation' },
@@ -6774,22 +6790,38 @@ async function syncWithCloud(opts = {}){
 
       let savedRows = [];
       try{ savedRows = await upRes.json(); }catch(e){ savedRows = []; }
+      let needsFollowUpSync = false;
+
       savedRows.forEach(sRow => {
         if(sRow && sRow.client_id && mergedMap.has(sRow.client_id)){
           const item = mergedMap.get(sRow.client_id);
+          const sentAt = sentTimestamps.get(sRow.client_id) || 0;
           const srvTime = (sRow.data && Number(sRow.data.updatedAt)) || Date.parse(sRow.updated_at) || item.updatedAt;
-          item.updatedAt = srvTime;
           item._baseCloudUpdatedAt = srvTime;
-          item._dirty = false;
+          if((Number(item.updatedAt) || 0) > sentAt){
+            // Пользователь продолжал печатать во время запроса — не сбрасываем _dirty
+            needsFollowUpSync = true;
+          } else {
+            item.updatedAt = srvTime;
+            item._dirty = false;
+          }
         }
       });
       toUpsert.forEach(u => {
         const item = mergedMap.get(u.client_id);
+        const sentAt = sentTimestamps.get(u.client_id) || 0;
         if(item && item._dirty){
-          item._dirty = false;
-          item._baseCloudUpdatedAt = Number(item.updatedAt) || Date.now();
+          if((Number(item.updatedAt) || 0) > sentAt){
+            needsFollowUpSync = true;
+          } else {
+            item._dirty = false;
+            item._baseCloudUpdatedAt = Number(item.updatedAt) || Date.now();
+          }
         }
       });
+      if(needsFollowUpSync){
+        scheduleCloudSync();
+      }
     }
 
     saveSyncConflicts(conflictsMap);
@@ -6798,8 +6830,11 @@ async function syncWithCloud(opts = {}){
 
     if(currentCharId){
       const stillExists = getChar();
-      if(stillExists) renderSheet();
-      else backToList();
+      if(!stillExists){
+        backToList();
+      } else if(cloudUpdatedCurrent && !isEditingSheetField()){
+        renderSheet();
+      }
     } else {
       renderCharList();
     }

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'strannik-mirov-v28';
+const CACHE_NAME = 'strannik-mirov-v29';
 const ASSETS = [
   './',
   './index.html',
