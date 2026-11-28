@@ -1,4 +1,7 @@
-<!DOCTYPE html<meta charset="UTF-8">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#09090b">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2448,6 +2451,140 @@ input, textarea, select{ max-width:100%; }
   border-color: rgba(41,179,122,0.45);
   color: #5ce6ae;
 }
+/* ---------- Прокачка способностей v1.4 (Патч 6) ---------- */
+.ab-slots-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ab-slot-box{
+  background: var(--card-sub);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 9px 6px;
+  text-align: center;
+  min-width: 0;
+}
+.ab-slot-box.is-over{
+  border-color: rgba(229,72,77,0.55);
+  background: rgba(229,72,77,0.08);
+}
+.ab-slot-label{
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  color: var(--ink-2);
+  margin-bottom: 4px;
+}
+.ab-slot-val{
+  font-size: 19px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.ab-slot-box.is-over .ab-slot-val{
+  color: #ff8589;
+}
+.ab-filter-row{
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  margin-bottom: 10px;
+  padding-bottom: 2px;
+}
+.ab-filter-chip{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.ab-filter-chip.active{
+  background: #ffffff;
+  color: #09090b;
+  border-color: #ffffff;
+}
+.ab-tier-badge{
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  padding: 1px 6px;
+  border-radius: 6px;
+  margin-right: 5px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  vertical-align: middle;
+}
+.ab-tier-badge.is-minor{
+  color: #a1a1aa;
+  border-color: #52525b;
+}
+.ab-tier-badge.is-story{
+  color: #fde047;
+  border-color: rgba(234,179,8,0.5);
+  background: rgba(234,179,8,0.1);
+}
+.ab-tier-badge.is-over{
+  color: #ff8589;
+  border-color: rgba(229,72,77,0.55);
+  background: var(--hp-soft);
+}
+.ab-mana-btn{
+  background: rgba(59,130,246,0.16);
+  border: 1px solid rgba(59,130,246,0.45);
+  color: #93c5fd;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font-size: 11px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.ab-mana-btn:active{
+  background: #3b82f6;
+  color: #ffffff;
+  transform: scale(0.94);
+}
+.ab-dc-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 11.5px;
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+.ab-dc-pill strong{
+  color: var(--ink);
+}
+.lib-class-filter-wrap{
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+.lib-class-filter-wrap select{
+  width: 100%;
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 13px;
+}
 </style>
 </head>
 <body>
@@ -2953,6 +3090,9 @@ input, textarea, select{ max-width:100%; }
       <button type="button" class="lib-cat-tab" data-lib-cat="ability">Способности</button>
       <button type="button" class="lib-cat-tab" data-lib-cat="enemy">Враги</button>
     </div>
+    <div class="lib-class-filter-wrap" id="libClassFilterWrap" style="display:none;">
+      <select id="libClassFilterSelect"></select>
+    </div>
 
     <div class="inv-search-wrap" style="margin-bottom:8px; flex-shrink:0;">
       <input type="text" class="inv-search-input" id="libSearchInput" placeholder="Поиск по названию...">
@@ -3028,13 +3168,23 @@ const SUPABASE_CFG_KEY = 'strannik_mirov_supabase_cfg_v1';
 const SUPABASE_SESSION_KEY = 'strannik_mirov_supabase_session_v1';
 const LAST_BACKUP_KEY = 'strannik_mirov_last_backup_v1';
 const BACKUP_SNOOZE_KEY = 'strannik_mirov_backup_snooze_v1';
-const APP_VERSION = 'v29';
+const APP_VERSION = 'v31';
+const BASE_CLASSES_V14 = [
+  { name: 'Воин', stat: 'str' },
+  { name: 'Варвар', stat: 'str' },
+  { name: 'Плут', stat: 'dex' },
+  { name: 'Следопыт', stat: 'aim' },
+  { name: 'Маг', stat: 'int' },
+  { name: 'Жрец', stat: 'cha' },
+  { name: 'Паладин', stat: 'cha' },
+  { name: 'Бард', stat: 'cha' }
+];
 const COMBAT_STORAGE_KEY = 'strannik_mirov_combat_v1';
 const STAT_KEYS = ['str','dex','int','cha','stealth','aim'];
 const AUTO_COMBAT_KEYS = ['defense','initiative','meleeAttack','rangedAttack','magicAttack'];
 
 const DEFAULT_SUPABASE_URL = 'https://qmvsdclencabuqtfywpf.supabase.co';
-const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_C3pgJz5x82uYpgnFAzfjbw_IOPn5YIl';
+const DEFAULT_SUPABASE_ANON_KEY = '';
 
 function loadChars(){
   try{
@@ -3158,6 +3308,15 @@ function migrateChar(c){
   c.detailedAbilities.forEach(a=>{
     if(a.effect === undefined) a.effect = '';
     if(a.notes === undefined) a.notes = '';
+    if(a.tier === undefined || a.tier === null) a.tier = '';
+    else if(String(a.tier).trim() !== ''){
+      const pt = parseInt(a.tier, 10);
+      a.tier = isNaN(pt) ? '' : Math.max(0, Math.min(5, pt));
+    }
+    if(a.story === undefined) a.story = false;
+    else a.story = Boolean(a.story);
+    if(a.stat === undefined || a.stat === null) a.stat = '';
+    if(a.className === undefined || a.className === null) a.className = '';
   });
 
   if(!c.inv || typeof c.inv !== 'object') c.inv = {};
@@ -3438,6 +3597,78 @@ function statCapForLevel(level){
   if(lvl <= 14) return 24;
   if(lvl <= 19) return 27;
   return 30;
+}
+
+/* ---------- Чистые функции прокачки способностей (правила v1.4) ---------- */
+function maxTierForLevel(level){
+  const lvl = Math.max(1, parseInt(level, 10) || 1);
+  if(lvl >= 12) return 5;
+  if(lvl >= 8) return 4;
+  if(lvl >= 5) return 3;
+  if(lvl >= 3) return 2;
+  return 1;
+}
+
+function abilityLimitsForLevel(level){
+  const lvl = Math.max(1, parseInt(level, 10) || 1);
+  const minorMax = 2 + (lvl >= 5 ? 1 : 0) + (lvl >= 10 ? 1 : 0) + (lvl >= 15 ? 1 : 0);
+  const mainMax = 2 + (Math.min(lvl, 10) - 1) + Math.floor(Math.max(0, lvl - 10) / 2);
+  const maxTier = maxTierForLevel(lvl);
+  return { level: lvl, minorMax, mainMax, maxTier };
+}
+
+function countAbilitySlots(abilities, level){
+  const limits = abilityLimitsForLevel(level);
+  let minorUsed = 0;
+  let mainUsed = 0;
+  let storyCount = 0;
+  let overTierCount = 0;
+  let unassignedCount = 0;
+
+  (Array.isArray(abilities) ? abilities : []).forEach(a => {
+    if(!a || typeof a !== 'object') return;
+    if(a.story){
+      storyCount++;
+      return;
+    }
+    const rawTier = a.tier === undefined || a.tier === null ? '' : String(a.tier).trim();
+    if(rawTier === ''){
+      unassignedCount++;
+      return;
+    }
+    const t = parseInt(rawTier, 10);
+    if(isNaN(t)){
+      unassignedCount++;
+      return;
+    }
+    if(t === 0){
+      minorUsed++;
+    } else if(t >= 1 && t <= 5){
+      mainUsed++;
+      if(t > limits.maxTier) overTierCount++;
+    }
+  });
+
+  return {
+    minorUsed,
+    minorMax: limits.minorMax,
+    mainUsed,
+    mainMax: limits.mainMax,
+    maxTier: limits.maxTier,
+    storyCount,
+    overTierCount,
+    unassignedCount
+  };
+}
+
+function abilityTierLabel(tier, isStory){
+  if(isStory) return 'Сюжетная';
+  const raw = tier === undefined || tier === null ? '' : String(tier).trim();
+  if(raw === '') return '';
+  const t = parseInt(raw, 10);
+  if(t === 0) return 'Малый приём';
+  if(t >= 1 && t <= 5) return `Ступень ${t}`;
+  return '';
 }
 
 function isStatOverCap(score, level){
@@ -3843,7 +4074,7 @@ function renderMainTab(c){
     const wc = document.getElementById('w_current');
     if(wc && wc.value !== v) wc.value = v;
   });
-  bindText('lvl_level', v=>{ c.level=v; persist(); renderCharList(); refreshAllStatCaps(c); refreshDevPoints(c); });
+  bindText('lvl_level', v=>{ c.level=v; persist(); renderCharList(); refreshAllStatCaps(c); refreshDevPoints(c); renderAbilitiesTab(c); });
   bindText('lvl_statpoints', v=>{ c.statPoints=v; persist(); });
   bindText('f_race_bonuses', v=>{ c.raceInfo.bonuses=v; persist(); });
   bindText('f_race_abilities', v=>{ c.raceInfo.abilities=v; persist(); });
@@ -4285,44 +4516,95 @@ function updateQuickbar(c){
 }
 
 let expandedAbilities = new Set();
+let abilityFilterMode = 'all';
 
-function abilitySubText(a){
+function abilitySubText(a, c){
   const parts = [];
   if(a.type) parts.push(a.type);
   if(a.mana) parts.push('Мана: ' + a.mana);
   if(a.cooldown) parts.push('КД: ' + a.cooldown);
+  if(a.stat && STAT_KEYS.includes(a.stat) && c){
+    const dc = 10 + modFor(effectiveStat(c, a.stat));
+    parts.push(`${statLabel(a.stat)} (СЛ ${dc})`);
+  }
   return parts.join(' · ') || 'Нажмите, чтобы раскрыть';
+}
+
+function parseNumericManaCost(val){
+  const raw = String(val === undefined || val === null ? '' : val).trim();
+  if(!/^\d+$/.test(raw)) return 0;
+  const n = parseInt(raw, 10);
+  return (isNaN(n) || n <= 0) ? 0 : n;
 }
 
 function renderAbilitiesTab(c){
   const el = document.getElementById('tab-abilities');
+  const slots = countAbilitySlots(c.detailedAbilities, c.level);
+  const minorOver = slots.minorUsed > slots.minorMax;
+  const mainOver = slots.mainUsed > slots.mainMax;
+
+  const warnings = [];
+  if(minorOver) warnings.push(`Малых приёмов больше лимита (${slots.minorUsed} из ${slots.minorMax}).`);
+  if(mainOver) warnings.push(`Способностей 1–5 ступеней больше лимита (${slots.mainUsed} из ${slots.mainMax}).`);
+  if(slots.overTierCount > 0) warnings.push(`Есть способности выше макс. ступени ${slots.maxTier} для ур. ${c.level || 1}.`);
+
+  const filteredAbilities = [];
+  (c.detailedAbilities || []).forEach((a, i) => {
+    if(abilityFilterMode === 'minor'){
+      if(!a.story && String(a.tier) === '0') filteredAbilities.push({ a, i });
+    } else if(abilityFilterMode === 'main'){
+      const t = parseInt(a.tier, 10);
+      if(!a.story && !isNaN(t) && t >= 1 && t <= 5) filteredAbilities.push({ a, i });
+    } else if(abilityFilterMode === 'story'){
+      if(a.story) filteredAbilities.push({ a, i });
+    } else {
+      filteredAbilities.push({ a, i });
+    }
+  });
+
   el.innerHTML = `
     <div class="section">
-      <div class="section-title">Способности класса</div>
+      <div class="section-title">Прокачка способностей (v1.4 · Ур. ${escapeHtml(c.level || 1)})</div>
       <div class="section-content">
-        ${c.classAbilities.map((v,i)=>`
-          <div class="field-row"><div class="field"><label>Способность ${i+1}: название / мана / КД</label><input id="ca_${i}" value="${attr(v)}"></div></div>
-        `).join('')}
+        <div class="ab-slots-grid">
+          <div class="ab-slot-box${minorOver ? ' is-over' : ''}">
+            <div class="ab-slot-label">Малые (0 ст.)</div>
+            <div class="ab-slot-val">${slots.minorUsed}/${slots.minorMax}</div>
+          </div>
+          <div class="ab-slot-box${mainOver ? ' is-over' : ''}">
+            <div class="ab-slot-label">Способн. (1–5)</div>
+            <div class="ab-slot-val">${slots.mainUsed}/${slots.mainMax}</div>
+          </div>
+          <div class="ab-slot-box${slots.overTierCount > 0 ? ' is-over' : ''}">
+            <div class="ab-slot-label">Макс. ступень</div>
+            <div class="ab-slot-val">${slots.maxTier}</div>
+          </div>
+        </div>
+        ${slots.storyCount > 0 ? `<div class="small-note" style="margin-top:8px;">Сюжетных способностей вне лимита: <b>${slots.storyCount}</b></div>` : ''}
+        ${warnings.length > 0 ? `<div class="dev-warn">⚠ ${escapeHtml(warnings.join(' '))} Ввод не заблокирован — сверьтесь с мастером.</div>` : ''}
+        ${hintSpoiler('Правила прокачки способностей (v1.4)', 'Малые приёмы (ступень 0) не тратят ману: 1 ур. — 2; ещё +1 на 5, 10, 15 ур. (к 20 ур. — 5).<br>Способности 1–5 ст.: 1 ур. — 2; со 2 по 10 ур. +1 каждый уровень; с 12 ур. +1 на чётных (к 20 ур. — 16).<br>Открытие ступеней: 1 ст. — с 1 ур.; 2 ст. — с 3 ур.; 3 ст. — с 5 ур.; 4 ст. — с 8 ур.; 5 ст. — с 12 ур.<br>При повышении уровня можно заменить 1 способность (не малый приём). Сюжетные способности не занимают слот.')}
       </div>
     </div>
-    <div class="section">
-      <div class="section-title">Способности подкласса</div>
-      <div class="section-content">
-        ${c.subclassAbilities.map((v,i)=>`
-          <div class="field-row"><div class="field"><label>Способность ${i+1}: название / мана / КД</label><input id="sa_${i}" value="${attr(v)}"></div></div>
-        `).join('')}
-      </div>
-    </div>
+
     <div class="section">
       <div class="section-title">Способности — подробно (${c.detailedAbilities.length})</div>
       <div class="section-content" id="detailedAbilitiesWrap">
-        ${c.detailedAbilities.map((a, i) => detailedAbilityBlock(a, i)).join('')}
+        <div class="ab-filter-row" id="abFilterRow">
+          <button type="button" class="ab-filter-chip${abilityFilterMode === 'all' ? ' active' : ''}" data-ab-filter="all">Все (${c.detailedAbilities.length})</button>
+          <button type="button" class="ab-filter-chip${abilityFilterMode === 'minor' ? ' active' : ''}" data-ab-filter="minor">Малые (${slots.minorUsed})</button>
+          <button type="button" class="ab-filter-chip${abilityFilterMode === 'main' ? ' active' : ''}" data-ab-filter="main">1–5 ст. (${slots.mainUsed})</button>
+          <button type="button" class="ab-filter-chip${abilityFilterMode === 'story' ? ' active' : ''}" data-ab-filter="story">Сюжетные (${slots.storyCount})</button>
+        </div>
+        ${filteredAbilities.length === 0
+          ? `<div class="small-note" style="margin:0 0 10px; text-align:center;">В этой категории пока нет способностей.</div>`
+          : filteredAbilities.map(x => detailedAbilityBlock(x.a, x.i, c, slots.maxTier)).join('')}
         <div class="add-btn-row">
           <button type="button" class="add-btn" id="btnAddAbility">+ Добавить</button>
           <button type="button" class="add-btn" id="btnAddAbilityFromLib">📚 Из библиотеки</button>
         </div>
       </div>
     </div>
+
     <div class="section">
       <div class="section-title">Активные эффекты</div>
       <div class="section-content" id="effectsWrap">
@@ -4331,16 +4613,36 @@ function renderAbilitiesTab(c){
         ${hintSpoiler('Подсказка по длительности', 'Длительность можно указать как число ходов/часов или «бесконечно, до снятия».')}
       </div>
     </div>
+
+    <div class="section">
+      <div class="section-title">Быстрые заметки класса / подкласса</div>
+      <div class="section-content">
+        ${c.classAbilities.map((v,i)=>`
+          <div class="field-row"><div class="field"><label>Класс · заметка ${i+1}</label><input id="ca_${i}" value="${attr(v)}"></div></div>
+        `).join('')}
+        ${c.subclassAbilities.map((v,i)=>`
+          <div class="field-row"><div class="field"><label>Подкласс · заметка ${i+1}</label><input id="sa_${i}" value="${attr(v)}"></div></div>
+        `).join('')}
+      </div>
+    </div>
   `;
+
+  el.querySelectorAll('button[data-ab-filter]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      abilityFilterMode = btn.dataset.abFilter || 'all';
+      renderAbilitiesTab(c);
+    });
+  });
 
   c.classAbilities.forEach((_,i)=> bindText('ca_'+i, v=>{ c.classAbilities[i]=v; persist(); }));
   c.subclassAbilities.forEach((_,i)=> bindText('sa_'+i, v=>{ c.subclassAbilities[i]=v; persist(); }));
 
-  c.detailedAbilities.forEach((a,i)=>{
+  filteredAbilities.forEach(({ a, i })=>{
     const accEl = document.getElementById('da_acc_' + i);
     const headEl = document.getElementById('da_head_' + i);
     if(headEl && accEl){
-      headEl.addEventListener('click', ()=>{
+      headEl.addEventListener('click', (ev)=>{
+        if(ev.target.closest('.ab-mana-btn')) return;
         if(expandedAbilities.has(i)){
           expandedAbilities.delete(i);
           accEl.classList.remove('is-open');
@@ -4348,6 +4650,23 @@ function renderAbilitiesTab(c){
           expandedAbilities.add(i);
           accEl.classList.add('is-open');
         }
+      });
+    }
+
+    const manaSpendBtn = document.getElementById('da_spend_mana_' + i);
+    if(manaSpendBtn){
+      manaSpendBtn.addEventListener('click', (ev)=>{
+        ev.stopPropagation();
+        const cost = parseNumericManaCost(c.detailedAbilities[i].mana);
+        if(cost <= 0) return;
+        const curMana = parseInt(c.mana && c.mana.cur, 10) || 0;
+        if(curMana < cost){
+          showToast(`Недостаточно маны: есть ${curMana}, нужно ${cost}`);
+          return;
+        }
+        changePoolValue(c, 'mana', -cost);
+        updateQuickbar(c);
+        showToast(`−${cost} маны (осталось ${c.mana.cur}/${c.mana.max})`);
       });
     }
 
@@ -4359,7 +4678,7 @@ function renderAbilitiesTab(c){
         nameEl.textContent = clean || 'Без названия';
         nameEl.classList.toggle('is-empty', !clean);
       }
-      if(subEl) subEl.textContent = abilitySubText(c.detailedAbilities[i]);
+      if(subEl) subEl.textContent = abilitySubText(c.detailedAbilities[i], c);
     }
 
     bindText('da_name_'+i, v=>{ c.detailedAbilities[i].name=v; persist(); refreshAbHead(); });
@@ -4370,6 +4689,45 @@ function renderAbilitiesTab(c){
     bindTextarea('da_cond_'+i, v=>{ c.detailedAbilities[i].cond=v; persist(); });
     bindTextarea('da_effect_'+i, v=>{ c.detailedAbilities[i].effect=v; persist(); });
     bindTextarea('da_notes_'+i, v=>{ c.detailedAbilities[i].notes=v; persist(); });
+
+    const tierSel = document.getElementById('da_tier_' + i);
+    if(tierSel){
+      tierSel.addEventListener('change', ()=>{
+        const val = tierSel.value;
+        c.detailedAbilities[i].tier = val === '' ? '' : parseInt(val, 10);
+        persist();
+        renderAbilitiesTab(c);
+      });
+    }
+
+    const statSel = document.getElementById('da_stat_' + i);
+    if(statSel){
+      statSel.addEventListener('change', ()=>{
+        c.detailedAbilities[i].stat = statSel.value;
+        persist();
+        renderAbilitiesTab(c);
+      });
+    }
+
+    const storyBtn = document.getElementById('da_story_' + i);
+    if(storyBtn){
+      storyBtn.addEventListener('click', ()=>{
+        c.detailedAbilities[i].story = !c.detailedAbilities[i].story;
+        persist();
+        renderAbilitiesTab(c);
+      });
+    }
+
+    const rollAbBtn = document.getElementById('da_roll_' + i);
+    if(rollAbBtn){
+      rollAbBtn.addEventListener('click', ()=>{
+        const st = c.detailedAbilities[i].stat;
+        if(!st || !STAT_KEYS.includes(st)) return;
+        const label = `${c.detailedAbilities[i].name || 'Способность'} (${statLabel(st)})`;
+        doRoll(label, modFor(effectiveStat(c, st)));
+      });
+    }
+
     document.getElementById('da_del_'+i).addEventListener('click', ()=>{
       const removed = JSON.parse(JSON.stringify(c.detailedAbilities[i]));
       const removedIdx = i;
@@ -4391,15 +4749,23 @@ function renderAbilitiesTab(c){
       });
     });
   });
+
   document.getElementById('btnAddAbility').addEventListener('click', ()=>{
-    c.detailedAbilities.push({name:'',type:'',mana:'',cooldown:'',desc:'',cond:'',effect:'',notes:''});
+    const defaultTier = abilityFilterMode === 'minor' ? 0 : 1;
+    const isStory = abilityFilterMode === 'story';
+    c.detailedAbilities.push({
+      name:'', type:'', tier: isStory ? '' : defaultTier, story: isStory, stat:'', className:'',
+      mana:'', cooldown:'', desc:'', cond:'', effect:'', notes:''
+    });
     expandedAbilities.add(c.detailedAbilities.length - 1);
     persist();
     renderAbilitiesTab(c);
   });
+
   const btnAbLib = document.getElementById('btnAddAbilityFromLib');
   if(btnAbLib) btnAbLib.addEventListener('click', ()=> openLibraryModal('ability'));
 
+  /* Эффекты на листе (с поддержкой turns из Патча 5Б и Undo из Патча 5В) */
   c.effects.forEach((e,i)=>{
     bindText('ef_name_'+i, v=>{ c.effects[i].name=v; persist(); });
     bindText('ef_type_'+i, v=>{ c.effects[i].type=v; persist(); });
@@ -4428,54 +4794,30 @@ function renderAbilitiesTab(c){
     if(turnsInp){
       turnsInp.addEventListener('input', ()=>{
         const raw = turnsInp.value.trim();
-        if(raw === ''){
-          c.effects[i].turns = '';
-          persist();
-          return;
-        }
+        if(raw === ''){ c.effects[i].turns = ''; persist(); return; }
         const n = parseInt(raw, 10);
         if(isNaN(n)) return;
-        if(n <= 0){
-          markEffectExpired();
-          return;
-        }
+        if(n <= 0){ markEffectExpired(); return; }
         c.effects[i].turns = n;
         persist();
       });
       turnsInp.addEventListener('blur', ()=>{
         const raw = turnsInp.value.trim();
-        if(raw === ''){
-          c.effects[i].turns = '';
-          return;
-        }
+        if(raw === ''){ c.effects[i].turns = ''; return; }
         const n = parseInt(raw, 10);
-        if(isNaN(n) || n < 1){
-          c.effects[i].turns = '';
-          turnsInp.value = '';
-          persist();
-        } else {
-          c.effects[i].turns = n;
-          turnsInp.value = String(n);
-          persist();
-        }
+        if(isNaN(n) || n < 1){ c.effects[i].turns = ''; turnsInp.value = ''; persist(); }
+        else { c.effects[i].turns = n; turnsInp.value = String(n); persist(); }
       });
     }
-
     if(turnsMinus){
       turnsMinus.addEventListener('click', ()=>{
         const cur = parseInt(c.effects[i].turns, 10);
-        if(isNaN(cur) || cur <= 1){
-          if(!isNaN(cur) && cur === 1){
-            markEffectExpired();
-          }
-          return;
-        }
+        if(isNaN(cur) || cur <= 1){ if(!isNaN(cur) && cur === 1) markEffectExpired(); return; }
         c.effects[i].turns = cur - 1;
         if(turnsInp) turnsInp.value = String(cur - 1);
         persist();
       });
     }
-
     if(turnsPlus){
       turnsPlus.addEventListener('click', ()=>{
         const cur = parseInt(c.effects[i].turns, 10);
@@ -4485,7 +4827,6 @@ function renderAbilitiesTab(c){
         persist();
       });
     }
-
     if(activeToggle){
       activeToggle.addEventListener('click', ()=>{
         c.effects[i].active = !c.effects[i].active;
@@ -4512,28 +4853,76 @@ function renderAbilitiesTab(c){
       });
     });
   });
+
   document.getElementById('btnAddEffect').addEventListener('click', ()=>{
     c.effects.push({name:'',type:'',duration:'',turns:'',source:'',desc:'',active:true});
     persist(); renderAbilitiesTab(c);
   });
 }
 
-function detailedAbilityBlock(a, i){
+function detailedAbilityBlock(a, i, c, maxTier){
   const isOpen = expandedAbilities.has(i);
   const displayName = String(a.name || '').trim();
+  const tierVal = (a.tier === undefined || a.tier === null) ? '' : String(a.tier);
+  const tierNum = parseInt(tierVal, 10);
+  const isOverTier = !a.story && !isNaN(tierNum) && tierNum > (maxTier || 5);
+  const badgeText = abilityTierLabel(a.tier, a.story);
+  const badgeClass = a.story
+    ? 'is-story'
+    : (isOverTier ? 'is-over' : (tierVal === '0' ? 'is-minor' : ''));
+  const manaCost = parseNumericManaCost(a.mana);
+  const hasStat = a.stat && STAT_KEYS.includes(a.stat);
+  const abMod = hasStat && c ? modFor(effectiveStat(c, a.stat)) : 0;
+  const abDc = 10 + abMod;
+
   return `
     <div class="item-acc${isOpen ? ' is-open' : ''}" id="da_acc_${i}">
       <div class="item-acc-head" id="da_head_${i}">
         <span class="item-acc-chevron">▸</span>
         <div class="item-acc-main">
-          <div class="item-acc-name${displayName ? '' : ' is-empty'}" id="da_acc_name_${i}">${escapeHtml(displayName || 'Без названия')}</div>
-          <div class="item-acc-sub" id="da_acc_sub_${i}">${escapeHtml(abilitySubText(a))}</div>
+          <div class="item-acc-name${displayName ? '' : ' is-empty'}">
+            ${badgeText ? `<span class="ab-tier-badge ${badgeClass}">${escapeHtml(badgeText)}</span>` : ''}<span id="da_acc_name_${i}">${escapeHtml(displayName || 'Без названия')}</span>
+          </div>
+          <div class="item-acc-sub" id="da_acc_sub_${i}">${escapeHtml(abilitySubText(a, c))}</div>
         </div>
+        ${manaCost > 0 ? `<button type="button" class="ab-mana-btn" id="da_spend_mana_${i}" title="Потратить ману">−${manaCost} М</button>` : ''}
       </div>
       <div class="item-acc-body">
         <div class="ability-head">
           <input class="name" id="da_name_${i}" placeholder="Название способности" value="${attr(a.name)}">
           <button type="button" class="remove-btn" id="da_del_${i}">✕</button>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Ступень (v1.4)</label>
+            <select id="da_tier_${i}">
+              <option value=""${tierVal === '' ? ' selected' : ''}>Не указана</option>
+              <option value="0"${tierVal === '0' ? ' selected' : ''}>0 — Малый приём (без маны)</option>
+              <option value="1"${tierVal === '1' ? ' selected' : ''}>Ступень 1 (с 1 ур.)</option>
+              <option value="2"${tierVal === '2' ? ' selected' : ''}>Ступень 2 (с 3 ур.)</option>
+              <option value="3"${tierVal === '3' ? ' selected' : ''}>Ступень 3 (с 5 ур.)</option>
+              <option value="4"${tierVal === '4' ? ' selected' : ''}>Ступень 4 (с 8 ур.)</option>
+              <option value="5"${tierVal === '5' ? ' selected' : ''}>Ступень 5 (с 12 ур.)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Характеристика</label>
+            <select id="da_stat_${i}">
+              <option value=""${!hasStat ? ' selected' : ''}>Не указана</option>
+              ${STAT_KEYS.map(sk => `<option value="${sk}"${a.stat === sk ? ' selected' : ''}>${statLabel(sk)}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+        ${hasStat ? `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; flex-wrap:wrap;">
+            <div class="ab-dc-pill" style="margin-bottom:0;">
+              <span>Атака: <strong>${fmtMod(abMod)}</strong></span> · <span>СЛ спасброска: <strong>${abDc}</strong></span>
+            </div>
+            <button type="button" class="roll-chip" id="da_roll_${i}" style="padding:6px 14px;">d20 ${fmtMod(abMod)}</button>
+          </div>
+        ` : ''}
+        <div style="margin-bottom:10px;">
+          <button type="button" class="toggle-chip ${a.story ? 'on' : 'off'}" id="da_story_${i}" style="padding:6px 12px; font-size:11.5px;">${a.story ? '★ Сюжетная (вне лимита слотов)' : '☆ Обычная (занимает слот)'}</button>
         </div>
         <div class="ability-meta">
           <div class="field"><label>Тип</label><input id="da_type_${i}" placeholder="Акт./Пасс./Бонус." value="${attr(a.type)}"></div>
@@ -4548,6 +4937,12 @@ function detailedAbilityBlock(a, i){
     </div>
   `;
 }
+
+
+
+
+
+
 
 
 
@@ -7633,6 +8028,32 @@ const GM_HELP_SECTIONS = [
 В панели боя («⚔ Бой»):
 • У каждого участника можно добавлять чипы эффектов с числом ходов (или без числа — «∞»).
 • При нажатии «Следующий ход ›» у участника, чей ход заканчивается, все эффекты с ходами уменьшаются на 1; истекшие удаляются с уведомлением, бессрочные («∞») не трогаются.`
+  },
+  {
+    title: 'Прокачка способностей (v1.4)',
+    text:
+`Способности не тратят очки развития — их даёт уровень.
+
+Малые приёмы (ступень 0, без маны, бесконечно):
+• 1 ур. — 2; ещё +1 на 5, 10 и 15 уровнях (к 20 ур. — 5).
+
+Способности (ступени 1–5):
+• 1 ур. — 2; со 2 по 10 ур. +1 каждый уровень; с 12 ур. +1 на чётных (к 20 ур. — 16).
+• Открытие ступеней: 1 ст. — с 1 ур.; 2 ст. — с 3 ур.; 3 ст. — с 5 ур.; 4 ст. — с 8 ур.; 5 ст. — с 12 ур.
+• При повышении уровня можно заменить 1 способность (малые приёмы не меняются).
+• Сюжетные способности не занимают слот выбора.
+
+Ориентиры маны и урона [ЧЕРНОВИК]:
+• Малый приём: 0 маны, d6.
+• Ступень 1: 5–10 маны, 2d6.
+• Ступень 2: 10–15 маны, 3d6.
+• Ступень 3: 15–25 маны, 4d6.
+• Ступень 4: 25–40 маны.
+• Ступень 5: 40–60 маны.
+
+Базовые характеристики классов:
+• Воин, Варвар — Сила · Плут — Ловкость · Следопыт — Меткость · Маг — Интеллект · Жрец, Паладин, Бард — Харизма [ЧЕРНОВИК].
+• По умолчанию СЛ спасброска = 10 + модификатор характеристики.`
   }
 ];
 
@@ -8471,6 +8892,102 @@ const BUILTIN_LIBRARY_ENTRIES = [
   { id:'builtin_ab_pass', category:'ability', name:'Чутьё странника', builtin:true, data:{ type:'Пассивная', mana:'', cooldown:'', desc:'[ЧЕРНОВИК] Базовый шаблон пассивной способности.', cond:'Постоянно', effect:'Определяет мастер', notes:'[ЧЕРНОВИК]' } },
   { id:'builtin_ab_bonus', category:'ability', name:'Быстрый манёвр', builtin:true, data:{ type:'Бонус.', mana:'5', cooldown:'2 хода', desc:'[ЧЕРНОВИК] Базовый шаблон бонусной способности.', cond:'Бонусное действие', effect:'Определяет мастер', notes:'[ЧЕРНОВИК]' } },
 
+  /* ==================== ВОИН (Сила) ==================== */
+  { id:'builtin_cls_war_01', category:'ability', name:'Крепкий замах', builtin:true, data:{ tier:0, stat:'str', className:'Воин', type:'Акт.', mana:'', cooldown:'', desc:'Атака Силой в ближнем бою, урон d6 + мод. Силы.', cond:'Ближний бой', effect:'Урон d6 + мод. Силы', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_02', category:'ability', name:'Подножка', builtin:true, data:{ tier:0, stat:'str', className:'Воин', type:'Акт.', mana:'', cooldown:'', desc:'Атака Силой; при попадании цель падает и теряет перемещение до конца своего хода.', cond:'Ближний бой', effect:'Цель падает, теряет перемещение до конца хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_03', category:'ability', name:'Стойка', builtin:true, data:{ tier:0, stat:'str', className:'Воин', type:'Бонус.', mana:'', cooldown:'', desc:'До начала вашего следующего хода +1 к КЗ.', cond:'Бонусное действие', effect:'+1 к КЗ до начала вашего следующего хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_11', category:'ability', name:'Рассекающий удар', builtin:true, data:{ tier:1, stat:'str', className:'Воин', type:'Акт.', mana:'6', cooldown:'', desc:'Атака Силой, урон 2d6 + мод. Силы.', cond:'Основное действие', effect:'Урон 2d6 + мод. Силы', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_12', category:'ability', name:'Блок щитом', builtin:true, data:{ tier:1, stat:'str', className:'Воин', type:'Реакц.', mana:'5', cooldown:'2 хода', desc:'Когда по вам попали, уменьшите урон на 5. Нужны щит или оружие в руках.', cond:'По вам попали; нужен щит или оружие в руках', effect:'Уменьшает полученный урон на 5', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_13', category:'ability', name:'Рывок', builtin:true, data:{ tier:1, stat:'str', className:'Воин', type:'Акт.', mana:'8', cooldown:'3 хода', desc:'Переместитесь на двойное расстояние и атакуйте: Сила, урон d8 + мод. Силы.', cond:'Основное действие', effect:'Двойное перемещение + атака Силой (d8 + мод. Силы)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_21', category:'ability', name:'Вихрь клинков', builtin:true, data:{ tier:2, stat:'str', className:'Воин', type:'Акт.', mana:'12', cooldown:'2 хода', desc:'Атака Силой по всем врагам рядом с вами, урон 2d6 + мод. Силы каждому.', cond:'Враги рядом', effect:'Урон 2d6 + мод. Силы каждому врагу рядом', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_22', category:'ability', name:'Несокрушимость', builtin:true, data:{ tier:2, stat:'str', className:'Воин', type:'Бонус.', mana:'12', cooldown:'4 хода', desc:'Получите 10 временных HP на 3 хода (временные HP тратятся первыми).', cond:'Бонусное действие', effect:'+10 временных HP на 3 хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_31', category:'ability', name:'Сокрушающий натиск', builtin:true, data:{ tier:3, stat:'str', className:'Воин', type:'Акт.', mana:'20', cooldown:'3 хода', desc:'Атака Силой, урон 4d6 + мод. Силы. При попадании цель делает спасбросок Тело против СЛ 10 + мод. Силы; провал: оглушена на 1 ход.', cond:'Основное действие', effect:'Урон 4d6 + мод. Силы; спасбросок Тело или оглушение на 1 ход', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_war_32', category:'ability', name:'Последний рубеж', builtin:true, data:{ tier:3, stat:'str', className:'Воин', type:'Реакц.', mana:'15', cooldown:'раз за бой', desc:'Когда ваше HP упало бы до 0, вы остаётесь на 1 HP.', cond:'HP падает до 0', effect:'Остаётесь на 1 HP', notes:'[ЧЕРНОВИК]' } },
+
+  /* ==================== ВАРВАР (Сила) ==================== */
+  { id:'builtin_cls_bar_01', category:'ability', name:'Яростный выпад', builtin:true, data:{ tier:0, stat:'str', className:'Варвар', type:'Акт.', mana:'', cooldown:'', desc:'Атака Силой, урон d8 + мод. Силы, но КЗ −1 до вашего следующего хода.', cond:'Основное действие', effect:'Урон d8 + мод. Силы; ваш КЗ −1 до следующего хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_02', category:'ability', name:'Рык', builtin:true, data:{ tier:0, stat:'str', className:'Варвар', type:'Бонус.', mana:'', cooldown:'', desc:'Враги рядом делают спасбросок Разум против СЛ 10 + мод. Силы; провал: отступают на шаг.', cond:'Враги рядом', effect:'Спасбросок Разум (СЛ 10 + мод. Силы) или отступление на шаг', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_03', category:'ability', name:'Толстая кожа', builtin:true, data:{ tier:0, stat:'str', className:'Варвар', type:'Пасс.', mana:'', cooldown:'', desc:'Пока вы без брони, КЗ +1.', cond:'Без брони', effect:'+1 к КЗ', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_11', category:'ability', name:'Ярость', builtin:true, data:{ tier:1, stat:'str', className:'Варвар', type:'Бонус.', mana:'6', cooldown:'3 хода', desc:'3 хода: урон ближнего боя +2, физический урон по вам −2 (минимум 1).', cond:'Бонусное действие', effect:'На 3 хода: ближний урон +2, получаемый физ. урон −2 (мин. 1)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_12', category:'ability', name:'Безрассудный удар', builtin:true, data:{ tier:1, stat:'str', className:'Варвар', type:'Акт.', mana:'5', cooldown:'', desc:'Атака Силой с бонусом +3 к броску, но КЗ −3 до вашего следующего хода. Урон d10 + мод. Силы.', cond:'Основное действие', effect:'+3 к атаке, урон d10 + мод. Силы; ваш КЗ −3 до следующего хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_13', category:'ability', name:'Бросок валуна', builtin:true, data:{ tier:1, stat:'str', className:'Варвар', type:'Акт.', mana:'7', cooldown:'', desc:'Дальняя атака Силой (около 10 шагов), урон 2d6 + мод. Силы.', cond:'Дистанция ~10 шагов', effect:'Урон 2d6 + мод. Силы', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_21', category:'ability', name:'Кровавая жажда', builtin:true, data:{ tier:2, stat:'str', className:'Варвар', type:'Пасс.', mana:'', cooldown:'', desc:'Когда вы убиваете врага, получите 5 временных HP.', cond:'Убийство врага', effect:'+5 временных HP', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_22', category:'ability', name:'Землетряс', builtin:true, data:{ tier:2, stat:'str', className:'Варвар', type:'Акт.', mana:'13', cooldown:'3 хода', desc:'Удар по земле: враги рядом делают спасбросок Уклонение против СЛ 10 + мод. Силы; провал: 2d6 урона и падают, успех: половина урона.', cond:'Враги рядом', effect:'Спасбросок Уклонение: провал — 2d6 и падение; успех — половина урона', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_31', category:'ability', name:'Неукротимый', builtin:true, data:{ tier:3, stat:'str', className:'Варвар', type:'Реакц.', mana:'15', cooldown:'раз за бой', desc:'Когда вы получаете урон, уменьшите его на 10; следующий ваш бросок атаки +2.', cond:'При получении урона', effect:'Урон −10; следующий бросок атаки +2', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_bar_32', category:'ability', name:'Ярость берсерка', builtin:true, data:{ tier:3, stat:'str', className:'Варвар', type:'Бонус.', mana:'22', cooldown:'4 хода', desc:'3 хода: две атаки за основное действие, но КЗ −2.', cond:'Бонусное действие', effect:'На 3 хода: 2 атаки за основное действие, КЗ −2', notes:'[ЧЕРНОВИК]' } },
+
+  /* ==================== ПЛУТ (Ловкость) ==================== */
+  { id:'builtin_cls_rog_01', category:'ability', name:'Быстрый укол', builtin:true, data:{ tier:0, stat:'dex', className:'Плут', type:'Акт.', mana:'', cooldown:'', desc:'Атака Ловкостью, урон d6 + мод. Ловкости.', cond:'Основное действие', effect:'Урон d6 + мод. Ловкости', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_02', category:'ability', name:'Ловкие пальцы', builtin:true, data:{ tier:0, stat:'dex', className:'Плут', type:'Акт.', mana:'', cooldown:'', desc:'Проверка Ловкости: обчистить карман, вскрыть замок, подбросить предмет. СЛ назначает мастер.', cond:'Основное действие', effect:'Карманная кража, взлом или подброс (СЛ от мастера)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_03', category:'ability', name:'Тень шага', builtin:true, data:{ tier:0, stat:'stealth', className:'Плут', type:'Бонус.', mana:'', cooldown:'', desc:'До конца хода +2 к проверкам Скрытности.', cond:'Бонусное действие', effect:'+2 к проверкам Скрытности до конца хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_11', category:'ability', name:'Удар в спину', builtin:true, data:{ tier:1, stat:'dex', className:'Плут', type:'Акт.', mana:'6', cooldown:'', desc:'Атака Ловкостью, урон 2d6 + мод. Ловкости. По цели, не заметившей вас, добавьте мод. Скрытности (правило засады).', cond:'Основное действие', effect:'Урон 2d6 + мод. Ловкости (+ мод. Скрытности из засады)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_12', category:'ability', name:'Дымовая шашка', builtin:true, data:{ tier:1, stat:'dex', className:'Плут', type:'Бонус.', mana:'5', cooldown:'3 хода', desc:'Дым вокруг вас на 2 хода: +3 к проверкам Скрытности, стреляющие по вам враги −2 к атаке.', cond:'Бонусное действие', effect:'2 хода: +3 к Скрытности, дальние атаки врагов по вам −2', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_13', category:'ability', name:'Уклончивость', builtin:true, data:{ tier:1, stat:'dex', className:'Плут', type:'Реакц.', mana:'6', cooldown:'2 хода', desc:'Когда по вам попали, бросьте d20 + мод. Ловкости против броска атаки; при успехе урон не получаете.', cond:'По вам попали', effect:'Встречный бросок Ловкости против атаки; успех — 0 урона', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_21', category:'ability', name:'Отравленный клинок', builtin:true, data:{ tier:2, stat:'dex', className:'Плут', type:'Акт.', mana:'12', cooldown:'3 хода', desc:'Атака Ловкостью, урон 2d6. Цель делает спасбросок Тело против СЛ 10 + мод. Ловкости; провал: яд на 3 хода, d6 урона в начале каждого её хода.', cond:'Основное действие', effect:'Урон 2d6; спасбросок Тело или яд d6 на 3 хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_22', category:'ability', name:'Исчезновение', builtin:true, data:{ tier:2, stat:'stealth', className:'Плут', type:'Акт.', mana:'12', cooldown:'4 хода', desc:'Вас не видно до первой атаки или 3 хода. Враги ищут вас проверкой Интеллекта против СЛ 10 + мод. Скрытности.', cond:'Основное действие', effect:'Невидимость до атаки или 3 хода (поиск: Интеллект против СЛ 10 + мод. Скрытности)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_31', category:'ability', name:'Смертельный выпад', builtin:true, data:{ tier:3, stat:'dex', className:'Плут', type:'Акт.', mana:'20', cooldown:'4 хода', desc:'Атака Ловкостью по цели, не заметившей вас: урон 5d6 + мод. Ловкости + мод. Скрытности.', cond:'Цель вас не заметила', effect:'Урон 5d6 + мод. Ловкости + мод. Скрытности', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rog_32', category:'ability', name:'Стереть след', builtin:true, data:{ tier:3, stat:'dex', className:'Плут', type:'Акт.', mana:'15', cooldown:'', desc:'Цель, видевшая вас, делает спасбросок Разум против СЛ 10 + мод. Ловкости; провал: забывает последние 10 минут и вас. В бою цель теряет вас из виду на 1 ход. Подробности решает мастер.', cond:'Цель видела вас', effect:'Спасбросок Разум или амнезия на 10 мин / потеря из виду на 1 ход в бою', notes:'[ЧЕРНОВИК]' } },
+
+  /* ==================== СЛЕДОПЫТ (Меткость) ==================== */
+  { id:'builtin_cls_rng_01', category:'ability', name:'Меткий выстрел', builtin:true, data:{ tier:0, stat:'aim', className:'Следопыт', type:'Акт.', mana:'', cooldown:'', desc:'Атака Меткостью, урон d6 + мод. Меткости.', cond:'Дальний бой', effect:'Урон d6 + мод. Меткости', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_02', category:'ability', name:'Читать следы', builtin:true, data:{ tier:0, stat:'aim', className:'Следопыт', type:'Акт.', mana:'', cooldown:'', desc:'Проверка Интеллекта или Меткости: найти следы и понять, кто и когда прошёл. СЛ назначает мастер.', cond:'Основное действие', effect:'Поиск и чтение следов (СЛ от мастера)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_03', category:'ability', name:'Метка добычи', builtin:true, data:{ tier:0, stat:'aim', className:'Следопыт', type:'Бонус.', mana:'', cooldown:'', desc:'Выберите врага: ваши атаки по нему +1 к урону, пока вы его видите (одна цель).', cond:'Цель в поле зрения (одна цель)', effect:'+1 к урону по выбранной цели', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_11', category:'ability', name:'Двойной выстрел', builtin:true, data:{ tier:1, stat:'aim', className:'Следопыт', type:'Акт.', mana:'7', cooldown:'', desc:'Две атаки Меткостью по одной или двум целям, урон d6 + мод. Меткости каждая.', cond:'Дальний бой', effect:'2 атаки Меткостью по d6 + мод. Меткости', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_12', category:'ability', name:'Капкан', builtin:true, data:{ tier:1, stat:'aim', className:'Следопыт', type:'Акт.', mana:'6', cooldown:'3 хода', desc:'Установите ловушку. Враг, наступивший на неё, делает спасбросок Уклонение против СЛ 10 + мод. Меткости; провал: 2d6 урона и не может двигаться 1 ход.', cond:'Установка ловушки', effect:'Спасбросок Уклонение или 2d6 урона и обездвиживание на 1 ход', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_13', category:'ability', name:'Звериный зов', builtin:true, data:{ tier:1, stat:'aim', className:'Следопыт', type:'Акт.', mana:'8', cooldown:'4 хода', desc:'Зверь-помощник на 3 хода (ориентир: HP 10, КЗ 11, укус d6). Вид зверя согласуйте с мастером.', cond:'Основное действие', effect:'Призыв зверя-помощника на 3 хода (HP 10, КЗ 11, укус d6)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_21', category:'ability', name:'Град стрел', builtin:true, data:{ tier:2, stat:'aim', className:'Следопыт', type:'Акт.', mana:'14', cooldown:'3 хода', desc:'Атака Меткостью по всем врагам в области (около 3 шагов), урон 2d6 + мод. Меткости каждому.', cond:'Область ~3 шага', effect:'Урон 2d6 + мод. Меткости каждому врагу в области', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_22', category:'ability', name:'Пригвоздить', builtin:true, data:{ tier:2, stat:'aim', className:'Следопыт', type:'Акт.', mana:'12', cooldown:'3 хода', desc:'Атака Меткостью, урон 2d6. При попадании цель делает спасбросок Тело против СЛ 10 + мод. Меткости; провал: не может двигаться 1 ход.', cond:'Дальний бой', effect:'Урон 2d6; спасбросок Тело или обездвиживание на 1 ход', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_31', category:'ability', name:'Выстрел охотника', builtin:true, data:{ tier:3, stat:'aim', className:'Следопыт', type:'Акт.', mana:'22', cooldown:'3 хода', desc:'Атака Меткостью по меченой цели, урон 5d6 + мод. Меткости.', cond:'Цель под «Меткой добычи»', effect:'Урон 5d6 + мод. Меткости', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_rng_32', category:'ability', name:'Хозяин леса', builtin:true, data:{ tier:3, stat:'stealth', className:'Следопыт', type:'Пасс.', mana:'', cooldown:'', desc:'Вы и ваш зверь не оставляете следов; в естественной местности +3 к проверкам Скрытности.', cond:'Постоянно / естественная местность', effect:'Нет следов; +3 к Скрытности на природе', notes:'[ЧЕРНОВИК]' } },
+
+  /* ==================== МАГ (Интеллект) ==================== */
+  { id:'builtin_cls_mag_01', category:'ability', name:'Ледяная искра', builtin:true, data:{ tier:0, stat:'int', className:'Маг', type:'Акт.', mana:'', cooldown:'', desc:'Дальняя атака Интеллектом, урон d6 холода + мод. Интеллекта.', cond:'Основное действие', effect:'Урон d6 холода + мод. Интеллекта', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_02', category:'ability', name:'Волшебная рука', builtin:true, data:{ tier:0, stat:'int', className:'Маг', type:'Акт.', mana:'', cooldown:'', desc:'Перемещайте мелкий предмет (до 1 кг) на расстоянии в течение 1 хода.', cond:'Предмет до 1 кг', effect:'Телекинез мелкого предмета на 1 ход', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_03', category:'ability', name:'Огонёк', builtin:true, data:{ tier:0, stat:'int', className:'Маг', type:'Акт.', mana:'', cooldown:'', desc:'Создайте свет, как факел, на 10 минут.', cond:'Основное действие', effect:'Свет как от факела на 10 минут', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_11', category:'ability', name:'Огненный залп', builtin:true, data:{ tier:1, stat:'int', className:'Маг', type:'Акт.', mana:'8', cooldown:'', desc:'Дальняя атака Интеллектом, урон 2d6 огня + мод. Интеллекта.', cond:'Основное действие', effect:'Урон 2d6 огня + мод. Интеллекта', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_12', category:'ability', name:'Щит из света', builtin:true, data:{ tier:1, stat:'int', className:'Маг', type:'Реакц.', mana:'5', cooldown:'2 хода', desc:'Когда по вам попали, КЗ +4 против этой атаки.', cond:'По вам попали', effect:'+4 к КЗ против текущей атаки', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_13', category:'ability', name:'Усыпляющая пыль', builtin:true, data:{ tier:1, stat:'int', className:'Маг', type:'Акт.', mana:'7', cooldown:'3 хода', desc:'Цель делает спасбросок Разум против СЛ 10 + мод. Интеллекта; провал: засыпает на 2 хода или до получения урона.', cond:'Основное действие', effect:'Спасбросок Разум или сон на 2 хода (до урона)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_21', category:'ability', name:'Молниевая цепь', builtin:true, data:{ tier:2, stat:'int', className:'Маг', type:'Акт.', mana:'12', cooldown:'', desc:'Атака Интеллектом по двум целям, урон 3d6 молнии + мод. Интеллекта каждой.', cond:'Две цели', effect:'Урон 3d6 молнии + мод. Интеллекта каждой из 2 целей', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_22', category:'ability', name:'Невидимость', builtin:true, data:{ tier:2, stat:'int', className:'Маг', type:'Акт.', mana:'12', cooldown:'4 хода', desc:'Вы невидимы 3 хода или до атаки; +5 к проверкам Скрытности.', cond:'Основное действие', effect:'Невидимость 3 хода или до атаки; +5 к Скрытности', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_31', category:'ability', name:'Взрыв пламени', builtin:true, data:{ tier:3, stat:'int', className:'Маг', type:'Акт.', mana:'20', cooldown:'3 хода', desc:'Область (около 3 шагов): спасбросок Уклонение против СЛ 10 + мод. Интеллекта; провал: 4d6 огня, успех: половина.', cond:'Область ~3 шага', effect:'Спасбросок Уклонение: провал — 4d6 огня; успех — половина', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_mag_32', category:'ability', name:'Остановка времени', builtin:true, data:{ tier:3, stat:'int', className:'Маг', type:'Акт.', mana:'25', cooldown:'раз за бой', desc:'Совершите ещё одно основное действие прямо сейчас.', cond:'Основное действие', effect:'Дополнительное основное действие сразу', notes:'[ЧЕРНОВИК]' } },
+
+  /* ==================== ЖРЕЦ (Харизма) ==================== */
+  { id:'builtin_cls_clr_01', category:'ability', name:'Святой луч', builtin:true, data:{ tier:0, stat:'cha', className:'Жрец', type:'Акт.', mana:'', cooldown:'', desc:'Дальняя атака Харизмой, урон d6 света + мод. Харизмы.', cond:'Основное действие', effect:'Урон d6 света + мод. Харизмы', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_02', category:'ability', name:'Лёгкое исцеление', builtin:true, data:{ tier:0, stat:'cha', className:'Жрец', type:'Акт.', mana:'', cooldown:'2 хода', desc:'Верните союзнику, которого касаетесь, d4 HP.', cond:'Касание союзника', effect:'Лечение d4 HP', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_03', category:'ability', name:'Благословение мелочи', builtin:true, data:{ tier:0, stat:'cha', className:'Жрец', type:'Бонус.', mana:'', cooldown:'', desc:'Союзник получает +1 к следующему броску.', cond:'Бонусное действие', effect:'+1 к следующему броску союзника', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_11', category:'ability', name:'Исцеление ран', builtin:true, data:{ tier:1, stat:'cha', className:'Жрец', type:'Акт.', mana:'7', cooldown:'', desc:'Восстановите союзнику 2d6 + мод. Харизмы HP.', cond:'Основное действие', effect:'Лечение 2d6 + мод. Харизмы HP', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_12', category:'ability', name:'Карающий свет', builtin:true, data:{ tier:1, stat:'cha', className:'Жрец', type:'Акт.', mana:'7', cooldown:'', desc:'Атака Харизмой, урон 2d6 света + мод. Харизмы; по нежити и тёмным существам +d6.', cond:'Основное действие', effect:'Урон 2d6 света + мод. Харизмы (+d6 по нежити/тёмным)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_13', category:'ability', name:'Оберег', builtin:true, data:{ tier:1, stat:'cha', className:'Жрец', type:'Бонус.', mana:'6', cooldown:'3 хода', desc:'Союзник получает 5 временных HP на 3 хода.', cond:'Бонусное действие', effect:'+5 временных HP союзнику на 3 хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_21', category:'ability', name:'Массовое исцеление', builtin:true, data:{ tier:2, stat:'cha', className:'Жрец', type:'Акт.', mana:'14', cooldown:'3 хода', desc:'Все союзники рядом восстанавливают 2d6 HP.', cond:'Союзники рядом', effect:'Лечение 2d6 HP всем союзникам рядом', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_22', category:'ability', name:'Благословение', builtin:true, data:{ tier:2, stat:'cha', className:'Жрец', type:'Акт.', mana:'12', cooldown:'3 хода', desc:'До 3 союзников получают +2 к броскам атаки и спасброскам на 3 хода.', cond:'До 3 союзников', effect:'+2 к атаке и спасброскам на 3 хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_31', category:'ability', name:'Гнев небес', builtin:true, data:{ tier:3, stat:'cha', className:'Жрец', type:'Акт.', mana:'22', cooldown:'3 хода', desc:'Область: спасбросок Уклонение против СЛ 10 + мод. Харизмы; провал: 4d6 света, успех: половина.', cond:'Область', effect:'Спасбросок Уклонение: провал — 4d6 света; успех — половина', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_clr_32', category:'ability', name:'Возвращение', builtin:true, data:{ tier:3, stat:'cha', className:'Жрец', type:'Акт.', mana:'25', cooldown:'раз за сессию', desc:'Верните к жизни союзника, павшего не более 3 ходов назад, с d6 + мод. Харизмы HP. Подробности решает мастер.', cond:'Союзник пал не более 3 ходов назад', effect:'Воскрешение с d6 + мод. Харизмы HP', notes:'[ЧЕРНОВИК]' } },
+
+  /* ==================== ПАЛАДИН (Харизма / Сила) ==================== */
+  { id:'builtin_cls_pal_01', category:'ability', name:'Клятвенный удар', builtin:true, data:{ tier:0, stat:'str', className:'Паладин', type:'Акт.', mana:'', cooldown:'', desc:'Атака Силой в ближнем бою, урон d6 + мод. Силы.', cond:'Ближний бой', effect:'Урон d6 + мод. Силы', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_02', category:'ability', name:'Знак клятвы', builtin:true, data:{ tier:0, stat:'cha', className:'Паладин', type:'Бонус.', mana:'', cooldown:'', desc:'До конца хода +1 к КЗ союзнику, которого касаетесь.', cond:'Касание союзника', effect:'+1 к КЗ союзнику до конца хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_03', category:'ability', name:'Чувствовать зло', builtin:true, data:{ tier:0, stat:'cha', className:'Паладин', type:'Акт.', mana:'', cooldown:'', desc:'Узнайте, есть ли рядом нежить или тёмные существа (подробности решает мастер).', cond:'Основное действие', effect:'Обнаружение нежити и тёмных существ рядом', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_11', category:'ability', name:'Божественная кара', builtin:true, data:{ tier:1, stat:'cha', className:'Паладин', type:'Бонус.', mana:'7', cooldown:'', desc:'Ваша следующая атака в этом ходу наносит дополнительные 2d6 урона света.', cond:'Бонусное действие перед атакой', effect:'+2d6 урона света к следующей атаке в этом ходу', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_12', category:'ability', name:'Возложение рук', builtin:true, data:{ tier:1, stat:'cha', className:'Паладин', type:'Акт.', mana:'6', cooldown:'2 хода', desc:'Восстановите союзнику d8 + мод. Харизмы HP.', cond:'Основное действие', effect:'Лечение d8 + мод. Харизмы HP', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_13', category:'ability', name:'Щит веры', builtin:true, data:{ tier:1, stat:'cha', className:'Паладин', type:'Реакц.', mana:'6', cooldown:'3 хода', desc:'Когда по союзнику рядом попали, уменьшите урон на 5.', cond:'По союзнику рядом попали', effect:'Уменьшает урон по союзнику на 5', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_21', category:'ability', name:'Аура отваги', builtin:true, data:{ tier:2, stat:'cha', className:'Паладин', type:'Пасс.', mana:'', cooldown:'', desc:'Союзники рядом получают +1 к спасброскам от страха и подчинения.', cond:'Союзники рядом', effect:'+1 к спасброскам от страха и подчинения', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_22', category:'ability', name:'Праведный натиск', builtin:true, data:{ tier:2, stat:'str', className:'Паладин', type:'Акт.', mana:'13', cooldown:'3 хода', desc:'Атака Силой, урон 3d6 + мод. Силы; цель отбрасывается на шаг.', cond:'Ближний бой', effect:'Урон 3d6 + мод. Силы + отбрасывание на шаг', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_31', category:'ability', name:'Священная ярость', builtin:true, data:{ tier:3, stat:'cha', className:'Паладин', type:'Акт.', mana:'22', cooldown:'4 хода', desc:'3 хода: ваши атаки наносят дополнительные 2d6 света, вы получаете 10 временных HP.', cond:'Основное действие', effect:'На 3 хода: +2d6 света к атакам и +10 временных HP', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_pal_32', category:'ability', name:'Клятва возмездия', builtin:true, data:{ tier:3, stat:'str', className:'Паладин', type:'Реакц.', mana:'15', cooldown:'раз за бой', desc:'Если союзник рядом упал до 0 HP, вы атакуете виновного: Сила, урон 4d6 + мод. Силы.', cond:'Союзник рядом упал до 0 HP', effect:'Ответная атака Силой: 4d6 + мод. Силы', notes:'[ЧЕРНОВИК]' } },
+
+  /* ==================== БАРД (Харизма) ==================== */
+  { id:'builtin_cls_brd_01', category:'ability', name:'Едкая насмешка', builtin:true, data:{ tier:0, stat:'cha', className:'Бард', type:'Акт.', mana:'', cooldown:'', desc:'Цель делает спасбросок Разум против СЛ 10 + мод. Харизмы; провал: d6 урона и −1 к следующей атаке.', cond:'Основное действие', effect:'Спасбросок Разум или d6 урона и −1 к следующей атаке цели', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_02', category:'ability', name:'Мелодия', builtin:true, data:{ tier:0, stat:'cha', className:'Бард', type:'Акт.', mana:'', cooldown:'', desc:'Сыграйте или спойте: +2 к проверкам Харизмы на выступление в течение 10 минут.', cond:'Выступление', effect:'+2 к проверкам Харизмы на выступление (10 мин)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_03', category:'ability', name:'Лёгкая ложь', builtin:true, data:{ tier:0, stat:'cha', className:'Бард', type:'Акт.', mana:'', cooldown:'', desc:'Проверка Харизмы для обмана (СЛ назначает мастер); при успехе жертва верит вам, пока не получит доказательств.', cond:'Общение', effect:'Убедительный обман до появления доказательств', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_11', category:'ability', name:'Вдохновение', builtin:true, data:{ tier:1, stat:'cha', className:'Бард', type:'Бонус.', mana:'5', cooldown:'2 хода', desc:'Союзник получает +d6 к следующему броску.', cond:'Бонусное действие', effect:'+d6 к следующему броску союзника', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_12', category:'ability', name:'Звуковой удар', builtin:true, data:{ tier:1, stat:'cha', className:'Бард', type:'Акт.', mana:'7', cooldown:'', desc:'Дальняя атака Харизмой, урон 2d6 звука + мод. Харизмы.', cond:'Основное действие', effect:'Урон 2d6 звука + мод. Харизмы', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_13', category:'ability', name:'Колыбельная', builtin:true, data:{ tier:1, stat:'cha', className:'Бард', type:'Акт.', mana:'7', cooldown:'3 хода', desc:'Цели рядом делают спасбросок Разум против СЛ 10 + мод. Харизмы; провал: засыпают на 2 хода или до урона.', cond:'Цели рядом', effect:'Спасбросок Разум или сон на 2 хода (до урона)', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_21', category:'ability', name:'Боевой гимн', builtin:true, data:{ tier:2, stat:'cha', className:'Бард', type:'Акт.', mana:'13', cooldown:'3 хода', desc:'Союзники рядом получают +2 к атаке и +2 к урону на 3 хода.', cond:'Союзники рядом', effect:'+2 к атаке и +2 к урону союзникам на 3 хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_22', category:'ability', name:'Замешательство', builtin:true, data:{ tier:2, stat:'cha', className:'Бард', type:'Акт.', mana:'12', cooldown:'3 хода', desc:'Цель делает спасбросок Разум против СЛ 10 + мод. Харизмы; провал: на 1 ход атакует ближайшего (решает мастер).', cond:'Основное действие', effect:'Спасбросок Разум или атака ближайшего на 1 ход', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_31', category:'ability', name:'Песнь перемирия', builtin:true, data:{ tier:3, stat:'cha', className:'Бард', type:'Акт.', mana:'20', cooldown:'4 хода', desc:'Враги, слышавшие песню, делают спасбросок Разум против СЛ 10 + мод. Харизмы; провал: прекращают бой на 2 хода (не работает на фанатиков).', cond:'Враги слышат песню (не фанатики)', effect:'Спасбросок Разум или прекращение боя на 2 хода', notes:'[ЧЕРНОВИК]' } },
+  { id:'builtin_cls_brd_32', category:'ability', name:'Аплодисменты мира', builtin:true, data:{ tier:3, stat:'cha', className:'Бард', type:'Реакц.', mana:'15', cooldown:'раз за бой', desc:'Когда союзник проваливает бросок, он бросает заново (раз за бой).', cond:'Союзник провалил бросок', effect:'Повторный бросок союзника', notes:'[ЧЕРНОВИК]' } },
+
   /* Враги: 3 примера по ориентирам */
   { id:'builtin_en_minion', category:'enemy', name:'Рядовой противник', builtin:true, data:{ hpMax:20, ac:12, initMod:1, notes:'[ЧЕРНОВИК] Ориентир (HP 15–25, КЗ 11–13), подгоняется под отряд', effectList:[] } },
   { id:'builtin_en_elite', category:'enemy', name:'Опасный противник', builtin:true, data:{ hpMax:38, ac:14, initMod:2, notes:'[ЧЕРНОВИК] Ориентир (HP 30–45, КЗ 13–15), подгоняется под отряд', effectList:[] } },
@@ -8532,7 +9049,14 @@ function normalizeLibraryEntry(e){
       materials: mats
     };
   } else if(cat === 'ability'){
+    const rawTier = cleanStr(d.tier);
+    const pt = parseInt(rawTier, 10);
+    const tier = (rawTier === '' || isNaN(pt)) ? '' : Math.max(0, Math.min(5, pt));
+    const stat = STAT_KEYS.includes(d.stat) ? d.stat : '';
     data = {
+      tier: tier,
+      stat: stat,
+      className: cleanStr(d.className),
       type: cleanStr(d.type),
       mana: cleanStr(d.mana),
       cooldown: cleanStr(d.cooldown),
@@ -8656,6 +9180,7 @@ function loadLibrary(){
 
 let libraryState = loadLibrary();
 let libActiveCategory = 'all';
+let libClassFilter = 'all';
 let libSearchQuery = '';
 let libEditingId = null;
 let libPendingAddEntry = null;
@@ -8678,11 +9203,14 @@ function libEntrySubtitle(e){
     return `Рецепт · ${statLabel(d.stat) || 'Сила'} · СЛ ${d.dc} · Редкость ${d.baseRarity}→${d.maxRarity}`;
   }
   if(e.category === 'ability'){
-    const parts = ['Способность'];
+    const parts = [];
+    if(d.className) parts.push(d.className);
+    const tLbl = abilityTierLabel(d.tier, false);
+    if(tLbl) parts.push(tLbl);
     if(d.type) parts.push(d.type);
     if(d.mana) parts.push('Мана ' + d.mana);
     if(d.cooldown) parts.push('КД ' + d.cooldown);
-    return parts.join(' · ');
+    return parts.join(' · ') || 'Способность';
   }
   if(e.category === 'enemy'){
     return `Враг · HP ${d.hpMax}, КЗ ${d.ac}, иниц. ${fmtMod(d.initMod || 0)}`;
@@ -8713,13 +9241,36 @@ function renderLibraryModal(){
   const listEl = document.getElementById('libEntriesList');
   if(!listEl) return;
 
+  const classWrap = document.getElementById('libClassFilterWrap');
+  const classSel = document.getElementById('libClassFilterSelect');
+  if(classWrap && classSel){
+    if(libActiveCategory === 'ability'){
+      const classSet = new Set(BASE_CLASSES_V14.map(x => x.name));
+      libraryState.entries.forEach(e => {
+        if(e.category === 'ability' && e.data && e.data.className) classSet.add(e.data.className);
+      });
+      const options = ['<option value="all">Все классы</option>']
+        .concat(Array.from(classSet).map(cn =>
+          `<option value="${attr(cn)}"${libClassFilter === cn ? ' selected' : ''}>${escapeHtml(cn)}</option>`
+        ));
+      classSel.innerHTML = options.join('');
+      classWrap.style.display = 'block';
+    } else {
+      classWrap.style.display = 'none';
+      libClassFilter = 'all';
+    }
+  }
+
   const filtered = libraryFilter(libraryState.entries, libActiveCategory, libSearchQuery);
-  if(filtered.length === 0){
+  const finalFiltered = (libActiveCategory === 'ability' && libClassFilter !== 'all')
+    ? filtered.filter(e => e.data && String(e.data.className || '').toLowerCase() === libClassFilter.toLowerCase())
+    : filtered;
+  if(finalFiltered.length === 0){
     listEl.innerHTML = `<div class="small-note" style="text-align:center; padding:24px 10px;">Ничего не найдено. Нажмите «+ Новая запись», чтобы создать свой шаблон.</div>`;
     return;
   }
 
-  listEl.innerHTML = filtered.map(e => {
+  listEl.innerHTML = finalFiltered.map(e => {
     const d = e.data || {};
     const desc = d.desc || d.notes || d.effect || '';
     return `
@@ -8838,6 +9389,10 @@ function applyLibraryEntryToChar(entry, targetChar){
   } else if(entry.category === 'ability'){
     targetChar.detailedAbilities.push({
       name: entry.name,
+      tier: d.tier === undefined ? '' : d.tier,
+      story: false,
+      stat: d.stat || '',
+      className: d.className || '',
       type: d.type || '',
       mana: d.mana || '',
       cooldown: d.cooldown || '',
@@ -8938,6 +9493,31 @@ function renderLibFormFields(cat, d){
   } else if(cat === 'ability'){
     wrap.innerHTML = `
       <div class="field-row">
+        <div class="field">
+          <label>Ступень (0–5)</label>
+          <select id="lf_ab_tier">
+            <option value=""${d.tier === '' || d.tier === undefined ? ' selected' : ''}>Не указана</option>
+            <option value="0"${String(d.tier) === '0' ? ' selected' : ''}>0 — Малый приём</option>
+            <option value="1"${String(d.tier) === '1' ? ' selected' : ''}>Ступень 1</option>
+            <option value="2"${String(d.tier) === '2' ? ' selected' : ''}>Ступень 2</option>
+            <option value="3"${String(d.tier) === '3' ? ' selected' : ''}>Ступень 3</option>
+            <option value="4"${String(d.tier) === '4' ? ' selected' : ''}>Ступень 4</option>
+            <option value="5"${String(d.tier) === '5' ? ' selected' : ''}>Ступень 5</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Класс</label>
+          <input type="text" id="lf_ab_class" value="${attr(d.className)}" placeholder="Воин, Маг...">
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Характеристика</label>
+        <select id="lf_ab_stat">
+          <option value=""${!d.stat ? ' selected' : ''}>Не указана</option>
+          ${STAT_KEYS.map(sk => `<option value="${sk}"${d.stat === sk ? ' selected' : ''}>${statLabel(sk)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field-row">
         <div class="field"><label>Тип</label><input type="text" id="lf_type" value="${attr(d.type)}" placeholder="Активная / Пассивная / Бонус."></div>
         <div class="field" style="flex:0.6;"><label>Мана</label><input type="text" id="lf_mana" value="${attr(d.mana)}"></div>
         <div class="field" style="flex:0.6;"><label>КД</label><input type="text" id="lf_cd" value="${attr(d.cooldown)}"></div>
@@ -9020,6 +9600,9 @@ function saveLibraryEntryForm(){
     };
   } else if(cat === 'ability'){
     data = {
+      tier: document.getElementById('lf_ab_tier').value,
+      className: document.getElementById('lf_ab_class').value,
+      stat: document.getElementById('lf_ab_stat').value,
       type: document.getElementById('lf_type').value,
       mana: document.getElementById('lf_mana').value,
       cooldown: document.getElementById('lf_cd').value,
@@ -9099,6 +9682,14 @@ function applyLibraryImport(entries, mode){
 }
 
 (function initLibraryUI(){
+  const classSel = document.getElementById('libClassFilterSelect');
+  if(classSel){
+    classSel.addEventListener('change', ()=>{
+      libClassFilter = classSel.value || 'all';
+      renderLibraryModal();
+    });
+  }
+
   const btnQuickCombat = document.getElementById('btnQuickCombat');
   const btnQuickLib = document.getElementById('btnQuickLibrary');
   const btnQuickHelp = document.getElementById('btnQuickHelp');
