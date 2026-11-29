@@ -9,6 +9,16 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>SMproject</title>
 <link rel="manifest" href="manifest.json">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('strannik_mirov_theme_v1') || 'obsidian';
+    var f = localStorage.getItem('strannik_mirov_font_scale_v1') || 'normal';
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.setAttribute('data-font-scale', f);
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
   --bg: #09090b;
@@ -2585,6 +2595,1541 @@ input, textarea, select{ max-width:100%; }
   padding: 8px 10px;
   font-size: 13px;
 }
+/* ---------- Темы оформления и размер текста (Патч 7.1) ---------- */
+:root{
+  --accent-primary: #ffffff;
+  --accent-primary-ink: #09090b;
+  --accent-grad: linear-gradient(180deg, #ffffff 0%, #d4d4dc 100%);
+  --bottom-nav-h: 64px;
+}
+
+/* 1. Тёмное фэнтези (графит + тёплое золото) */
+html[data-theme="fantasy"]{
+  --bg: #0f0d0a;
+  --card: #191510;
+  --card-sub: #221c15;
+  --ink: #f7f1e3;
+  --ink-2: #c5b699;
+  --ink-3: #8a7b60;
+  --line: #2e261c;
+  --line-strong: #463a2a;
+  --accent-soft: rgba(217, 167, 74, 0.14);
+  --accent-primary: #e5b557;
+  --accent-primary-ink: #141008;
+  --accent-grad: linear-gradient(180deg, #f0c975 0%, #c99738 100%);
+}
+
+/* 2. Неон / Киберпанк (индиго + циан) */
+html[data-theme="neon"]{
+  --bg: #070913;
+  --card: #0e1326;
+  --card-sub: #141b36;
+  --ink: #eef6ff;
+  --ink-2: #94a8d0;
+  --ink-3: #5b6e99;
+  --line: #1e294d;
+  --line-strong: #2d3e73;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-primary: #38bdf8;
+  --accent-primary-ink: #05101c;
+  --accent-grad: linear-gradient(180deg, #67e8f9 0%, #0ea5e9 100%);
+}
+
+/* 3. Багровый данж (уголь + глубокий алый) */
+html[data-theme="crimson"]{
+  --bg: #0d090a;
+  --card: #171012;
+  --card-sub: #211619;
+  --ink: #f7edef;
+  --ink-2: #c4a3aa;
+  --ink-3: #85636b;
+  --line: #2e1e23;
+  --line-strong: #472d35;
+  --accent-soft: rgba(244, 63, 94, 0.14);
+  --accent-primary: #f43f5e;
+  --accent-primary-ink: #ffffff;
+  --accent-grad: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+}
+
+/* 4. Светлый пергамент (дневной режим) */
+html[data-theme="parchment"]{
+  --bg: #f3ede0;
+  --card: #fbf7ee;
+  --card-sub: #efe7d6;
+  --ink: #1e1a14;
+  --ink-2: #574e40;
+  --ink-3: #8c7f6a;
+  --line: #ded4c0;
+  --line-strong: #c5b79c;
+  --accent-soft: rgba(139, 90, 43, 0.10);
+  --good-soft: rgba(22, 163, 74, 0.14);
+  --hp-soft: rgba(220, 38, 38, 0.12);
+  --shadow-sm: 0 2px 6px rgba(45, 35, 20, 0.06);
+  --shadow-md: 0 8px 20px rgba(45, 35, 20, 0.10);
+  --shadow-lg: 0 18px 40px rgba(45, 35, 20, 0.18);
+  --accent-primary: #2c241b;
+  --accent-primary-ink: #fbf7ee;
+  --accent-grad: linear-gradient(180deg, #3d3226 0%, #241d15 100%);
+}
+
+/* Привязка акцентных кнопок к выбранной теме */
+.btn-primary,
+.primary-btn,
+.fab,
+.qb-panel-d20,
+.rec-quick-btn{
+  background: var(--accent-grad) !important;
+  color: var(--accent-primary-ink) !important;
+}
+.tab-bottom.active .tab-b-icon,
+.lib-cat-tab.active,
+.ab-filter-chip.active,
+.inv-view-btn.active{
+  background: var(--accent-primary) !important;
+  color: var(--accent-primary-ink) !important;
+  border-color: var(--accent-primary) !important;
+}
+html[data-theme="parchment"] .field select option{
+  background: var(--card);
+  color: var(--ink);
+}
+html[data-theme="parchment"] .quickbar-panel{
+  background: rgba(251, 247, 238, 0.96);
+}
+html[data-theme="parchment"] .qb-fab-toggle{
+  background: linear-gradient(145deg, #fbf7ee 0%, #e6dcc8 100%);
+}
+html[data-theme="parchment"] .qb-fab-toggle.is-open{
+  background: var(--accent-grad);
+  color: var(--accent-primary-ink);
+  border-color: var(--accent-primary);
+}
+html[data-theme="parchment"] .toast{
+  background: #2c241b;
+  color: #fbf7ee;
+}
+html[data-theme="parchment"] .toast-undo-btn{
+  background: #fbf7ee;
+  color: #2c241b;
+}
+
+/* Крупный размер шрифта */
+html[data-font-scale="large"]{
+  font-size: 112.5%;
+}
+html[data-font-scale="large"] .field input,
+html[data-font-scale="large"] .field textarea,
+html[data-font-scale="large"] .field select,
+html[data-font-scale="large"] .item-name-input{
+  font-size: 16px;
+}
+html[data-font-scale="large"] .item-acc-name{
+  font-size: 15.5px;
+}
+html[data-font-scale="large"] .small-note,
+html[data-font-scale="large"] .hint-spoiler .hint-body{
+  font-size: 13px;
+}
+
+/* ---------- Нижняя панель навигации (Bottom Bar) ---------- */
+#view-sheet .tabs{
+  display: none !important;
+}
+#view-sheet .view{
+  padding-bottom: calc(var(--bottom-nav-h) + 84px + env(safe-area-inset-bottom)) !important;
+}
+.bottom-nav{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  background: var(--card);
+  border-top: 1px solid var(--line-strong);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+.tab-bottom{
+  background: transparent;
+  border: none;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 2px;
+  border-radius: 12px;
+  cursor: pointer;
+  min-width: 0;
+  transition: color 0.12s ease, transform 0.1s ease;
+}
+.tab-bottom:active{
+  transform: scale(0.93);
+}
+.tab-b-icon{
+  width: 34px;
+  height: 24px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 1;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.tab-b-label{
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.tab-bottom.active{
+  color: var(--ink);
+}
+
+/* Поднимаем плавающую кнопку и панель HP/Маны над нижней навигацией */
+#view-sheet .quickbar-float{
+  bottom: calc(var(--bottom-nav-h) + 12px + env(safe-area-inset-bottom)) !important;
+}
+
+/* ---------- Панель быстрого доступа на главном экране (4 кнопки) ---------- */
+.list-quick-actions{
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+}
+
+/* ---------- Модальное окно выбора темы и шрифта ---------- */
+.theme-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.theme-option{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background: var(--card-sub);
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: 13px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, transform 0.1s ease;
+}
+.theme-option:active{
+  transform: scale(0.98);
+}
+.theme-option.active{
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 1px var(--accent-primary);
+}
+.theme-swatch-row{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.theme-swatch{
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid rgba(128,128,128,0.4);
+}
+.font-scale-switch{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.font-scale-btn{
+  background: var(--card-sub);
+  border: 1.5px solid var(--line-strong);
+  color: var(--ink-2);
+  border-radius: 11px;
+  padding: 10px 8px;
+  font-size: 13px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.font-scale-btn.active{
+  border-color: var(--accent-primary);
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+/* ---------- Режим «Игра / Правка» и RPG-плитки (Патч 7.2) ---------- */
+.play-mode-pill{
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card-sub);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease, background 0.12s ease, color 0.12s ease;
+}
+.play-mode-pill:active{
+  transform: scale(0.94);
+}
+.play-mode-pill.is-edit{
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  border-color: var(--accent-primary);
+}
+
+/* Баннер активных эффектов на главной вкладке */
+.active-effects-banner{
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+.active-effects-banner-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 750;
+  color: var(--ink-2);
+  margin-bottom: 7px;
+}
+.active-effects-chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.active-ef-pill{
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.active-ef-pill span{
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+
+/* Режим ИГРА: скрываем лишние поля правки в шапке профиля */
+#view-sheet.mode-play .edit-only-block{
+  display: none !important;
+}
+#view-sheet.mode-edit .play-only-block{
+  display: none !important;
+}
+
+/* Компактная карточка героя в режиме ИГРА */
+.play-hero-summary{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.play-hero-chip{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.play-hero-chip.is-level{
+  background: var(--accent-soft);
+  border-color: var(--accent-primary);
+}
+
+/* Кликабельные RPG-плитки характеристик и боя (режим ИГРА) */
+.play-stat-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.play-stat-tile{
+  background: linear-gradient(180deg, var(--card-sub) 0%, var(--card) 100%);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 15px;
+  padding: 11px 10px;
+  text-align: center;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.1s ease, border-color 0.12s ease;
+}
+.play-stat-tile:active{
+  transform: scale(0.95);
+  border-color: var(--accent-primary);
+}
+.play-stat-title{
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+.play-stat-mod{
+  font-size: 26px;
+  font-weight: 850;
+  font-family: var(--font-mono);
+  line-height: 1.1;
+  color: var(--ink);
+}
+.play-stat-sub{
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--ink-3);
+}
+
+.play-combat-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.play-combat-tile{
+  background: var(--card-sub);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 13px;
+  padding: 10px 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease;
+}
+.play-combat-tile:active{
+  transform: scale(0.95);
+  border-color: var(--accent-primary);
+}
+.play-combat-tile.is-ac{
+  grid-column: 1 / -1;
+  background: var(--accent-soft);
+  border-color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: default;
+}
+.play-combat-tile.is-ac:active{
+  transform: none;
+}
+.play-combat-lbl{
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 750;
+  color: var(--ink-2);
+}
+.play-combat-val{
+  font-size: 20px;
+  font-weight: 850;
+  font-family: var(--font-mono);
+  color: var(--ink);
+  margin-top: 2px;
+}
+.play-combat-tile.is-ac .play-combat-val{
+  font-size: 24px;
+  margin-top: 0;
+}
+
+@media (max-width: 360px){
+  .play-mode-pill{
+    padding: 0 8px;
+    font-size: 11px;
+  }
+}
+/* ---------- Патч 7.4.1: Временные HP, Избранное, Аватарки, Слоты, Шкала мира ---------- */
+
+/* Временные HP поверх полоски HP */
+.pool-bar{
+  position: relative;
+}
+.pool-bar-temp{
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(90deg, #38bdf8 0%, #facc15 100%);
+  box-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
+  border-radius: 999px;
+  pointer-events: none;
+  transition: width 0.2s ease;
+  opacity: 0.92;
+}
+.temp-hp-row{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 11px;
+  flex-wrap: wrap;
+}
+.temp-hp-label{
+  font-size: 11px;
+  font-weight: 800;
+  color: #facc15;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+html[data-theme="parchment"] .temp-hp-label{
+  color: #b45309;
+}
+.temp-hp-controls{
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.temp-hp-input{
+  width: 54px !important;
+  padding: 4px 4px !important;
+  font-size: 14px !important;
+  font-weight: 800;
+  font-family: var(--font-mono) !important;
+  text-align: center;
+}
+.temp-hp-mini-btn{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+.temp-hp-mini-btn:active{
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+}
+.qb-temp-bar{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--line);
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
+/* Звёздочка избранного и панель избранных способностей */
+.ab-fav-btn{
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-3);
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+}
+.ab-fav-btn.is-fav{
+  color: #facc15;
+  border-color: rgba(250, 204, 21, 0.55);
+  background: rgba(250, 204, 21, 0.12);
+}
+html[data-theme="parchment"] .ab-fav-btn.is-fav{
+  color: #b45309;
+  border-color: #b45309;
+}
+.fav-abilities-grid{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fav-ab-card{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  border-radius: 13px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fav-ab-info{
+  min-width: 0;
+  flex: 1;
+}
+.fav-ab-name{
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fav-ab-sub{
+  font-size: 11px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fav-ab-actions{
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* Богатые карточки героев и аватарки */
+.char-card{
+  align-items: stretch !important;
+  padding: 12px !important;
+  gap: 11px !important;
+}
+.char-avatar{
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 14px !important;
+  font-size: 22px !important;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+  align-self: center;
+}
+.char-avatar img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.char-card-bars{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 7px;
+}
+.char-mini-pool{
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.char-mini-pool-lbl{
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 750;
+  color: var(--ink-2);
+}
+.char-mini-track{
+  height: 5px;
+  border-radius: 999px;
+  background: var(--card-sub);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  position: relative;
+}
+.char-mini-fill-hp{
+  height: 100%;
+  background: #29b37a;
+}
+.char-mini-fill-mana{
+  height: 100%;
+  background: #3b82f6;
+}
+.char-card-right{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+/* Настройка аватарки в режиме Правка */
+.avatar-editor-box{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card-sub);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+.avatar-preview{
+  width: 56px;
+  height: 56px;
+  border-radius: 15px;
+  background: var(--card);
+  border: 1.5px solid var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 800;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.avatar-preview img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.avatar-presets{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.avatar-preset-btn{
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.avatar-preset-btn.active{
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+/* Слоты снаряжения */
+.equip-slot-card{
+  background: var(--card-sub);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 10px;
+  margin-bottom: 8px;
+}
+.equip-slot-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+.equip-slot-lbl{
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.equip-pick-btn{
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.equip-pick-btn:active{
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+}
+
+/* Визуальная шкала «Внимание мира» (0–5) */
+.world-att-segments{
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin: 10px 0 8px;
+}
+.world-att-seg{
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-3);
+  font-size: 11.5px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+}
+.world-att-seg:active{
+  transform: scale(0.93);
+}
+.world-att-seg.is-on.lvl-1{ background: rgba(41,179,122,0.28); border-color: #29b37a; color: #5ce6ae; }
+.world-att-seg.is-on.lvl-2{ background: rgba(234,179,8,0.25); border-color: #eab308; color: #fde047; }
+.world-att-seg.is-on.lvl-3{ background: rgba(249,115,22,0.28); border-color: #f97316; color: #fdba74; }
+.world-att-seg.is-on.lvl-4{ background: rgba(239,68,68,0.30); border-color: #ef4444; color: #fca5a5; }
+.world-att-seg.is-on.lvl-5{ background: #dc2626; border-color: #fca5a5; color: #ffffff; box-shadow: 0 0 10px rgba(220,38,38,0.45); }
+.world-att-status-text{
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+/* ---------- Компактная шапка листа и скрытие Врем. HP (Патч 7.4.2) ---------- */
+#view-sheet > .tabs,
+#view-sheet .tabs{
+  display: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+}
+
+.temp-hp-row,
+.qb-temp-bar,
+.pool-bar-temp{
+  display: none !important;
+}
+
+#view-sheet .topbar{
+  gap: 8px;
+  padding: 10px 12px;
+}
+#view-sheet .topbar-title{
+  min-width: 0;
+  flex: 1;
+}
+#view-sheet .topbar-title h2,
+#view-sheet #sheetName{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sheet-menu-btn{
+  position: relative;
+  width: 36px !important;
+  height: 36px !important;
+  font-size: 18px !important;
+}
+.sheet-menu-cloud-dot{
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px solid var(--card);
+}
+.sheet-menu-dropdown{
+  min-width: 225px;
+}
+.sheet-menu-sep{
+  height: 1px;
+  background: var(--line);
+  margin: 4px 6px;
+}
+.sheet-menu-item.is-danger{
+  color: #ff8589;
+}
+/* ---------- Живой d20, криты и пустые состояния (Патч 7.5) ---------- */
+@keyframes crit20-glow{
+  0%{ transform: scale(0.86); box-shadow: 0 0 0 rgba(250, 204, 21, 0); }
+  55%{ transform: scale(1.06); box-shadow: 0 0 28px rgba(250, 204, 21, 0.55); }
+  100%{ transform: scale(1); box-shadow: 0 0 18px rgba(250, 204, 21, 0.30); }
+}
+@keyframes crit1-shake{
+  0%, 100%{ transform: translateX(0); }
+  20%{ transform: translateX(-7px); }
+  40%{ transform: translateX(7px); }
+  60%{ transform: translateX(-5px); }
+  80%{ transform: translateX(5px); }
+}
+
+.roll-modal-card{
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.roll-modal-card.is-crit20{
+  border-color: #facc15 !important;
+  animation: crit20-glow 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15) forwards;
+}
+.roll-modal-card.is-crit20 .roll-total{
+  color: #facc15 !important;
+  text-shadow: 0 0 16px rgba(250, 204, 21, 0.45);
+}
+html[data-theme="parchment"] .roll-modal-card.is-crit20 .roll-total{
+  color: #b45309 !important;
+  text-shadow: none;
+}
+
+.roll-modal-card.is-crit1{
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 22px rgba(239, 68, 68, 0.35);
+  animation: crit1-shake 0.36s ease;
+}
+.roll-modal-card.is-crit1 .roll-total{
+  color: #f87171 !important;
+}
+.roll-total.is-rolling{
+  opacity: 0.72;
+  transform: scale(0.95);
+  transition: transform 0.08s ease, opacity 0.08s ease;
+}
+
+/* Пустые состояния (Empty States) */
+.empty-state-box{
+  background: var(--card-sub);
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  padding: 20px 14px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.empty-state-icon{
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.empty-state-title{
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.empty-state-text{
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+}
+/* ---------- Возврат верхних вкладок и удаление нижней панели (Патч 7.6) ---------- */
+#view-sheet > .tabs,
+#view-sheet .tabs{
+  display: flex !important;
+  height: auto !important;
+  overflow-x: auto !important;
+  padding: 0 12px !important;
+  margin: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+.bottom-nav{
+  display: none !important;
+}
+
+#view-sheet .view{
+  padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;
+}
+
+#view-sheet .quickbar-float{
+  bottom: calc(14px + env(safe-area-inset-bottom)) !important;
+}
+/* ---------- Фикс наложения меню, тем оформления и UX (Патч 7.7) ---------- */
+
+/* 1. Выпадающее меню всегда поверх контента листа */
+.topbar{
+  position: relative;
+  z-index: 50;
+  background: var(--card);
+}
+.sheet-menu-dropdown{
+  z-index: 80;
+}
+
+/* Аккуратный бейдж облака в углу кнопки ⋮ (не налезает на точки) */
+.sheet-menu-cloud-dot{
+  top: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--bg);
+}
+
+/* 2. Исправление всех 5 тем оформления (убираем хардкод чёрного фона) */
+html[data-theme="fantasy"]{
+  --bg-grad: linear-gradient(180deg, #17130e 0%, #0f0d0a 55%, #090806 100%);
+}
+html[data-theme="neon"]{
+  --bg-grad: linear-gradient(180deg, #0c1226 0%, #070913 55%, #04060d 100%);
+}
+html[data-theme="crimson"]{
+  --bg-grad: linear-gradient(180deg, #160d10 0%, #0d090a 55%, #080506 100%);
+}
+html[data-theme="parchment"]{
+  --bg-grad: linear-gradient(180deg, #f8f3e8 0%, #f3ede0 55%, #eae1cf 100%);
+}
+
+.char-card{
+  background: linear-gradient(180deg, var(--card-sub) 0%, var(--card) 100%);
+}
+.section-title{
+  background: linear-gradient(90deg, var(--card-sub) 0%, var(--card) 100%);
+}
+.section-title::before,
+.inv-title-left::before{
+  background: var(--accent-primary);
+}
+.tab.active{
+  color: var(--ink);
+  border-bottom-color: var(--accent-primary);
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.stat-cell:focus-within{
+  border-color: var(--accent-primary);
+  background: var(--card);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.roll-chip{
+  background: var(--accent-grad);
+  color: var(--accent-primary-ink);
+}
+.toggle-chip.on,
+.auth-tab.active{
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  border-color: var(--accent-primary);
+}
+.inv-slot{
+  background: linear-gradient(180deg, var(--card-sub) 0%, var(--card) 100%);
+}
+
+/* Адаптация светлой темы «Светлый пергамент» для тёмных элементов */
+html[data-theme="parchment"] .pool-bar{
+  background: #dfd6c3;
+  box-shadow: inset 0 1px 2px rgba(45, 35, 20, 0.14);
+}
+html[data-theme="parchment"] .item-acc-body{
+  background: rgba(139, 90, 43, 0.04);
+}
+html[data-theme="parchment"] .inv-slot-qty,
+html[data-theme="parchment"] .inv-slot-rarity{
+  background: rgba(251, 247, 238, 0.92);
+  color: var(--ink);
+}
+html[data-theme="parchment"] .char-avatar{
+  background: linear-gradient(145deg, #3d3226, #241d15);
+  color: #fbf7ee;
+}
+html[data-theme="parchment"] .d20-shape{
+  background: linear-gradient(150deg, #3d3226 0%, #1e1812 100%);
+  color: #fbf7ee;
+}
+html[data-theme="parchment"] .dice-btn[data-sides="20"]{
+  background: var(--accent-grad);
+  color: var(--accent-primary-ink);
+  border-color: var(--accent-primary);
+}
+
+/* 3. Сворачиваемые спасброски смерти (компактно при HP > 0) */
+.death-saves-box summary.ds-head{
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0;
+}
+.death-saves-box summary.ds-head::-webkit-details-marker{
+  display: none;
+}
+.death-saves-box[open] summary.ds-head{
+  margin-bottom: 9px;
+}
+.death-saves-box summary.ds-head .ds-title::before{
+  content: '▸ ';
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+.death-saves-box[open] summary.ds-head .ds-title::before{
+  transform: rotate(90deg);
+}
+/* ---------- Патч 8Б: Окно «Кампании» и адаптивный ряд кнопок ---------- */
+.list-quick-actions{
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.list-quick-actions .list-quick-btn{
+  flex: 1 1 calc(33.333% - 6px);
+  min-width: 88px;
+}
+
+.camp-modal{
+  width: 100%;
+  max-width: 480px;
+  max-height: 92vh;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px 14px;
+}
+.camp-body{
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 2px;
+}
+.camp-banner{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  flex-shrink: 0;
+}
+.camp-banner.is-warn{
+  border-color: rgba(234, 179, 8, 0.5);
+  background: rgba(234, 179, 8, 0.08);
+  color: #fde047;
+}
+html[data-theme="parchment"] .camp-banner.is-warn{
+  color: #92400e;
+  border-color: rgba(180, 83, 9, 0.45);
+}
+.camp-toolbar{
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+.camp-toolbar button{
+  flex: 1;
+  min-width: 120px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.camp-toolbar button:disabled{
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.camp-section-label{
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  margin: 12px 0 7px;
+}
+.camp-section-label:first-child{
+  margin-top: 2px;
+}
+.camp-card{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.12s ease;
+}
+.camp-card:active{
+  transform: scale(0.985);
+  border-color: var(--accent-primary);
+}
+.camp-card-head{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.camp-card-title{
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: break-word;
+}
+.camp-card-world{
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-bottom: 5px;
+}
+.camp-card-desc{
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+.camp-card-meta{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+.camp-status-pill{
+  font-size: 10px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--card);
+  color: var(--ink-2);
+}
+.camp-status-pill.is-open{
+  color: #5ce6ae;
+  border-color: rgba(41, 179, 122, 0.45);
+  background: var(--good-soft);
+}
+.camp-status-pill.is-closed{
+  color: #ff8589;
+  border-color: rgba(229, 72, 77, 0.45);
+  background: var(--hp-soft);
+}
+.camp-code-pill{
+  font-size: 10.5px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  padding: 2px 8px;
+  border-radius: 7px;
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  letter-spacing: 0.04em;
+}
+.camp-subform{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  border-radius: 13px;
+  padding: 11px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.camp-subform.hidden{
+  display: none;
+}
+.camp-loading{
+  text-align: center;
+  padding: 22px 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+}
+.camp-sync-warn{
+  background: var(--hp-soft);
+  border: 1px solid rgba(229, 72, 77, 0.45);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  color: #ff9ea1;
+  line-height: 1.4;
+  margin-bottom: 8px;
+}
+/* ---------- Патч 8В: Экран кампании и Сводка (только чтение) ---------- */
+.camp-tabs{
+  display: flex;
+  gap: 5px;
+  background: var(--card-sub);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+}
+.camp-tab-btn{
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--ink-2);
+  border-radius: 9px;
+  padding: 8px 6px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.camp-tab-btn.active{
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+}
+
+.camp-member-card{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+}
+.camp-member-head{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.camp-member-name{
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  word-break: break-word;
+}
+.camp-member-sub{
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.camp-member-stats{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--ink-2);
+}
+.camp-stat-chip{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 3px 7px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.camp-member-actions{
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.camp-member-actions button{
+  flex: 1;
+  min-width: 100px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.camp-member-actions button:disabled{
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.camp-inline-confirm{
+  margin-top: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: var(--hp-soft);
+  border: 1px solid rgba(229, 72, 77, 0.45);
+  color: #ff9ea1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.camp-inline-confirm.hidden{
+  display: none;
+}
+
+.camp-event-card{
+  background: var(--card-sub);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.camp-event-head{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+}
+.camp-event-title{
+  font-size: 13.5px;
+  font-weight: 750;
+  color: var(--ink);
+  word-break: break-word;
+  margin-bottom: 3px;
+}
+.camp-event-details{
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.camp-gm-code-box{
+  background: var(--card-sub);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.camp-gm-code-big{
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin: 6px 0 10px;
+  word-break: break-all;
+}
+.camp-gm-form-box{
+  background: var(--card-sub);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 11px 12px;
+  margin-bottom: 10px;
+}
+.camp-gm-form-title{
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  margin-bottom: 8px;
+}
+
+/* Сводка персонажа для мастера (только чтение) */
+.gm-sum-block{
+  background: var(--card-sub);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.gm-sum-title{
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 800;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  margin-bottom: 8px;
+}
+.gm-sum-stat-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.gm-sum-stat-cell{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 7px 5px;
+  text-align: center;
+}
+.gm-sum-list-row{
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.gm-sum-list-row:last-child{
+  border-bottom: none;
+  padding-bottom: 0;
+}
+/* ---------- Патч 8Г: Окно выдачи наград мастером ---------- */
+.gm-rw-kind-grid{
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.gm-rw-kind-btn{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-2);
+  border-radius: 10px;
+  padding: 8px 4px;
+  font-size: 11.5px;
+  font-weight: 750;
+  cursor: pointer;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gm-rw-kind-btn.active{
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  border-color: var(--accent-primary);
+}
+.gm-rw-preview{
+  background: var(--card-sub);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 10px 0 12px;
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.gm-rw-preview-label{
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  margin-bottom: 4px;
+}
+.gm-rw-step-row{
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.gm-rw-step-row button{
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
 </style>
 </head>
 <body>
@@ -2597,9 +4142,7 @@ input, textarea, select{ max-width:100%; }
         <span class="eyebrow">Мультивселенная</span>
         <h1 style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">SMproject</h1>
       </div>
-      <div style="display:flex; align-items:center; gap:5px; flex-shrink:0;">
-        <button type="button" class="icon-btn help-icon-btn" id="btnOpenCombat" title="Панель боя" aria-label="Панель боя">⚔</button>
-        <button type="button" class="icon-btn help-icon-btn" id="btnOpenHelpList" title="Справка мастера" aria-label="Справка мастера">?</button>
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
         <button class="cloud-pill" id="btnOpenCloud" title="Облачное сохранение и аккаунт">
           <span class="cloud-dot" id="cloudDotMain"></span>
           <span id="cloudLabelMain">Локально</span>
@@ -2609,7 +4152,9 @@ input, textarea, select{ max-width:100%; }
     </div>
     <div class="list-quick-actions">
       <button type="button" class="list-quick-btn" id="btnQuickCombat">⚔ Бой</button>
-      <button type="button" class="list-quick-btn" id="btnQuickLibrary">📚 Библиотека</button>
+      <button type="button" class="list-quick-btn" id="btnQuickCampaigns">🏰 Кампании</button>
+      <button type="button" class="list-quick-btn" id="btnQuickLibrary">📚 Библиот.</button>
+      <button type="button" class="list-quick-btn" id="btnQuickTheme">🎨 Вид</button>
       <button type="button" class="list-quick-btn" id="btnQuickHelp">? Справка</button>
     </div>
     <div class="view">
@@ -2625,19 +4170,24 @@ input, textarea, select{ max-width:100%; }
         <span class="eyebrow" id="sheetWorld">—</span>
         <h1 id="sheetName" style="font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Персонаж</h1>
       </div>
-      <div style="display:flex; align-items:center; gap:4px; flex-shrink:0;">
-        <button type="button" class="icon-btn help-icon-btn" id="btnOpenHelpSheet" title="Справка мастера" aria-label="Справка мастера">?</button>
-        <button class="icon-btn" id="btnSheetCloud" title="Статус синхронизации" style="width:36px; height:36px; font-size:14px;">
-          <span class="cloud-dot" id="cloudDotSheet"></span>
-        </button>
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+        <button type="button" class="play-mode-pill" id="btnTogglePlayMode" title="Переключить режим Игра / Правка">👁 Игра</button>
         <div class="sheet-menu-wrap">
-          <button type="button" class="icon-btn" id="btnSheetMenu" title="Действия с персонажем" aria-label="Действия с персонажем" style="width:36px; height:36px; font-size:17px;">⋮</button>
+          <button type="button" class="icon-btn sheet-menu-btn" id="btnSheetMenu" title="Меню листа" aria-label="Меню листа">
+            ⋮
+            <span class="cloud-dot sheet-menu-cloud-dot" id="cloudDotSheet"></span>
+          </button>
           <div class="sheet-menu-dropdown hidden" id="sheetMenuDropdown">
+            <button type="button" class="sheet-menu-item" id="btnSheetCloud">☁ Облако и синхронизация</button>
+            <button type="button" class="sheet-menu-item" id="btnOpenHelpSheet">? Справка мастера</button>
+            <button type="button" class="sheet-menu-item" id="btnOpenThemeFromSheet">🎨 Тема и размер текста</button>
+            <div class="sheet-menu-sep"></div>
             <button type="button" class="sheet-menu-item" id="btnExportSingleChar">⬇ Скачать этого персонажа</button>
             <button type="button" class="sheet-menu-item" id="btnDuplicateChar">⧉ Дублировать персонажа</button>
+            <div class="sheet-menu-sep"></div>
+            <button type="button" class="sheet-menu-item is-danger" id="btnDeleteChar">🗑 Удалить персонажа</button>
           </div>
         </div>
-        <button class="icon-btn" id="btnDeleteChar" style="width:36px; height:36px; font-size:16px;">🗑</button>
       </div>
     </div>
     <div class="tabbar">
@@ -2905,6 +4455,7 @@ input, textarea, select{ max-width:100%; }
       <div class="cloud-box">
         <div>Аккаунт: <strong id="cloudUserEmail">—</strong></div>
         <div style="margin-top:4px;">Роль (серверная): <strong id="cloudUserRole">Игрок</strong></div>
+        <div id="cloudPlayerRoleHint" style="margin-top:3px; font-size:11.5px; color:var(--ink-2); display:none;">Роль мастера выдаёт администратор</div>
         <div style="margin-top:4px;">Статус: <strong id="cloudSyncStatusText">Синхронизировано</strong></div>
       </div>
 
@@ -3157,6 +4708,183 @@ input, textarea, select{ max-width:100%; }
   </div>
 </div>
 
+<div class="modal-overlay hidden" id="modalTheme">
+  <div class="form-modal" style="max-width:390px; max-height:90vh; overflow-y:auto;">
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px;">
+      <h2 style="margin:0; font-size:17px;">🎨 Внешний вид</h2>
+      <button type="button" class="icon-btn" id="btnCloseThemeTop" style="width:32px; height:32px; font-size:15px;">✕</button>
+    </div>
+
+    <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-2); font-weight:700; margin-bottom:8px;">Тема оформления</div>
+    <div class="theme-grid" id="themeOptionsList"></div>
+
+    <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-2); font-weight:700; margin-bottom:8px;">Размер текста</div>
+    <div class="font-scale-switch">
+      <button type="button" class="font-scale-btn" id="btnFontNormal" data-font="normal">Стандартный</button>
+      <button type="button" class="font-scale-btn" id="btnFontLarge" data-font="large">Крупный (+12%)</button>
+    </div>
+
+    <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.08em; color:var(--ink-2); font-weight:700; margin:12px 0 8px;">Анимация кубика и вибрация</div>
+    <div class="font-scale-switch">
+      <button type="button" class="font-scale-btn" id="btnFxOn">Включены</button>
+      <button type="button" class="font-scale-btn" id="btnFxOff">Выключены</button>
+    </div>
+
+    <div class="actions" style="margin-top:16px;">
+      <button type="button" class="btn-primary" id="btnCloseTheme">Готово</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modalCampaigns">
+  <div class="form-modal camp-modal">
+    <div class="combat-header-bar">
+      <h2 style="margin:0; font-size:17px;">🏰 Кампании</h2>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <button type="button" class="world-att-reset-btn" id="btnCampRefresh">↻ Обновить</button>
+        <button type="button" class="icon-btn" id="btnCloseCampaigns" style="width:32px; height:32px; font-size:15px;">✕</button>
+      </div>
+    </div>
+
+    <div id="campAuthBox" class="camp-banner" style="display:none; text-align:center;">
+      <div style="font-weight:750; color:var(--ink); margin-bottom:6px;">Для кампаний нужен вход в аккаунт</div>
+      <div style="margin-bottom:10px;">Войдите в облако, чтобы создавать кампании, вступать по коду и видеть события группы.</div>
+      <button type="button" class="btn-primary" id="btnCampOpenCloud" style="width:100%; padding:10px; border-radius:10px; font-size:13px; font-weight:750; cursor:pointer;">Открыть облако</button>
+    </div>
+
+    <div id="campOfflineBanner" class="camp-banner is-warn" style="display:none;">
+      Нет сети. Показаны последние загруженные данные (только чтение, действия записи недоступны).
+    </div>
+
+    <div id="campMainControls" style="display:none; flex-direction:column; flex:1; min-height:0;">
+      <div class="camp-toolbar">
+        <button type="button" class="btn-primary" id="btnCampToggleCreate" style="display:none;">+ Создать кампанию</button>
+        <button type="button" class="btn-secondary" id="btnCampToggleJoin">Вступить по коду</button>
+      </div>
+
+      <div id="campPlayerRoleHint" class="camp-banner" style="display:none;">
+        Чтобы вести кампании, нужна роль мастера: её выдаёт администратор.
+      </div>
+
+      <div class="camp-subform hidden" id="campCreateForm">
+        <div style="font-size:13px; font-weight:800; color:var(--ink); margin-bottom:8px;">Новая кампания</div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>Название (обязательно, до 120 симв.)</label>
+          <input type="text" id="camp_new_title" maxlength="120" placeholder="Например, Хроники Разлома">
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>Стартовый мир (до 200 симв.)</label>
+          <input type="text" id="camp_new_world" maxlength="200" placeholder="Например, Северные земли">
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>Описание (до 4000 симв.)</label>
+          <textarea id="camp_new_desc" maxlength="4000" placeholder="Краткий сюжет, правила стола..."></textarea>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-secondary" id="btnCampCreateCancel" style="flex:1; padding:9px; border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer;">Отмена</button>
+          <button type="button" class="btn-primary" id="btnCampCreateSubmit" style="flex:1; padding:9px; border-radius:10px; font-size:12.5px; font-weight:750; cursor:pointer;">Создать</button>
+        </div>
+      </div>
+
+      <div class="camp-subform hidden" id="campJoinForm">
+        <div style="font-size:13px; font-weight:800; color:var(--ink); margin-bottom:8px;">Вступление в кампанию</div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>Код приглашения</label>
+          <input type="text" id="camp_join_code" placeholder="WRLD-XXXX-XXXX" autocapitalize="characters" autocomplete="off">
+        </div>
+        <div class="field" style="margin-bottom:8px;">
+          <label>Ваш персонаж</label>
+          <select id="camp_join_char"></select>
+        </div>
+        <div id="campJoinSyncWarn" class="camp-sync-warn" style="display:none;">
+          Этот персонаж не синхронизирован с облаком (или есть несохранённые правки). Сначала синхронизируйте его в окне «Облако».
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn-secondary" id="btnCampJoinCancel" style="flex:1; padding:9px; border-radius:10px; font-size:12.5px; font-weight:700; cursor:pointer;">Отмена</button>
+          <button type="button" class="btn-primary" id="btnCampJoinSubmit" style="flex:1; padding:9px; border-radius:10px; font-size:12.5px; font-weight:750; cursor:pointer;">Вступить</button>
+        </div>
+      </div>
+
+      <div id="campLoadingIndicator" class="camp-loading" style="display:none;">Загрузка кампаний...</div>
+      <div class="camp-body" id="campListsContainer"></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modalCampaignDetail">
+  <div class="form-modal camp-modal">
+    <div class="combat-header-bar">
+      <div style="min-width:0; flex:1;">
+        <div id="campDetailWorld" style="font-size:10px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">—</div>
+        <h2 id="campDetailTitle" style="margin:2px 0 0; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Кампания</h2>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+        <button type="button" class="world-att-reset-btn" id="btnCampDetailRefresh">↻ Обновить</button>
+        <button type="button" class="icon-btn" id="btnCloseCampaignDetail" style="width:32px; height:32px; font-size:15px;">✕</button>
+      </div>
+    </div>
+
+    <div id="campDetailOfflineBanner" class="camp-banner is-warn" style="display:none;">
+      Нет сети. Показаны последние загруженные данные (только чтение).
+    </div>
+
+    <div class="camp-tabs" id="campDetailTabs">
+      <button type="button" class="camp-tab-btn active" data-camp-tab="members">Участники</button>
+      <button type="button" class="camp-tab-btn" data-camp-tab="events">Лента</button>
+      <button type="button" class="camp-tab-btn" data-camp-tab="gm" id="btnCampTabGm" style="display:none;">Мастер</button>
+    </div>
+
+    <div id="campDetailLoading" class="camp-loading" style="display:none;">Загрузка данных кампании...</div>
+    <div class="camp-body" id="campDetailBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modalGmSummary" style="z-index:110;">
+  <div class="form-modal camp-modal">
+    <div class="combat-header-bar">
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:10px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-2);">Сводка (только чтение)</div>
+        <h2 id="gmSummaryTitle" style="margin:2px 0 0; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Персонаж</h2>
+      </div>
+      <button type="button" class="icon-btn" id="btnCloseGmSummary" style="width:32px; height:32px; font-size:15px;">✕</button>
+    </div>
+    <div class="camp-body" id="gmSummaryBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="modalGmReward" style="z-index:115;">
+  <div class="form-modal camp-modal" style="max-width:420px;">
+    <div class="combat-header-bar">
+      <div style="min-width:0; flex:1;">
+        <div style="font-size:10px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:0.12em; color:var(--ink-2);">Выдача награды</div>
+        <h2 id="gmRewardTargetName" style="margin:2px 0 0; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Персонаж</h2>
+      </div>
+      <button type="button" class="icon-btn" id="btnCloseGmReward" style="width:32px; height:32px; font-size:15px;">✕</button>
+    </div>
+
+    <div class="gm-rw-kind-grid" id="gmRewardKindTabs">
+      <button type="button" class="gm-rw-kind-btn active" data-rw-kind="item">🎁 Предмет</button>
+      <button type="button" class="gm-rw-kind-btn" data-rw-kind="level">⭐ Уровень</button>
+      <button type="button" class="gm-rw-kind-btn" data-rw-kind="hp">♥ HP</button>
+      <button type="button" class="gm-rw-kind-btn" data-rw-kind="mana">💧 Мана</button>
+      <button type="button" class="gm-rw-kind-btn" data-rw-kind="craftMastery">⚒ Мастер.</button>
+      <button type="button" class="gm-rw-kind-btn" data-rw-kind="storyAbility">✨ Способн.</button>
+    </div>
+
+    <div class="camp-body" id="gmRewardFieldsWrap"></div>
+
+    <div class="gm-rw-preview" id="gmRewardPreviewBox">
+      <div class="gm-rw-preview-label">Что изменится (до → после)</div>
+      <div id="gmRewardPreviewText">—</div>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-shrink:0;">
+      <button type="button" class="btn-secondary" id="btnGmRewardCancel" style="flex:1; padding:11px; border-radius:11px; font-size:13px; font-weight:700; cursor:pointer;">Отмена</button>
+      <button type="button" class="btn-primary" id="btnGmRewardSubmit" style="flex:1; padding:11px; border-radius:11px; font-size:13px; font-weight:800; cursor:pointer;">Выдать</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -3168,7 +4896,22 @@ const SUPABASE_CFG_KEY = 'strannik_mirov_supabase_cfg_v1';
 const SUPABASE_SESSION_KEY = 'strannik_mirov_supabase_session_v1';
 const LAST_BACKUP_KEY = 'strannik_mirov_last_backup_v1';
 const BACKUP_SNOOZE_KEY = 'strannik_mirov_backup_snooze_v1';
-const APP_VERSION = 'v31';
+const APP_VERSION = 'v42';
+const FX_STORAGE_KEY = 'strannik_mirov_fx_v1';
+
+function isFxEnabled(){
+  try{ return localStorage.getItem(FX_STORAGE_KEY) !== 'off'; }catch(e){ return true; }
+}
+
+function triggerHaptic(pattern){
+  if(!isFxEnabled()) return;
+  try{
+    if(navigator && typeof navigator.vibrate === 'function'){
+      navigator.vibrate(pattern);
+    }
+  }catch(e){}
+}
+let sheetPlayMode = true; // true = Игра, false = Правка
 const BASE_CLASSES_V14 = [
   { name: 'Воин', stat: 'str' },
   { name: 'Варвар', stat: 'str' },
@@ -3180,11 +4923,12 @@ const BASE_CLASSES_V14 = [
   { name: 'Бард', stat: 'cha' }
 ];
 const COMBAT_STORAGE_KEY = 'strannik_mirov_combat_v1';
+const CAMPAIGNS_CACHE_KEY = 'strannik_mirov_campaigns_cache_v1';
 const STAT_KEYS = ['str','dex','int','cha','stealth','aim'];
 const AUTO_COMBAT_KEYS = ['defense','initiative','meleeAttack','rangedAttack','magicAttack'];
 
 const DEFAULT_SUPABASE_URL = 'https://qmvsdclencabuqtfywpf.supabase.co';
-const DEFAULT_SUPABASE_ANON_KEY = '';
+const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_C3pgJz5x82uYpgnFAzfjbw_IOPn5YIl';
 
 function loadChars(){
   try{
@@ -3209,7 +4953,9 @@ function blankChar(name, player){
     level: 1, exp: 0, expNeeded: '', startPoints: 40, statPoints: 40,
     baseHp: 40,
     race: '', charClass: '', subclass: '', world: '', freePoints: '',
+    avatar: '',
     hp: { cur: 40, max: 40 },
+    tempHp: 0,
     mana: { cur: 100, max: 100 },
     deathSaves: { success: 0, fail: 0 },
     combat: {
@@ -3303,10 +5049,15 @@ function migrateChar(c){
   if(!Array.isArray(c.classAbilities)) c.classAbilities = ['','',''];
   if(!Array.isArray(c.subclassAbilities)) c.subclassAbilities = ['','',''];
 
+  if(c.avatar === undefined || c.avatar === null) c.avatar = '';
+  const parsedTempHp = parseInt(c.tempHp, 10);
+  c.tempHp = (isNaN(parsedTempHp) || parsedTempHp < 0) ? 0 : parsedTempHp;
   if(!Array.isArray(c.detailedAbilities)) c.detailedAbilities = [];
   c.detailedAbilities = c.detailedAbilities.filter(a => a && typeof a === 'object');
   c.detailedAbilities.forEach(a=>{
     if(a.effect === undefined) a.effect = '';
+    if(a.favorite === undefined) a.favorite = false;
+    else a.favorite = Boolean(a.favorite);
     if(a.notes === undefined) a.notes = '';
     if(a.tier === undefined || a.tier === null) a.tier = '';
     else if(String(a.tier).trim() !== ''){
@@ -3530,6 +5281,9 @@ function refreshDeathSaves(c){
   const fail = Math.max(0, Math.min(3, parseInt(c.deathSaves && c.deathSaves.fail, 10) || 0));
 
   box.classList.toggle('is-dying', isZeroHp);
+  if(isZeroHp || suc > 0 || fail > 0){
+    box.open = true;
+  }
   if(sucEl) sucEl.textContent = `${suc}/3`;
   if(failEl) failEl.textContent = `${fail}/3`;
   if(statusEl){
@@ -3713,14 +5467,58 @@ function showUndoToast(message, undoFn, ms = 8000){
   }, ms);
 }
 
+const AVATAR_PRESETS = ['⚔️', '🛡️', '🏹', '🪄', '🔮', '🗡️', '🌿', '🔥', '💀', '👑', '🐉', '🌌'];
+
+function renderAvatarInner(c){
+  const av = String((c && c.avatar) || '').trim();
+  if(av.startsWith('data:image/')){
+    return `<img src="${attr(av)}" alt="">`;
+  }
+  if(av){
+    return escapeHtml(av);
+  }
+  const letter = ((c && c.name) || '?').trim().charAt(0).toUpperCase() || '?';
+  return escapeHtml(letter);
+}
+
+function compressAvatarFile(file, callback){
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        const size = 128;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const minSide = Math.min(img.width, img.height);
+        const sx = (img.width - minSide) / 2;
+        const sy = (img.height - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.78);
+        callback(dataUrl);
+      }catch(e){
+        showToast('Не удалось обработать изображение');
+      }
+    };
+    img.onerror = ()=> showToast('Ошибка загрузки картинки');
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 function renderCharList(){
   const list = document.getElementById('charList');
   if(characters.length === 0){
     list.innerHTML = `
-      <div class="empty-state">
-        <svg class="empty-icon" viewBox="0 0 64 64" width="68" height="68" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M32 4 56 18v28L32 60 8 46V18z"/><path d="M32 4v56M8 18l48 28M56 18 8 46" opacity=".3"/></svg>
-        <p>Пока нет ни одного персонажа.<br>Нажми «+», чтобы начать странствие.</p>
-      </div>`;
+      <div class="empty-state-box" style="margin-top:16px;">
+        <div class="empty-state-icon">🌌</div>
+        <div class="empty-state-title">Пока нет ни одного странника</div>
+        <div class="empty-state-text">Нажмите кнопку <b>«+»</b> в правом нижнем углу, чтобы создать первого героя, или загрузите резервную копию в «Облаке».</div>
+      </div>
+    `;
     return;
   }
   const conflicts = loadSyncConflicts();
@@ -3738,15 +5536,39 @@ function renderCharList(){
 
   list.innerHTML = backupBannerHtml + characters.map(c => {
     const hasConflict = Boolean(conflicts[c.id]);
+    const hpCur = parseInt(c.hp && c.hp.cur, 10) || 0;
+    const hpMax = parseInt(c.hp && c.hp.max, 10) || 40;
+    const manaCur = parseInt(c.mana && c.mana.cur, 10) || 0;
+    const manaMax = parseInt(c.mana && c.mana.max, 10) || 100;
+    const hpPct = hpMax > 0 ? Math.max(0, Math.min(100, (hpCur / hpMax) * 100)) : 0;
+    const manaPct = manaMax > 0 ? Math.max(0, Math.min(100, (manaCur / manaMax) * 100)) : 0;
+    const metaParts = [c.race, c.charClass, c.world ? `🌌 ${c.world}` : ''].filter(Boolean);
+
     return `
     <div class="char-card" data-id="${c.id}" style="${hasConflict ? 'border-color: var(--hp);' : ''}">
-      <div class="char-avatar">${escapeHtml((c.name || '?').trim().charAt(0).toUpperCase() || '?')}</div>
+      <div class="char-avatar">${renderAvatarInner(c)}</div>
       <div class="char-card-info">
         <div class="name">${escapeHtml(c.name || 'Безымянный')}</div>
-        <div class="meta">${escapeHtml(c.race || '—')} · ${escapeHtml(c.charClass || '—')}${hasConflict ? ' · ⚠ Конфликт версий' : ''}</div>
+        <div class="meta">${escapeHtml(metaParts.join(' · ') || 'Странник')}${hasConflict ? ' · ⚠ Конфликт' : ''}</div>
+        <div class="char-card-bars">
+          <div class="char-mini-pool">
+            <div class="char-mini-pool-lbl"><span>HP</span><span>${hpCur}/${hpMax}</span></div>
+            <div class="char-mini-track">
+              <div class="char-mini-fill-hp" style="width:${hpPct}%;"></div>
+            </div>
+          </div>
+          <div class="char-mini-pool">
+            <div class="char-mini-pool-lbl"><span>Мана</span><span>${manaCur}/${manaMax}</span></div>
+            <div class="char-mini-track">
+              <div class="char-mini-fill-mana" style="width:${manaPct}%;"></div>
+            </div>
+          </div>
+        </div>
       </div>
-      ${c.level ? `<div class="char-badge">Ур. ${escapeHtml(c.level)}</div>` : ''}
-      <div class="chevron">›</div>
+      <div class="char-card-right">
+        ${c.level ? `<div class="char-badge">Ур. ${escapeHtml(c.level)}</div>` : '<span></span>'}
+        <div class="chevron">›</div>
+      </div>
     </div>
   `}).join('');
 
@@ -3831,11 +5653,13 @@ function openSheet(id){
     if(typeof inventorySearchQuery !== 'undefined') inventorySearchQuery = '';
     currentCharId = id;
     currentTab = 'main';
+    sheetPlayMode = true;
+    applySheetModeUI();
     document.getElementById('view-list').style.display = 'none';
     document.getElementById('view-sheet').style.display = 'flex';
     document.getElementById('view-sheet').style.flexDirection = 'column';
     document.getElementById('view-sheet').style.height = '100%';
-    document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t.dataset.tab==='main'));
+    document.querySelectorAll('.tab, .tab-bottom').forEach(t=>t.classList.toggle('active', t.dataset.tab==='main'));
     document.getElementById('tab-main').style.display='block';
     document.getElementById('tab-abilities').style.display='none';
     document.getElementById('tab-inventory').style.display='none';
@@ -3912,6 +5736,34 @@ function renderMainTab(c){
   const curHp = parseInt(c.hp && c.hp.cur, 10);
   const isZeroHp = !isNaN(curHp) && curHp <= 0;
 
+  const activeEffects = (c.effects || []).filter(ef => ef && ef.active !== false && String(ef.name || '').trim() !== '');
+  const activeEffectsBannerHtml = activeEffects.length > 0 ? `
+    <div class="active-effects-banner" id="mainActiveEffectsBanner" title="Нажмите, чтобы открыть эффекты">
+      <div class="active-effects-banner-head">
+        <span>⚡ Активные эффекты (${activeEffects.length})</span>
+        <span>Навыки ›</span>
+      </div>
+      <div class="active-effects-chips">
+        ${activeEffects.map(ef => {
+          const t = (ef.turns !== '' && ef.turns !== null && ef.turns !== undefined) ? `${ef.turns} х.` : (ef.duration ? String(ef.duration) : '∞');
+          return `<span class="active-ef-pill">${escapeHtml(ef.name)}<span>${escapeHtml(t)}</span></span>`;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  const heroChips = [
+    `<span class="play-hero-chip is-level">Ур. ${escapeHtml(c.level || 1)}</span>`,
+    c.race ? `<span class="play-hero-chip">${escapeHtml(c.race)}</span>` : '',
+    c.charClass ? `<span class="play-hero-chip">${escapeHtml(c.charClass)}${c.subclass ? ' · ' + escapeHtml(c.subclass) : ''}</span>` : '',
+    c.world ? `<span class="play-hero-chip">🌌 ${escapeHtml(c.world)}</span>` : ''
+  ].filter(Boolean).join('');
+
+  const favAbilities = [];
+  (c.detailedAbilities || []).forEach((ab, idx) => {
+    if(ab && ab.favorite) favAbilities.push({ ab, idx });
+  });
+
   el.innerHTML = `
     ${hasConflict ? `
       <div class="legacy-banner" style="margin-bottom:14px;">
@@ -3919,10 +5771,31 @@ function renderMainTab(c){
         <button class="legacy-banner-btn" id="btnSheetResolveConflict">Сравнить версии</button>
       </div>
     ` : ''}
-    <div class="section">
+    ${activeEffectsBannerHtml}
+
+    <div class="section play-only-block">
+      <div class="section-title">Герой</div>
+      <div class="section-content">
+        <div class="play-hero-summary">${heroChips}</div>
+      </div>
+    </div>
+
+    <div class="section edit-only-block">
       <div class="section-title">Персонаж</div>
       <div class="section-content">
-        <div class="field-row">
+        <div class="avatar-editor-box">
+          <div class="avatar-preview" id="f_avatar_preview">${renderAvatarInner(c)}</div>
+          <div style="min-width:0; flex:1;">
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="equip-pick-btn" id="btnPickAvatarPhoto">📷 Загрузить фото</button>
+              <button type="button" class="equip-pick-btn" id="btnClearAvatar">Сброс</button>
+              <input type="file" id="inputAvatarPhoto" accept="image/*" style="display:none;">
+            </div>
+            <div class="avatar-presets">
+              ${AVATAR_PRESETS.map(ic => `<button type="button" class="avatar-preset-btn${c.avatar === ic ? ' active' : ''}" data-av-preset="${ic}">${ic}</button>`).join('')}
+            </div>
+          </div>
+        </div>        <div class="field-row">
           <div class="field"><label>Имя персонажа</label><input id="f_name" value="${attr(c.name)}"></div>
         </div>
         <div class="field-row">
@@ -3942,7 +5815,7 @@ function renderMainTab(c){
       </div>
     </div>
 
-    <div class="section">
+    <div class="section edit-only-block">
       <div class="section-title">Уровень и прокачка</div>
       <div class="section-content">
         <div class="stat-grid" style="grid-template-columns: repeat(2, minmax(0,1fr));">
@@ -3966,11 +5839,11 @@ function renderMainTab(c){
           ${renderPool('hp', 'HP', c.hp, 'solid')}
           ${renderPool('mana', 'Мана', c.mana, 'hatched')}
         </div>
-        <div class="death-saves-box${isZeroHp ? ' is-dying' : ''}" id="deathSavesBox">
-          <div class="ds-head">
+        <details class="death-saves-box${isZeroHp ? ' is-dying' : ''}" id="deathSavesBox"${(isZeroHp || c.deathSaves.success > 0 || c.deathSaves.fail > 0) ? ' open' : ''}>
+          <summary class="ds-head">
             <span class="ds-title">Спасброски смерти</span>
             <span class="ds-status" id="ds_status"></span>
-          </div>
+          </summary>
           <div class="ds-grid">
             <div class="ds-counter">
               <div class="ds-counter-label">Успехи (0–3)</div>
@@ -3994,11 +5867,67 @@ function renderMainTab(c){
             <button type="button" class="btn-secondary" id="btnResetDeathSaves">Сбросить</button>
           </div>
           ${hintSpoiler('Правила спасбросков смерти', 'd20 без модификатора: 10+ успех, ниже провал; нат. 20 — 1 HP; нат. 1 — два провала; 3 успеха — стабилен, 3 провала — смерть.')}
+        </details>
+      </div>
+    </div>
+
+    ${favAbilities.length > 0 ? `
+      <div class="section">
+        <div class="section-title">★ Избранные способности</div>
+        <div class="section-content">
+          <div class="fav-abilities-grid">
+            ${favAbilities.map(({ ab, idx }) => {
+              const cost = parseNumericManaCost(ab.mana);
+              const hasStat = ab.stat && STAT_KEYS.includes(ab.stat);
+              const mod = hasStat ? modFor(effectiveStat(c, ab.stat)) : 0;
+              const tLbl = abilityTierLabel(ab.tier, ab.story);
+              const subParts = [tLbl, ab.type, ab.cooldown ? 'КД ' + ab.cooldown : '', hasStat ? `СЛ ${10 + mod}` : ''].filter(Boolean);
+              return `
+                <div class="fav-ab-card">
+                  <div class="fav-ab-info">
+                    <div class="fav-ab-name">${escapeHtml(ab.name || 'Способность')}</div>
+                    <div class="fav-ab-sub">${escapeHtml(subParts.join(' · ') || 'Избранный приём')}</div>
+                  </div>
+                  <div class="fav-ab-actions">
+                    ${cost > 0 ? `<button type="button" class="ab-mana-btn" data-fav-mana="${idx}">−${cost} М</button>` : ''}
+                    ${hasStat ? `<button type="button" class="roll-chip" data-fav-roll="${idx}" style="padding:5px 10px;">d20 ${fmtMod(mod)}</button>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    ` : ''}
+    <div class="section play-only-block">
+      <div class="section-title">Боевые показатели (тап — бросок)</div>
+      <div class="section-content">
+        <div class="play-combat-grid">
+          <div class="play-combat-tile is-ac">
+            <span class="play-combat-lbl">🛡 Класс защиты (КЗ)</span>
+            <span class="play-combat-val">${escapeHtml(getCombatDisplayValue(c, 'defense'))}</span>
+          </div>
+          <button type="button" class="play-combat-tile" data-play-combat="initiative">
+            <div class="play-combat-lbl">⚡ Инициатива</div>
+            <div class="play-combat-val">${escapeHtml(getCombatDisplayValue(c, 'initiative'))}</div>
+          </button>
+          <button type="button" class="play-combat-tile" data-play-combat="meleeAttack">
+            <div class="play-combat-lbl">⚔ Ближний бой</div>
+            <div class="play-combat-val">${escapeHtml(getCombatDisplayValue(c, 'meleeAttack'))}</div>
+          </button>
+          <button type="button" class="play-combat-tile" data-play-combat="rangedAttack">
+            <div class="play-combat-lbl">🏹 Дальний бой</div>
+            <div class="play-combat-val">${escapeHtml(getCombatDisplayValue(c, 'rangedAttack'))}</div>
+          </button>
+          <button type="button" class="play-combat-tile" data-play-combat="magicAttack">
+            <div class="play-combat-lbl">🪄 Магия</div>
+            <div class="play-combat-val">${escapeHtml(getCombatDisplayValue(c, 'magicAttack'))}</div>
+          </button>
         </div>
       </div>
     </div>
 
-    <div class="section">
+    <div class="section edit-only-block">
       <div class="section-title">Боевые характеристики</div>
       <div class="section-content">
         <div class="stat-grid">
@@ -4021,7 +5950,29 @@ function renderMainTab(c){
       </div>
     </div>
 
-    <div class="section">
+    <div class="section play-only-block">
+      <div class="section-title">Характеристики (тап — проверка d20)</div>
+      <div class="section-content">
+        <div class="play-stat-grid">
+          ${STAT_KEYS.map(k => {
+            const eff = effectiveStat(c, k);
+            const m = modFor(eff);
+            const base = parseInt(c.stats[k], 10) || 10;
+            const bonus = parseInt(c.statBonus[k], 10) || 0;
+            const sub = bonus !== 0 ? `Итог ${eff} (${base}${bonus > 0 ? '+' + bonus : bonus})` : `Значение ${eff}`;
+            return `
+              <button type="button" class="play-stat-tile" data-play-stat="${k}">
+                <span class="play-stat-title">${escapeHtml(statLabel(k))}</span>
+                <span class="play-stat-mod">${fmtMod(m)}</span>
+                <span class="play-stat-sub">${escapeHtml(sub)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="section edit-only-block">
       <div class="section-title">Основные характеристики</div>
       <div class="section-content">
         <div class="legacy-banner" id="legacyBanner" style="${overCapExists ? '' : 'display:none;'}">
@@ -4292,6 +6243,107 @@ function renderMainTab(c){
 
   bindPool('hp', c);
   bindPool('mana', c);
+
+  const effBanner = document.getElementById('mainActiveEffectsBanner');
+  if(effBanner){
+    effBanner.addEventListener('click', ()=> switchSheetTab('abilities'));
+  }
+
+  el.querySelectorAll('button[data-play-stat]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const k = btn.dataset.playStat;
+      if(!k || !STAT_KEYS.includes(k)) return;
+      doRoll(statLabel(k), modFor(effectiveStat(c, k)));
+    });
+  });
+
+  el.querySelectorAll('button[data-play-combat]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const ck = btn.dataset.playCombat;
+      const map = {
+        initiative:   ['dex', 'Инициатива'],
+        meleeAttack:  ['str', 'Атака ближняя'],
+        rangedAttack: ['aim', 'Атака дальняя'],
+        magicAttack:  ['int', 'Атака магическая']
+      };
+      const pair = map[ck];
+      if(!pair) return;
+      const modVal = getCombatCheckMod(c, ck, pair[0]);
+      doRoll(pair[1], modVal);
+    });
+  });
+
+  /* Аватарка */
+  function updateAvatarUI(){
+    const prev = document.getElementById('f_avatar_preview');
+    if(prev) prev.innerHTML = renderAvatarInner(c);
+    el.querySelectorAll('button[data-av-preset]').forEach(b => {
+      b.classList.toggle('active', c.avatar === b.dataset.avPreset);
+    });
+    renderCharList();
+  }
+
+  el.querySelectorAll('button[data-av-preset]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      c.avatar = btn.dataset.avPreset;
+      persist();
+      updateAvatarUI();
+    });
+  });
+
+  const btnClearAv = document.getElementById('btnClearAvatar');
+  if(btnClearAv){
+    btnClearAv.addEventListener('click', ()=>{
+      c.avatar = '';
+      persist();
+      updateAvatarUI();
+    });
+  }
+
+  const btnPickPhoto = document.getElementById('btnPickAvatarPhoto');
+  const inpPhoto = document.getElementById('inputAvatarPhoto');
+  if(btnPickPhoto && inpPhoto){
+    btnPickPhoto.addEventListener('click', ()=> inpPhoto.click());
+    inpPhoto.addEventListener('change', (ev)=>{
+      const file = ev.target.files && ev.target.files[0];
+      if(!file) return;
+      compressAvatarFile(file, (dataUrl)=>{
+        c.avatar = dataUrl;
+        persist();
+        updateAvatarUI();
+        showToast('Аватарка обновлена');
+      });
+      ev.target.value = '';
+    });
+  }
+
+  /* Избранные способности на главной вкладке */
+  el.querySelectorAll('button[data-fav-mana]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const idx = parseInt(btn.dataset.favMana, 10);
+      const ab = c.detailedAbilities[idx];
+      if(!ab) return;
+      const cost = parseNumericManaCost(ab.mana);
+      if(cost <= 0) return;
+      const curMana = parseInt(c.mana && c.mana.cur, 10) || 0;
+      if(curMana < cost){
+        showToast(`Недостаточно маны: есть ${curMana}, нужно ${cost}`);
+        return;
+      }
+      changePoolValue(c, 'mana', -cost);
+      updateQuickbar(c);
+      showToast(`${ab.name || 'Способность'}: −${cost} маны`);
+    });
+  });
+
+  el.querySelectorAll('button[data-fav-roll]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const idx = parseInt(btn.dataset.favRoll, 10);
+      const ab = c.detailedAbilities[idx];
+      if(!ab || !ab.stat || !STAT_KEYS.includes(ab.stat)) return;
+      doRoll(`${ab.name || 'Способность'} (${statLabel(ab.stat)})`, modFor(effectiveStat(c, ab.stat)));
+    });
+  });
 }
 
 function statLabel(key){
@@ -4460,8 +6512,8 @@ function bindPool(key, c){
     refreshDevPoints(c);
   });
   document.getElementById(key+'_minus').addEventListener('click', ()=> stepPool(-1));
-  document.getElementById(key+'_minus5').addEventListener('click', ()=> stepPool(-5));
-  document.getElementById(key+'_plus5').addEventListener('click', ()=> stepPool(5));
+  document.getElementById(key+'_minus5').addEventListener('click', ()=>{ triggerHaptic(18); stepPool(-5); });
+  document.getElementById(key+'_plus5').addEventListener('click', ()=>{ triggerHaptic(18); stepPool(5); });
   document.getElementById(key+'_plus').addEventListener('click', ()=> stepPool(1));
   function stepPool(delta){
     let cur = parseInt(curEl.value,10) || 0;
@@ -4478,15 +6530,33 @@ function bindPool(key, c){
   }
 }
 
+
+
+
+
+
+
 function changePoolValue(c, key, delta){
-  const pool = c[key];
-  let cur = parseInt(pool.cur,10) || 0;
-  const max = parseInt(pool.max,10) || 0;
-  cur = cur + delta;
-  if(max > 0) cur = Math.max(0, Math.min(max, cur));
-  else cur = Math.max(0, cur);
-  pool.cur = cur;
+  const cur = parseInt(c[key].cur, 10) || 0;
+  const max = parseInt(c[key].max, 10) || 0;
+  let next = cur + delta;
+  if(next < 0) next = 0;
+  if(max > 0 && next > max) next = max;
+  c[key].cur = next;
   persist();
+
+  const curEl = document.getElementById(key + '_cur');
+  if(curEl) curEl.value = c[key].cur;
+  const barEl = document.getElementById(key + '_bar');
+  if(barEl){
+    const pct = max > 0 ? Math.max(0, Math.min(100, (next / max) * 100)) : 0;
+    barEl.style.width = pct + '%';
+  }
+  if(key === 'hp'){
+    const fabHpEl = document.getElementById('qbFabHp');
+    if(fabHpEl) fabHpEl.textContent = `${c.hp.cur}`;
+    refreshDeathSaves(c);
+  }
 }
 
 function calcPoolPct(pool){
@@ -4596,7 +6666,7 @@ function renderAbilitiesTab(c){
           <button type="button" class="ab-filter-chip${abilityFilterMode === 'story' ? ' active' : ''}" data-ab-filter="story">Сюжетные (${slots.storyCount})</button>
         </div>
         ${filteredAbilities.length === 0
-          ? `<div class="small-note" style="margin:0 0 10px; text-align:center;">В этой категории пока нет способностей.</div>`
+          ? `<div class="empty-state-box"><div class="empty-state-icon">✨</div><div class="empty-state-title">Способностей пока нет</div><div class="empty-state-text">Добавьте приём вручную или выберите готовый из библиотеки вашего класса.</div></div>`
           : filteredAbilities.map(x => detailedAbilityBlock(x.a, x.i, c, slots.maxTier)).join('')}
         <div class="add-btn-row">
           <button type="button" class="add-btn" id="btnAddAbility">+ Добавить</button>
@@ -4609,6 +6679,7 @@ function renderAbilitiesTab(c){
       <div class="section-title">Активные эффекты</div>
       <div class="section-content" id="effectsWrap">
         ${c.effects.map((e,i)=>effectBlock(e,i)).join('')}
+        ${c.effects.length === 0 ? `<div class="empty-state-box"><div class="empty-state-icon">🛡️</div><div class="empty-state-title">Активных эффектов нет</div><div class="empty-state-text">Здесь отображаются баффы, проклятия, горение и счётчики ходов.</div></div>` : ''}
         <button class="add-btn" id="btnAddEffect">+ Добавить эффект</button>
         ${hintSpoiler('Подсказка по длительности', 'Длительность можно указать как число ходов/часов или «бесконечно, до снятия».')}
       </div>
@@ -4642,7 +6713,7 @@ function renderAbilitiesTab(c){
     const headEl = document.getElementById('da_head_' + i);
     if(headEl && accEl){
       headEl.addEventListener('click', (ev)=>{
-        if(ev.target.closest('.ab-mana-btn')) return;
+        if(ev.target.closest('.ab-mana-btn') || ev.target.closest('.ab-fav-btn')) return;
         if(expandedAbilities.has(i)){
           expandedAbilities.delete(i);
           accEl.classList.remove('is-open');
@@ -4650,6 +6721,18 @@ function renderAbilitiesTab(c){
           expandedAbilities.add(i);
           accEl.classList.add('is-open');
         }
+      });
+    }
+
+    const favBtn = document.getElementById('da_fav_' + i);
+    if(favBtn){
+      favBtn.addEventListener('click', (ev)=>{
+        ev.stopPropagation();
+        c.detailedAbilities[i].favorite = !c.detailedAbilities[i].favorite;
+        persist();
+        renderAbilitiesTab(c);
+        renderMainTab(c);
+        showToast(c.detailedAbilities[i].favorite ? '★ Добавлено в избранное' : 'Убрано из избранного');
       });
     }
 
@@ -4885,6 +6968,7 @@ function detailedAbilityBlock(a, i, c, maxTier){
           </div>
           <div class="item-acc-sub" id="da_acc_sub_${i}">${escapeHtml(abilitySubText(a, c))}</div>
         </div>
+        <button type="button" class="ab-fav-btn${a.favorite ? ' is-fav' : ''}" id="da_fav_${i}" title="В избранное на главный экран">${a.favorite ? '★' : '☆'}</button>
         ${manaCost > 0 ? `<button type="button" class="ab-mana-btn" id="da_spend_mana_${i}" title="Потратить ману">−${manaCost} М</button>` : ''}
       </div>
       <div class="item-acc-body">
@@ -5136,11 +7220,24 @@ function renderInventoryTab(c){
     <div class="section">
       <div class="section-title">Снаряжение</div>
       <div class="section-content">
-        <div class="field-row"><div class="field"><label>Осн. оружие</label><input id="eq_w1" value="${attr(c.equipment.weapon1)}"></div></div>
-        <div class="field-row"><div class="field"><label>Доп. оружие</label><input id="eq_w2" value="${attr(c.equipment.weapon2)}"></div></div>
-        <div class="field-row"><div class="field"><label>Броня</label><input id="eq_armor" value="${attr(c.equipment.armor)}"></div></div>
-        <div class="field-row"><div class="field"><label>Аксессуары</label><input id="eq_acc" value="${attr(c.equipment.accessories)}"></div></div>
-        <div class="field-row"><div class="field"><label>Артефакты</label><input id="eq_art" value="${attr(c.equipment.artifacts)}"></div></div>
+        ${[
+          ['eq_w1', '⚔️ Основное оружие', c.equipment.weapon1],
+          ['eq_w2',  '🛡️ Дополнительное / Щит', c.equipment.weapon2],
+          ['eq_armor','🦺 Броня', c.equipment.armor],
+          ['eq_acc',  '💍 Аксессуары', c.equipment.accessories],
+          ['eq_art',  '💎 Артефакты', c.equipment.artifacts]
+        ].map(([id, lbl, val]) => `
+          <div class="equip-slot-card">
+            <div class="equip-slot-head">
+              <span class="equip-slot-lbl">${lbl}</span>
+              ${c.items.length > 0 ? `<button type="button" class="equip-pick-btn" data-eq-pick="${id}">🎒 Из сумки</button>` : ''}
+            </div>
+            <div class="field" style="margin:0;">
+              <input id="${id}" value="${attr(val)}" placeholder="Не надето">
+            </div>
+            <div id="${id}_picker" style="display:none; margin-top:6px;"></div>
+          </div>
+        `).join('')}
       </div>
     </div>
 
@@ -5244,6 +7341,47 @@ function renderInventoryTab(c){
   bindText('eq_armor', v=>{ c.equipment.armor=v; persist(); });
   bindText('eq_acc', v=>{ c.equipment.accessories=v; persist(); });
   bindText('eq_art', v=>{ c.equipment.artifacts=v; persist(); });
+
+  const eqPropMap = {
+    eq_w1: 'weapon1',
+    eq_w2: 'weapon2',
+    eq_armor: 'armor',
+    eq_acc: 'accessories',
+    eq_art: 'artifacts'
+  };
+  el.querySelectorAll('button[data-eq-pick]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const inputId = btn.dataset.eqPick;
+      const box = document.getElementById(inputId + '_picker');
+      const inp = document.getElementById(inputId);
+      if(!box || !inp) return;
+      if(box.style.display === 'block'){
+        box.style.display = 'none';
+        return;
+      }
+      const names = (c.items || []).map(it => String(it.name || '').trim()).filter(Boolean);
+      if(names.length === 0){
+        showToast('В инвентаре нет названных предметов');
+        return;
+      }
+      box.innerHTML = `
+        <select style="width:100%; background:var(--card); border:1px solid var(--line-strong); color:var(--ink); border-radius:9px; padding:7px 9px; font-size:13px;">
+          <option value="">— Выберите предмет из сумки —</option>
+          ${names.map(n => `<option value="${attr(n)}">${escapeHtml(n)}</option>`).join('')}
+        </select>
+      `;
+      box.style.display = 'block';
+      const sel = box.querySelector('select');
+      sel.addEventListener('change', ()=>{
+        if(!sel.value) return;
+        inp.value = sel.value;
+        const prop = eqPropMap[inputId];
+        if(prop) c.equipment[prop] = sel.value;
+        persist();
+        box.style.display = 'none';
+      });
+    });
+  });
 
   ['fire','ice','lightning','poison','light','dark','physical','other'].forEach(key=>{
     bindText('res_'+key, v=>{ c.resistances[key]=v; persist(); });
@@ -5452,7 +7590,7 @@ function renderInventoryItemsList(c){
   if(!wrap) return;
 
   if(c.items.length === 0){
-    wrap.innerHTML = `<div class="small-note" style="margin:0 0 10px; text-align:center;">Инвентарь пуст. Нажмите «+ Добавить предмет».</div>`;
+    wrap.innerHTML = `<div class="empty-state-box"><div class="empty-state-icon">🎒</div><div class="empty-state-title">Инвентарь пуст</div><div class="empty-state-text">Добавьте предмет вручную или возьмите готовый из библиотеки.</div></div>`;
     return;
   }
 
@@ -5885,7 +8023,7 @@ function renderRollHistory(){
   const list = document.getElementById('rollLogList');
   if(!list) return;
   if(rollHistory.length === 0){
-    list.innerHTML = `<div class="small-note" style="margin:0; text-align:center;">Бросков за эту сессию пока нет.</div>`;
+    list.innerHTML = `<div class="empty-state-box" style="margin-bottom:0;"><div class="empty-state-icon">🎲</div><div class="empty-state-title">Журнал бросков пуст</div><div class="empty-state-text">Нажмите на любую проверку выше или тапните по характеристике на вкладке «Герой».</div></div>`;
     return;
   }
   list.innerHTML = rollHistory.map(h => `
@@ -6060,6 +8198,19 @@ function parseDiceFormula(str){
   return { count, sides, modifier };
 }
 
+function worldAttentionLabel(val){
+  const v = Math.max(0, Math.min(5, parseInt(val, 10) || 0));
+  const labels = [
+    '0 — Незаметны: местные не подозревают ничего необычного',
+    '1 — Слухи: о странностях шепчутся в тавернах и на улицах',
+    '2 — Интерес: за группой наблюдают сыщики или стража',
+    '3 — Проверка: патрули ищут приметы, торговцы осторожничают',
+    '4 — Охота: по следу идут спецслужбы, инквизиция или наёмники',
+    '5 — Кризис: облава, тревога и вмешательство сильных мира сего'
+  ];
+  return labels[v];
+}
+
 function renderLoreTab(c){
   const el = document.getElementById('tab-lore');
   const attention = Math.max(0, Math.min(5, parseInt(c.worlds.attention, 10) || 0));
@@ -6096,14 +8247,15 @@ function renderLoreTab(c){
 
           <div class="world-attention-box">
             <div class="world-attention-row">
-              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; font-weight:750; color:var(--ink);">Внимание мира (0–5)</div>
-              <div class="world-attention-controls">
-                <button type="button" class="stat-step-btn" id="w_att_minus" ${attention <= 0 ? 'disabled' : ''} aria-label="Уменьшить внимание">−</button>
-                <span class="world-attention-val" id="w_att_val">${attention}/5</span>
-                <button type="button" class="stat-step-btn" id="w_att_plus" ${attention >= 5 ? 'disabled' : ''} aria-label="Увеличить внимание">+</button>
-                <button type="button" class="world-att-reset-btn" id="w_att_reset">Сброс</button>
-              </div>
+              <div style="font-size:11px; text-transform:uppercase; letter-spacing:0.08em; font-weight:750; color:var(--ink);">Внимание мира (<span id="w_att_val">${attention}</span>/5)</div>
+              <button type="button" class="world-att-reset-btn" id="w_att_reset">Сброс (0)</button>
             </div>
+            <div class="world-att-segments" id="w_att_segments">
+              ${[1,2,3,4,5].map(n => `
+                <button type="button" class="world-att-seg lvl-${n}${attention >= n ? ' is-on' : ''}" data-att-lvl="${n}">${n}</button>
+              `).join('')}
+            </div>
+            <div class="world-att-status-text" id="w_att_status">${worldAttentionLabel(attention)}</div>
             ${hintSpoiler('Как работает «Внимание мира»', 'Растёт, когда необычное увидели посторонние. Последствия на каждой отметке определяет мастер. Снижается через Скрытность, Харизму и сюжетные действия.')}
           </div>
         </div>
@@ -6156,23 +8308,25 @@ function renderLoreTab(c){
     const val = Math.max(0, Math.min(5, parseInt(c.worlds.attention, 10) || 0));
     c.worlds.attention = val;
     const valEl = document.getElementById('w_att_val');
-    const minusEl = document.getElementById('w_att_minus');
-    const plusEl = document.getElementById('w_att_plus');
-    if(valEl) valEl.textContent = `${val}/5`;
-    if(minusEl) minusEl.disabled = val <= 0;
-    if(plusEl) plusEl.disabled = val >= 5;
+    const statusEl = document.getElementById('w_att_status');
+    if(valEl) valEl.textContent = String(val);
+    if(statusEl) statusEl.textContent = worldAttentionLabel(val);
+    el.querySelectorAll('button[data-att-lvl]').forEach(seg => {
+      const lvl = parseInt(seg.dataset.attLvl, 10);
+      seg.classList.toggle('is-on', val >= lvl);
+    });
   }
 
-  document.getElementById('w_att_minus').addEventListener('click', ()=>{
-    c.worlds.attention = Math.max(0, (parseInt(c.worlds.attention, 10) || 0) - 1);
-    persist();
-    updateAttentionUI();
+  el.querySelectorAll('button[data-att-lvl]').forEach(seg => {
+    seg.addEventListener('click', ()=>{
+      const clicked = parseInt(seg.dataset.attLvl, 10);
+      const cur = parseInt(c.worlds.attention, 10) || 0;
+      c.worlds.attention = (cur === clicked) ? (clicked - 1) : clicked;
+      persist();
+      updateAttentionUI();
+    });
   });
-  document.getElementById('w_att_plus').addEventListener('click', ()=>{
-    c.worlds.attention = Math.min(5, (parseInt(c.worlds.attention, 10) || 0) + 1);
-    persist();
-    updateAttentionUI();
-  });
+
   document.getElementById('w_att_reset').addEventListener('click', ()=>{
     c.worlds.attention = 0;
     persist();
@@ -6209,6 +8363,8 @@ function doRoll(label, modifier){
   rollDice(1, 20, modifier, label);
 }
 
+let rollSpinTimer = null;
+
 function rollDice(diceCount, diceSides, modifier, label, dc){
   diceCount = Math.max(1, Math.min(100, parseInt(diceCount,10) || 1));
   diceSides = Math.max(2, parseInt(diceSides,10) || 20);
@@ -6221,60 +8377,107 @@ function rollDice(diceCount, diceSides, modifier, label, dc){
   const sumRolls = rolls.reduce((a,b)=>a+b,0);
   const total = sumRolls + modifier;
 
-  document.getElementById('rollLabel').textContent = label || `${diceCount}d${diceSides}`;
-  document.getElementById('rollDie').textContent = diceCount === 1 ? rolls[0] : sumRolls;
-
   const rollsStr = rolls.length > 1 ? `[${rolls.join(', ')}]` : `(${rolls[0]})`;
   const modStr = modifier !== 0 ? ` ${modifier>=0?'+':''}${modifier}` : '';
-  document.getElementById('rollBreakdown').textContent = `${diceCount}d${diceSides} ${rollsStr}${modStr}`;
-  document.getElementById('rollTotal').textContent = `Итог: ${total}`;
-
-  const dcEl = document.getElementById('rollDcResult');
-  if(dcEl){
-    const hasDc = dc !== undefined && dc !== null && String(dc).trim() !== '' && !isNaN(parseInt(dc, 10));
-    if(hasDc){
-      const targetDc = parseInt(dc, 10);
-      const ok = total >= targetDc;
-      dcEl.style.display = 'block';
-      dcEl.className = 'dc-result ' + (ok ? 'success' : 'fail');
-      dcEl.textContent = ok
-        ? `Успех (цель ${targetDc})`
-        : `Провал (цель ${targetDc})`;
-    } else {
-      dcEl.style.display = 'none';
-      dcEl.textContent = '';
-    }
-  }
-
-  const critEl = document.getElementById('rollCrit');
-  if(diceSides === 20 && diceCount === 1 && rolls[0] === 20){
-    critEl.style.display='block'; critEl.textContent = 'Критический успех!'; critEl.className='crit success';
-  } else if(diceSides === 20 && diceCount === 1 && rolls[0] === 1){
-    critEl.style.display='block'; critEl.textContent = 'Критический провал'; critEl.className='crit fail';
-  } else {
-    critEl.style.display='none';
-  }
-  const dieEl = document.getElementById('rollDie');
+  const hasDc = dc !== undefined && dc !== null && String(dc).trim() !== '' && !isNaN(parseInt(dc, 10));
+  const dcNum = hasDc ? parseInt(dc, 10) : null;
   const isNat = diceSides === 20 && diceCount === 1;
-  dieEl.className = 'd20-shape' + (isNat && rolls[0] === 20 ? ' crit-success' : isNat && rolls[0] === 1 ? ' crit-fail' : '');
-  dieEl.style.animation = 'none';
-  void dieEl.offsetWidth;
-  dieEl.style.animation = '';
-  const hasDcLog = dc !== undefined && dc !== null && String(dc).trim() !== '' && !isNaN(parseInt(dc, 10));
-  const dcNumLog = hasDcLog ? parseInt(dc, 10) : null;
-  const critTextLog = (diceSides === 20 && diceCount === 1 && rolls[0] === 20)
-    ? 'Крит!'
-    : ((diceSides === 20 && diceCount === 1 && rolls[0] === 1) ? 'Нат. 1' : '');
+  const isNat20 = isNat && rolls[0] === 20;
+  const isNat1 = isNat && rolls[0] === 1;
+
+  const rollModal = document.getElementById('modalRoll');
+  const rollCard = rollModal ? rollModal.querySelector('.roll-modal') : null;
+  const labelEl = document.getElementById('rollLabel');
+  const dieEl = document.getElementById('rollDie');
+  const breakdownEl = document.getElementById('rollBreakdown');
+  const totalEl = document.getElementById('rollTotal');
+  const dcEl = document.getElementById('rollDcResult');
+  const critEl = document.getElementById('rollCrit');
+
+  if(rollSpinTimer){ clearInterval(rollSpinTimer); rollSpinTimer = null; }
+  if(labelEl) labelEl.textContent = label || `${diceCount}d${diceSides}`;
+  if(rollCard){
+    rollCard.classList.add('roll-modal-card');
+    rollCard.classList.remove('is-crit20', 'is-crit1');
+  }
+  if(totalEl) totalEl.classList.add('roll-total');
+
+  function applyFinalRollVisuals(){
+    if(dieEl) dieEl.textContent = diceCount === 1 ? rolls[0] : sumRolls;
+    if(breakdownEl) breakdownEl.textContent = `${diceCount}d${diceSides} ${rollsStr}${modStr}`;
+    if(totalEl){
+      totalEl.classList.remove('is-rolling');
+      totalEl.textContent = `Итог: ${total}`;
+    }
+    if(dcEl){
+      if(hasDc){
+        const ok = total >= dcNum;
+        dcEl.style.display = 'block';
+        dcEl.className = 'dc-result ' + (ok ? 'success' : 'fail');
+        dcEl.textContent = ok ? `Успех (цель ${dcNum})` : `Провал (цель ${dcNum})`;
+      } else {
+        dcEl.style.display = 'none';
+        dcEl.textContent = '';
+      }
+    }
+    if(critEl){
+      if(isNat20){
+        critEl.style.display='block'; critEl.textContent = 'Критический успех!'; critEl.className='crit success';
+      } else if(isNat1){
+        critEl.style.display='block'; critEl.textContent = 'Критический провал'; critEl.className='crit fail';
+      } else {
+        critEl.style.display='none';
+      }
+    }
+    if(dieEl){
+      dieEl.className = 'd20-shape' + (isNat20 ? ' crit-success' : isNat1 ? ' crit-fail' : '');
+      dieEl.style.animation = 'none';
+      void dieEl.offsetWidth;
+      dieEl.style.animation = '';
+    }
+    if(rollCard){
+      if(isNat20) rollCard.classList.add('is-crit20');
+      else if(isNat1) rollCard.classList.add('is-crit1');
+    }
+    if(isNat20) triggerHaptic([30, 45, 55]);
+    else if(isNat1) triggerHaptic([65, 35, 65]);
+  }
+
+  const critTextLog = isNat20 ? 'Крит!' : (isNat1 ? 'Нат. 1' : '');
   addRollToHistory({
     time: new Date().toLocaleTimeString('ru-RU', { hour:'2-digit', minute:'2-digit', second:'2-digit' }),
     label: label || `${diceCount}d${diceSides}`,
     breakdown: `${diceCount}d${diceSides} ${rollsStr}${modStr}`,
     total: total,
-    dc: dcNumLog,
-    ok: dcNumLog !== null ? total >= dcNumLog : null,
+    dc: dcNum,
+    ok: dcNum !== null ? total >= dcNum : null,
     crit: critTextLog
   });
-  document.getElementById('modalRoll').classList.remove('hidden');
+
+  if(rollModal) rollModal.classList.remove('hidden');
+
+  if(isFxEnabled() && totalEl && dieEl){
+    triggerHaptic(15);
+    totalEl.classList.add('is-rolling');
+    if(breakdownEl) breakdownEl.textContent = `Бросок ${diceCount}d${diceSides}...`;
+    if(dcEl){ dcEl.style.display = 'none'; dcEl.textContent = ''; }
+    if(critEl) critEl.style.display = 'none';
+
+    let ticks = 0;
+    const maxTicks = 5;
+    rollSpinTimer = setInterval(()=>{
+      ticks++;
+      if(ticks >= maxTicks){
+        clearInterval(rollSpinTimer);
+        rollSpinTimer = null;
+        applyFinalRollVisuals();
+      } else {
+        dieEl.textContent = Math.floor(Math.random() * diceSides) + 1;
+      }
+    }, 45);
+  } else {
+    applyFinalRollVisuals();
+  }
 }
 
 document.getElementById('btnAddChar').addEventListener('click', ()=>{
@@ -6306,10 +8509,10 @@ document.getElementById('qbHpMinus').addEventListener('click', ()=>{ quickPoolSt
 document.getElementById('qbHpPlus').addEventListener('click', ()=>{ quickPoolStep('hp', 1); });
 document.getElementById('qbManaMinus').addEventListener('click', ()=>{ quickPoolStep('mana', -1); });
 document.getElementById('qbManaPlus').addEventListener('click', ()=>{ quickPoolStep('mana', 1); });
-document.getElementById('qbHpMinus5').addEventListener('click', ()=>{ quickPoolStep('hp', -5); });
-document.getElementById('qbHpPlus5').addEventListener('click', ()=>{ quickPoolStep('hp', 5); });
-document.getElementById('qbManaMinus5').addEventListener('click', ()=>{ quickPoolStep('mana', -5); });
-document.getElementById('qbManaPlus5').addEventListener('click', ()=>{ quickPoolStep('mana', 5); });
+document.getElementById('qbHpMinus5').addEventListener('click', ()=>{ triggerHaptic(18); quickPoolStep('hp', -5); });
+document.getElementById('qbHpPlus5').addEventListener('click', ()=>{ triggerHaptic(18); quickPoolStep('hp', 5); });
+document.getElementById('qbManaMinus5').addEventListener('click', ()=>{ triggerHaptic(18); quickPoolStep('mana', -5); });
+document.getElementById('qbManaPlus5').addEventListener('click', ()=>{ triggerHaptic(18); quickPoolStep('mana', 5); });
 
 function bindQuickPoolInput(inputId, key){
   const inp = document.getElementById(inputId);
@@ -6398,8 +8601,24 @@ document.getElementById('btnConfirmDelete').addEventListener('click', ()=>{
   backToList();
 });
 
-document.getElementById('btnCloseRoll').addEventListener('click', ()=>{
-  document.getElementById('modalRoll').classList.add('hidden');
+function closeRollModal(){
+  if(rollSpinTimer){ clearInterval(rollSpinTimer); rollSpinTimer = null; }
+  const m = document.getElementById('modalRoll');
+  if(m) m.classList.add('hidden');
+}
+
+document.getElementById('btnCloseRoll').addEventListener('click', closeRollModal);
+
+['modalRoll', 'modalGmHelp'].forEach(modalId => {
+  const overlay = document.getElementById(modalId);
+  if(overlay){
+    overlay.addEventListener('click', (ev)=>{
+      if(ev.target === overlay){
+        if(modalId === 'modalRoll') closeRollModal();
+        else overlay.classList.add('hidden');
+      }
+    });
+  }
 });
 
 /* ---------- Окно ошибки листа и глобальный перехват ошибок (Патч 1) ---------- */
@@ -6783,16 +9002,45 @@ document.getElementById('btnItemModalDelete').addEventListener('click', ()=>{
   });
 });
 
-document.querySelectorAll('.tab').forEach(tab=>{
-  tab.addEventListener('click', ()=>{
-    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-    tab.classList.add('active');
-    const target = tab.dataset.tab;
-    currentTab = target;
-    ['main','abilities','inventory','lore','dice'].forEach(t=>{
-      document.getElementById('tab-'+t).style.display = (t===target) ? 'block' : 'none';
-    });
+function switchSheetTab(next){
+  if(!next || next === currentTab) return;
+  currentTab = next;
+  document.querySelectorAll('.tab, .tab-bottom').forEach(t => t.classList.toggle('active', t.dataset.tab === next));
+  ['main','abilities','inventory','lore','dice'].forEach(k => {
+    const pane = document.getElementById('tab-' + k);
+    if(pane) pane.style.display = (k === next ? 'block' : 'none');
   });
+  const viewEl = document.querySelector('#view-sheet .view');
+  if(viewEl) viewEl.scrollTop = 0;
+}
+
+function applySheetModeUI(){
+  const sheetEl = document.getElementById('view-sheet');
+  const btn = document.getElementById('btnTogglePlayMode');
+  if(sheetEl){
+    sheetEl.classList.toggle('mode-play', sheetPlayMode);
+    sheetEl.classList.toggle('mode-edit', !sheetPlayMode);
+  }
+  if(btn){
+    btn.classList.toggle('is-edit', !sheetPlayMode);
+    btn.textContent = sheetPlayMode ? '👁 Игра' : '✏ Правка';
+  }
+}
+
+const btnTogglePlayMode = document.getElementById('btnTogglePlayMode');
+if(btnTogglePlayMode){
+  btnTogglePlayMode.addEventListener('click', ()=>{
+    sheetPlayMode = !sheetPlayMode;
+    applySheetModeUI();
+    const c = getChar();
+    if(c && currentTab === 'main'){
+      renderMainTab(c);
+    }
+  });
+}
+
+document.querySelectorAll('.tab, .tab-bottom').forEach(tab => {
+  tab.addEventListener('click', ()=> switchSheetTab(tab.dataset.tab));
 });
 
 let authMode = 'login';
@@ -6923,6 +9171,8 @@ async function fetchUserProfile(){
       currentProfile = rows[0];
       const roleEl = document.getElementById('cloudUserRole');
       if(roleEl) roleEl.textContent = roleLabelRu(currentProfile.role);
+      const roleHintEl = document.getElementById('cloudPlayerRoleHint');
+      if(roleHintEl) roleHintEl.style.display = (currentProfile.role === 'gm' || currentProfile.role === 'admin') ? 'none' : 'block';
       return currentProfile;
     }
     return null;
@@ -7453,6 +9703,8 @@ function openCloudModal(){
     document.getElementById('cloudUserEmail').textContent = session.user.email || '—';
     const role = (currentProfile && currentProfile.role) || 'player';
     document.getElementById('cloudUserRole').textContent = roleLabelRu(role);
+    const roleHintEl = document.getElementById('cloudPlayerRoleHint');
+    if(roleHintEl) roleHintEl.style.display = (role === 'gm' || role === 'admin') ? 'none' : 'block';
     const conflictBox = document.getElementById('conflictPromptBox');
     if(conflictBox){
       conflictBox.style.display = Object.keys(loadSyncConflicts()).length > 0 ? 'block' : 'none';
@@ -7801,6 +10053,9 @@ document.getElementById('inputImportJson').addEventListener('change', (e)=>{
       ev.stopPropagation();
       dropdown.classList.toggle('hidden');
     });
+    dropdown.addEventListener('click', ()=>{
+      closeMenu();
+    });
     document.addEventListener('click', (ev)=>{
       if(!dropdown.classList.contains('hidden') && !ev.target.closest('.sheet-menu-wrap')){
         closeMenu();
@@ -8054,6 +10309,17 @@ const GM_HELP_SECTIONS = [
 Базовые характеристики классов:
 • Воин, Варвар — Сила · Плут — Ловкость · Следопыт — Меткость · Маг — Интеллект · Жрец, Паладин, Бард — Харизма [ЧЕРНОВИК].
 • По умолчанию СЛ спасброска = 10 + модификатор характеристики.`
+  },
+  {
+    title: 'Кампании и награды',
+    text:
+`Для работы с кампаниями нужен вход в аккаунт (окно «Облако и аккаунт»). Без сети кампании открываются из локального кэша только на чтение.
+
+• Как создать кампанию: нужна серверная роль мастера (GM) или администратора — её выдаёт администратор. В окне «🏰 Кампании» нажмите «+ Создать кампанию», укажите название, мир и описание. Сервер сам создаст код приглашения вида WRLD-XXXX-XXXX.
+• Как вступить по коду: лист персонажа должен быть заранее синхронизирован с облаком. В окне «🏰 Кампании» нажмите «Вступить по коду», введите код (регистр и дефисы не важны) и выберите своего персонажа.
+• Что видит игрок: список участников (без подробностей чужих листов), ленту событий и объявлений мастера, а также кнопку «Покинуть кампанию» у своего персонажа.
+• Что видит мастер: карточки участников с HP, маной, КЗ, числом навыков и предметов; окно «Сводка» (только чтение — чужие листы не сохраняются локально у мастера); вкладку «Мастер» с кодом приглашения, статусом набора, объявлениями и событиями.
+• Как выдать награду: на вкладке «Участники» нажмите «Выдать…» — можно выдать предмет (из библиотеки или вручную), изменить уровень, HP, ману, мастерство крафта или добавить сюжетную способность. Изменения сохраняются с проверкой актуальности листа и записываются в ленту; игрок получает их при обычной синхронизации.`
   }
 ];
 
@@ -8348,7 +10614,7 @@ function renderCombatPanel(){
   if(!listEl) return;
 
   if(combatState.entries.length === 0){
-    listEl.innerHTML = `<div class="small-note" style="text-align:center; padding:26px 10px;">Участников пока нет. Нажмите «+ Добавить участника» или «+ Из персонажа».</div>`;
+    listEl.innerHTML = `<div class="empty-state-box" style="margin-top:8px;"><div class="empty-state-icon">⚔️</div><div class="empty-state-title">В бою пока никого нет</div><div class="empty-state-text">Добавьте участников вручную, из листа персонажа или из библиотеки врагов.</div></div>`;
     return;
   }
 
@@ -8657,16 +10923,16 @@ function renderCombatPanel(){
   const charForm = document.getElementById('combatFromCharForm');
   const clearBox = document.getElementById('combatClearConfirm');
 
-  if(btnOpen && modal){
-    btnOpen.addEventListener('click', ()=>{
-      combatState = loadCombat();
-      if(addForm) addForm.classList.add('hidden');
-      if(charForm) charForm.classList.add('hidden');
-      if(clearBox) clearBox.classList.add('hidden');
-      renderCombatPanel();
-      modal.classList.remove('hidden');
-    });
-  }
+  window.openCombatModal = function(){
+    if(!modal) return;
+    combatState = loadCombat();
+    if(addForm) addForm.classList.add('hidden');
+    if(charForm) charForm.classList.add('hidden');
+    if(clearBox) clearBox.classList.add('hidden');
+    renderCombatPanel();
+    modal.classList.remove('hidden');
+  };
+  if(btnOpen) btnOpen.addEventListener('click', window.openCombatModal);
   if(btnClose && modal){
     btnClose.addEventListener('click', ()=> modal.classList.add('hidden'));
   }
@@ -9695,8 +11961,7 @@ function applyLibraryImport(entries, mode){
   const btnQuickHelp = document.getElementById('btnQuickHelp');
   if(btnQuickCombat){
     btnQuickCombat.addEventListener('click', ()=>{
-      const b = document.getElementById('btnOpenCombat');
-      if(b) b.click();
+      if(typeof window.openCombatModal === 'function') window.openCombatModal();
     });
   }
   if(btnQuickLib) btnQuickLib.addEventListener('click', ()=> openLibraryModal('all'));
@@ -9830,6 +12095,2122 @@ function applyLibraryImport(entries, mode){
   document.getElementById('btnLibImportCancel').addEventListener('click', ()=>{
     libPendingImportEntries = null;
     impModal.classList.add('hidden');
+  });
+})();
+
+/* ---------- Темы оформления и размер текста (Патч 7.1) ---------- */
+const THEME_STORAGE_KEY = 'strannik_mirov_theme_v1';
+const FONT_SCALE_STORAGE_KEY = 'strannik_mirov_font_scale_v1';
+
+const APP_THEMES = [
+  { id: 'obsidian',  name: 'Обсидиан',         desc: 'Строгий тёмный монохром',         colors: ['#09090b', '#18181c', '#ffffff'] },
+  { id: 'fantasy',   name: 'Тёмное фэнтези',   desc: 'Глубокий графит и тёплое золото', colors: ['#0f0d0a', '#221c15', '#e5b557'] },
+  { id: 'neon',      name: 'Неон / Киберпанк', desc: 'Тёмный индиго и циановый акцент', colors: ['#070913', '#141b36', '#38bdf8'] },
+  { id: 'crimson',   name: 'Багровый данж',    desc: 'Угольный фон и алые акценты',     colors: ['#0d090a', '#211619', '#f43f5e'] },
+  { id: 'parchment', name: 'Светлый пергамент',desc: 'Мягкий светлый фон для солнца',   colors: ['#f3ede0', '#fbf7ee', '#2c241b'] }
+];
+
+function getSavedTheme(){
+  try{ return localStorage.getItem(THEME_STORAGE_KEY) || 'obsidian'; }catch(e){ return 'obsidian'; }
+}
+
+function getSavedFontScale(){
+  try{ return localStorage.getItem(FONT_SCALE_STORAGE_KEY) || 'normal'; }catch(e){ return 'normal'; }
+}
+
+function applyAppearance(themeId, fontScale){
+  const validTheme = APP_THEMES.some(t => t.id === themeId) ? themeId : 'obsidian';
+  const validScale = fontScale === 'large' ? 'large' : 'normal';
+  document.documentElement.setAttribute('data-theme', validTheme);
+  document.documentElement.setAttribute('data-font-scale', validScale);
+  try{
+    localStorage.setItem(THEME_STORAGE_KEY, validTheme);
+    localStorage.setItem(FONT_SCALE_STORAGE_KEY, validScale);
+  }catch(e){}
+
+  const metaTheme = document.querySelector('meta[name="theme-color"]');
+  if(metaTheme){
+    const found = APP_THEMES.find(t => t.id === validTheme);
+    if(found) metaTheme.setAttribute('content', found.colors[0]);
+  }
+}
+
+function renderThemeModal(){
+  const curTheme = getSavedTheme();
+  const curScale = getSavedFontScale();
+  const listEl = document.getElementById('themeOptionsList');
+
+  if(listEl){
+    listEl.innerHTML = APP_THEMES.map(t => `
+      <button type="button" class="theme-option${t.id === curTheme ? ' active' : ''}" data-theme-id="${t.id}">
+        <div style="min-width:0; flex:1;">
+          <div style="font-size:13.5px; font-weight:750; color:var(--ink);">${escapeHtml(t.name)}</div>
+          <div style="font-size:11.5px; color:var(--ink-2); margin-top:2px;">${escapeHtml(t.desc)}</div>
+        </div>
+        <div class="theme-swatch-row">
+          ${t.colors.map(col => `<span class="theme-swatch" style="background:${col};"></span>`).join('')}
+        </div>
+      </button>
+    `).join('');
+
+    listEl.querySelectorAll('button[data-theme-id]').forEach(btn => {
+      btn.addEventListener('click', ()=>{
+        applyAppearance(btn.dataset.themeId, getSavedFontScale());
+        renderThemeModal();
+      });
+    });
+  }
+
+  const btnNorm = document.getElementById('btnFontNormal');
+  const btnLarge = document.getElementById('btnFontLarge');
+  if(btnNorm) btnNorm.classList.toggle('active', curScale !== 'large');
+  if(btnLarge) btnLarge.classList.toggle('active', curScale === 'large');
+
+  const fxOn = isFxEnabled();
+  const btnFxOn = document.getElementById('btnFxOn');
+  const btnFxOff = document.getElementById('btnFxOff');
+  if(btnFxOn) btnFxOn.classList.toggle('active', fxOn);
+  if(btnFxOff) btnFxOff.classList.toggle('active', !fxOn);
+}
+
+function openThemeModal(){
+  renderThemeModal();
+  const modal = document.getElementById('modalTheme');
+  if(modal) modal.classList.remove('hidden');
+}
+
+(function initAppearanceUI(){
+  applyAppearance(getSavedTheme(), getSavedFontScale());
+
+  const btnQuickTheme = document.getElementById('btnQuickTheme');
+  if(btnQuickTheme) btnQuickTheme.addEventListener('click', openThemeModal);
+
+  const btnFromSheet = document.getElementById('btnOpenThemeFromSheet');
+  if(btnFromSheet){
+    btnFromSheet.addEventListener('click', ()=>{
+      const dd = document.getElementById('sheetMenuDropdown');
+      if(dd) dd.classList.add('hidden');
+      openThemeModal();
+    });
+  }
+
+  const btnNorm = document.getElementById('btnFontNormal');
+  const btnLarge = document.getElementById('btnFontLarge');
+  if(btnNorm){
+    btnNorm.addEventListener('click', ()=>{
+      applyAppearance(getSavedTheme(), 'normal');
+      renderThemeModal();
+    });
+  }
+  if(btnLarge){
+    btnLarge.addEventListener('click', ()=>{
+      applyAppearance(getSavedTheme(), 'large');
+      renderThemeModal();
+    });
+  }
+
+  const modal = document.getElementById('modalTheme');
+  const btnClose = document.getElementById('btnCloseTheme');
+  const btnCloseTop = document.getElementById('btnCloseThemeTop');
+  if(btnClose && modal) btnClose.addEventListener('click', ()=> modal.classList.add('hidden'));
+  if(btnCloseTop && modal) btnCloseTop.addEventListener('click', ()=> modal.classList.add('hidden'));
+  if(modal){
+    modal.addEventListener('click', (ev)=>{
+      if(ev.target === modal) modal.classList.add('hidden');
+    });
+  }
+
+  const btnFxOn = document.getElementById('btnFxOn');
+  const btnFxOff = document.getElementById('btnFxOff');
+  if(btnFxOn){
+    btnFxOn.addEventListener('click', ()=>{
+      try{ localStorage.setItem(FX_STORAGE_KEY, 'on'); }catch(e){}
+      triggerHaptic(20);
+      renderThemeModal();
+    });
+  }
+  if(btnFxOff){
+    btnFxOff.addEventListener('click', ()=>{
+      try{ localStorage.setItem(FX_STORAGE_KEY, 'off'); }catch(e){}
+      renderThemeModal();
+    });
+  }
+})();
+
+/* ==========================================================================
+   ПАТЧ 8А: КАМПАНИИ И ИНСТРУМЕНТЫ МАСТЕРА — ЧИСТЫЕ ФУНКЦИИ И СЛОЙ ДАННЫХ
+   ========================================================================== */
+
+/* ---------- 1. ЧИСТЫЕ ФУНКЦИИ (без DOM и сети) ---------- */
+
+function normalizeInviteCode(input){
+  if(input === undefined || input === null) return '';
+  const cleaned = String(input).toUpperCase().replace(/[\s_-]+/g, '');
+  let body = '';
+  if(cleaned.length === 12 && cleaned.startsWith('WRLD')){
+    body = cleaned.slice(4);
+  } else if(cleaned.length === 8){
+    body = cleaned;
+  } else {
+    return '';
+  }
+  if(!/^[A-HJ-NP-Z2-9]{8}$/.test(body)) return '';
+  return 'WRLD-' + body.slice(0, 4) + '-' + body.slice(4, 8);
+}
+
+function campaignRoleOf(campaign, userId){
+  if(!campaign || typeof campaign !== 'object' || !userId) return 'member';
+  return String(campaign.gm_id || '') === String(userId) ? 'gm' : 'member';
+}
+
+function summarizeCharacterForGm(row){
+  const r = (row && typeof row === 'object') ? row : {};
+  const d = (r.data && typeof r.data === 'object') ? r.data : {};
+
+  function toNumOrNull(val){
+    if(val === undefined || val === null) return null;
+    const s = String(val).trim();
+    if(s === '') return null;
+    const n = parseInt(s, 10);
+    return isNaN(n) ? null : n;
+  }
+
+  const id = (r.id !== undefined && r.id !== null && String(r.id).trim() !== '') ? String(r.id) : null;
+  const rawName = (r.name !== undefined && r.name !== null && String(r.name).trim() !== '')
+    ? String(r.name).trim()
+    : (d.name !== undefined && d.name !== null && String(d.name).trim() !== '' ? String(d.name).trim() : null);
+  const rawPlayer = (r.player_name !== undefined && r.player_name !== null && String(r.player_name).trim() !== '')
+    ? String(r.player_name).trim()
+    : (d.player !== undefined && d.player !== null && String(d.player).trim() !== '' ? String(d.player).trim() : null);
+
+  const level = toNumOrNull(r.level !== undefined ? r.level : d.level);
+  const hpObj = (d.hp && typeof d.hp === 'object') ? d.hp : null;
+  const manaObj = (d.mana && typeof d.mana === 'object') ? d.mana : null;
+  const hpCur = hpObj ? toNumOrNull(hpObj.cur) : null;
+  const hpMax = hpObj ? toNumOrNull(hpObj.max) : null;
+  const manaCur = manaObj ? toNumOrNull(manaObj.cur) : null;
+  const manaMax = manaObj ? toNumOrNull(manaObj.max) : null;
+
+  let defense = null;
+  const combatAutoObj = (d.combatAuto && typeof d.combatAuto === 'object') ? d.combatAuto : null;
+  const combatObj = (d.combat && typeof d.combat === 'object') ? d.combat : null;
+  const statsObj = (d.stats && typeof d.stats === 'object') ? d.stats : null;
+  const statBonusObj = (d.statBonus && typeof d.statBonus === 'object') ? d.statBonus : null;
+
+  const isAutoDefense = !combatAutoObj || combatAutoObj.defense === undefined || Boolean(combatAutoObj.defense);
+  if(isAutoDefense){
+    const dexBase = statsObj ? toNumOrNull(statsObj.dex) : null;
+    const armorBonus = combatObj ? toNumOrNull(combatObj.armorBonus) : null;
+    if(dexBase !== null || armorBonus !== null){
+      const dexVal = (dexBase !== null ? dexBase : 10) + (statBonusObj ? (toNumOrNull(statBonusObj.dex) || 0) : 0);
+      defense = 10 + modFor(dexVal) + (armorBonus !== null ? armorBonus : 0);
+    }
+  } else {
+    defense = combatObj ? toNumOrNull(combatObj.defense) : null;
+  }
+
+  const abilityCount = Array.isArray(d.detailedAbilities) ? d.detailedAbilities.length : 0;
+  const itemCount = Array.isArray(d.items) ? d.items.length : 0;
+  const effectCount = Array.isArray(d.effects) ? d.effects.length : 0;
+
+  return {
+    id,
+    name: rawName,
+    player: rawPlayer,
+    level,
+    hpCur,
+    hpMax,
+    manaCur,
+    manaMax,
+    defense,
+    abilityCount,
+    itemCount,
+    effectCount
+  };
+}
+
+function applyGmReward(data, reward){
+  const rawCopy = JSON.parse(JSON.stringify((data && typeof data === 'object') ? data : {}));
+  const copy = migrateChar(rawCopy);
+  const rw = (reward && typeof reward === 'object') ? reward : {};
+  let summary = '';
+
+  function clampInt(val, minV, maxV){
+    return Math.max(minV, Math.min(maxV, val));
+  }
+
+  if(rw.kind === 'item'){
+    const src = (rw.item && typeof rw.item === 'object') ? rw.item : {};
+    const cleanName = String(src.name || '').trim() || 'Предмет';
+    const parsedQty = parseInt(src.qty, 10);
+    const addQty = (isNaN(parsedQty) || parsedQty < 1) ? 1 : parsedQty;
+    const rarRaw = (src.rarity === undefined || src.rarity === null) ? '' : String(src.rarity).trim();
+    const rarNum = parseInt(rarRaw, 10);
+    const rarStr = (rarRaw !== '' && !isNaN(rarNum)) ? String(clampInt(rarNum, 1, 8)) : rarRaw;
+
+    const targetLower = cleanName.toLowerCase();
+    const existing = copy.items.find(it =>
+      it &&
+      String(it.name || '').trim().toLowerCase() === targetLower &&
+      String(it.rarity === undefined || it.rarity === null ? '' : it.rarity).trim() === rarStr
+    );
+
+    if(existing){
+      const prevQ = parseInt(existing.qty, 10);
+      existing.qty = (isNaN(prevQ) || prevQ < 0 ? 1 : prevQ) + addQty;
+    } else {
+      copy.items.push({
+        name: cleanName,
+        icon: src.icon ? String(src.icon) : '',
+        qty: addQty,
+        mass: (src.mass === undefined || src.mass === null) ? '' : String(src.mass).trim(),
+        rarity: rarStr,
+        uniqueness: (src.uniqueness === undefined || src.uniqueness === null) ? '' : String(src.uniqueness).trim(),
+        desc: (src.desc === undefined || src.desc === null) ? '' : String(src.desc).trim(),
+        effects: (src.effects === undefined || src.effects === null) ? '' : String(src.effects).trim()
+      });
+    }
+    const rarPart = rarStr ? ` (редк. ${rarStr})` : '';
+    summary = `Выдан предмет: ${cleanName}${rarPart} ×${addQty}`;
+  } else if(rw.kind === 'level'){
+    const delta = parseInt(rw.delta, 10) || 0;
+    const before = clampInt(parseInt(copy.level, 10) || 1, 1, 20);
+    const after = clampInt(before + delta, 1, 20);
+    copy.level = after;
+    summary = `Уровень изменён: ${before} → ${after}`;
+  } else if(rw.kind === 'hp'){
+    const delta = parseInt(rw.delta, 10) || 0;
+    const maxHp = Math.max(0, parseInt(copy.hp && copy.hp.max, 10) || 0);
+    const before = Math.max(0, parseInt(copy.hp && copy.hp.cur, 10) || 0);
+    const after = maxHp > 0 ? clampInt(before + delta, 0, maxHp) : Math.max(0, before + delta);
+    copy.hp.cur = after;
+    const signStr = delta >= 0 ? `+${delta}` : `${delta}`;
+    summary = `HP изменено (${signStr}): ${before} → ${after}`;
+  } else if(rw.kind === 'mana'){
+    const delta = parseInt(rw.delta, 10) || 0;
+    const maxMana = Math.max(0, parseInt(copy.mana && copy.mana.max, 10) || 0);
+    const before = Math.max(0, parseInt(copy.mana && copy.mana.cur, 10) || 0);
+    const after = maxMana > 0 ? clampInt(before + delta, 0, maxMana) : Math.max(0, before + delta);
+    copy.mana.cur = after;
+    const signStr = delta >= 0 ? `+${delta}` : `${delta}`;
+    summary = `Мана изменена (${signStr}): ${before} → ${after}`;
+  } else if(rw.kind === 'craftMastery'){
+    const delta = parseInt(rw.delta, 10) || 0;
+    const before = clampInt(parseInt(copy.craftMastery, 10) || 0, 0, 5);
+    const after = clampInt(before + delta, 0, 5);
+    copy.craftMastery = after;
+    summary = `Мастерство крафта: ${before} → ${after}`;
+  } else if(rw.kind === 'storyAbility'){
+    const abName = String(rw.name || '').trim() || 'Сюжетная способность';
+    const abDesc = String(rw.desc || '').trim();
+    copy.detailedAbilities.push({
+      name: abName,
+      desc: abDesc,
+      type: '',
+      mana: '',
+      cooldown: '',
+      cond: '',
+      effect: '',
+      notes: 'Выдано мастером',
+      tier: '',
+      cls: '',
+      className: '',
+      stat: '',
+      story: true,
+      favorite: false
+    });
+    summary = `Выдана сюжетная способность: ${abName}`;
+  }
+
+  copy.updatedAt = Date.now();
+  return { data: copy, summary };
+}
+
+/* ---------- 2. КЭШ ОФЛАЙН-ЧТЕНИЯ И РАЗБОР ОШИБОК СЕРВЕРА ---------- */
+
+let campaignsOfflineMode = false;
+
+function readCampaignsCache(){
+  try{
+    const raw = localStorage.getItem(CAMPAIGNS_CACHE_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    if(parsed && typeof parsed === 'object'){
+      return {
+        campaigns: Array.isArray(parsed.campaigns) ? parsed.campaigns : [],
+        membersByCampaign: (parsed.membersByCampaign && typeof parsed.membersByCampaign === 'object') ? parsed.membersByCampaign : {},
+        eventsByCampaign: (parsed.eventsByCampaign && typeof parsed.eventsByCampaign === 'object') ? parsed.eventsByCampaign : {},
+        cachedAt: parsed.cachedAt || 0
+      };
+    }
+  }catch(e){}
+  return { campaigns: [], membersByCampaign: {}, eventsByCampaign: {}, cachedAt: 0 };
+}
+
+function writeCampaignsCache(patch){
+  try{
+    const cur = readCampaignsCache();
+    const next = Object.assign({}, cur, patch || {}, { cachedAt: Date.now() });
+    localStorage.setItem(CAMPAIGNS_CACHE_KEY, JSON.stringify(next));
+  }catch(e){}
+}
+
+function requireCampaignSession(){
+  const session = getSavedSession();
+  if(!session || !session.user || !session.user.id){
+    const err = new Error('Для кампаний нужен вход в аккаунт');
+    err.code = 'AUTH_REQUIRED';
+    throw err;
+  }
+  return session;
+}
+
+async function parseSbError(res, fallback){
+  const def = fallback || 'Не удалось выполнить действие';
+  try{
+    const data = await res.json();
+    if(data && typeof data === 'object'){
+      const msg = data.message || data.error_description || data.error || data.hint;
+      if(msg && String(msg).trim()) return String(msg).trim();
+    }
+  }catch(e){}
+  return def;
+}
+
+function isNetworkFailure(err){
+  if(!err) return false;
+  if(err.code === 'AUTH_REQUIRED' || err.isServerError) return false;
+  if(typeof navigator !== 'undefined' && navigator.onLine === false) return true;
+  return err.name === 'TypeError' || /Failed to fetch|NetworkError|Load failed/i.test(String(err.message || ''));
+}
+
+/* ---------- 3. ФУНКЦИИ ДОСТУПА К ДАННЫМ КАМПАНИЙ ---------- */
+
+async function loadMyCampaigns(){
+  requireCampaignSession();
+  try{
+    const res = await sbFetch('/rest/v1/campaigns?select=id,title,description,world,gm_id,invite_code,is_active,created_at,updated_at&order=updated_at.desc');
+    if(!res.ok){
+      const msg = await parseSbError(res, 'Не удалось загрузить кампании');
+      const err = new Error(msg);
+      err.isServerError = true;
+      throw err;
+    }
+    const rows = await res.json();
+    const list = Array.isArray(rows) ? rows : [];
+    campaignsOfflineMode = false;
+    writeCampaignsCache({ campaigns: list });
+    return list;
+  }catch(err){
+    if(isNetworkFailure(err)){
+      campaignsOfflineMode = true;
+      return readCampaignsCache().campaigns;
+    }
+    throw err;
+  }
+}
+
+async function createCampaign(title, description, world){
+  const session = requireCampaignSession();
+  const cleanTitle = String(title || '').trim();
+  if(!cleanTitle){
+    const err = new Error('Введите название кампании');
+    err.isServerError = true;
+    throw err;
+  }
+  const payload = {
+    title: cleanTitle.slice(0, 120),
+    description: String(description || '').trim().slice(0, 4000),
+    world: String(world || '').trim().slice(0, 200),
+    gm_id: session.user.id
+  };
+  const res = await sbFetch('/rest/v1/campaigns', {
+    method: 'POST',
+    headers: { 'Prefer': 'return=representation' },
+    body: JSON.stringify(payload)
+  });
+  if(!res.ok){
+    const msg = await parseSbError(res, 'Не удалось создать кампанию');
+    const err = new Error(msg);
+    err.isServerError = true;
+    throw err;
+  }
+  const rows = await res.json();
+  const created = Array.isArray(rows) ? rows[0] : rows;
+  campaignsOfflineMode = false;
+  return created;
+}
+
+async function joinCampaignByCode(code, localCharId){
+  const session = requireCampaignSession();
+  const normalized = normalizeInviteCode(code);
+  if(!normalized){
+    const err = new Error('Неверный формат кода приглашения (нужен вид WRLD-XXXX-XXXX)');
+    err.isServerError = true;
+    throw err;
+  }
+  if(!localCharId){
+    const err = new Error('Выберите персонажа для вступления');
+    err.isServerError = true;
+    throw err;
+  }
+
+  const charRes = await sbFetch(
+    `/rest/v1/characters?user_id=eq.${encodeURIComponent(session.user.id)}&client_id=eq.${encodeURIComponent(localCharId)}&select=id`
+  );
+  if(!charRes.ok){
+    const msg = await parseSbError(charRes, 'Не удалось проверить персонажа в облаке');
+    const err = new Error(msg);
+    err.isServerError = true;
+    throw err;
+  }
+  const charRows = await charRes.json();
+  const cloudCharUuid = (Array.isArray(charRows) && charRows[0] && charRows[0].id) ? charRows[0].id : null;
+  if(!cloudCharUuid){
+    const err = new Error('Сначала синхронизируйте этого персонажа с облаком');
+    err.isServerError = true;
+    throw err;
+  }
+
+  const rpcRes = await sbFetch('/rest/v1/rpc/join_campaign_by_code', {
+    method: 'POST',
+    body: JSON.stringify({
+      p_invite_code: normalized,
+      p_character_id: cloudCharUuid
+    })
+  });
+  if(!rpcRes.ok){
+    const msg = await parseSbError(rpcRes, 'Не удалось вступить в кампанию');
+    const err = new Error(msg);
+    err.isServerError = true;
+    throw err;
+  }
+  campaignsOfflineMode = false;
+  return await rpcRes.json();
+}
+
+async function leaveCampaign(memberId){
+  requireCampaignSession();
+  if(!memberId){
+    const err = new Error('Не указан идентификатор участия');
+    err.isServerError = true;
+    throw err;
+  }
+  const res = await sbFetch(`/rest/v1/campaign_members?id=eq.${encodeURIComponent(memberId)}`, {
+    method: 'DELETE'
+  });
+  if(!res.ok){
+    const msg = await parseSbError(res, 'Не удалось покинуть кампанию');
+    const err = new Error(msg);
+    err.isServerError = true;
+    throw err;
+  }
+  campaignsOfflineMode = false;
+  return true;
+}
+
+async function loadCampaignMembers(campaignId){
+  requireCampaignSession();
+  if(!campaignId) return [];
+  try{
+    const memRes = await sbFetch(
+      `/rest/v1/campaign_members?campaign_id=eq.${encodeURIComponent(campaignId)}&select=id,campaign_id,character_id,user_id,joined_at&order=joined_at.asc`
+    );
+    if(!memRes.ok){
+      const msg = await parseSbError(memRes, 'Не удалось загрузить участников кампании');
+      const err = new Error(msg);
+      err.isServerError = true;
+      throw err;
+    }
+    const members = await memRes.json();
+    const memberList = Array.isArray(members) ? members : [];
+
+    const charIds = Array.from(new Set(memberList.map(m => m && m.character_id).filter(Boolean)));
+    const charMap = new Map();
+    if(charIds.length > 0){
+      const inList = charIds.map(id => encodeURIComponent(id)).join(',');
+      const cRes = await sbFetch(
+        `/rest/v1/characters?id=in.(${inList})&select=id,client_id,name,player_name,level,world,data,updated_at`
+      );
+      if(cRes.ok){
+        const charRows = await cRes.json();
+        (Array.isArray(charRows) ? charRows : []).forEach(cr => {
+          if(cr && cr.id) charMap.set(cr.id, cr);
+        });
+      }
+    }
+
+    /* Безопасная RPC get_campaign_member_profiles возвращает только id, display_name, role, is_blocked (без email) */
+    const profileMap = new Map();
+    try{
+      const profRes = await sbFetch('/rest/v1/rpc/get_campaign_member_profiles', {
+        method: 'POST',
+        body: JSON.stringify({ p_campaign_id: campaignId })
+      });
+      if(profRes.ok){
+        const profRows = await profRes.json();
+        (Array.isArray(profRows) ? profRows : []).forEach(pr => {
+          if(pr && pr.id) profileMap.set(pr.id, pr);
+        });
+      }
+    }catch(e){}
+
+    const combined = memberList.map(m => {
+      const charRow = charMap.get(m.character_id) || null;
+      const prof = profileMap.get(m.user_id) || null;
+      return {
+        memberId: m.id,
+        campaignId: m.campaign_id,
+        characterId: m.character_id,
+        userId: m.user_id,
+        joinedAt: m.joined_at,
+        displayName: (prof && prof.display_name) ? String(prof.display_name) : null,
+        characterRow: charRow,
+        summary: charRow ? summarizeCharacterForGm(charRow) : null
+      };
+    });
+
+    campaignsOfflineMode = false;
+    const cache = readCampaignsCache();
+    cache.membersByCampaign[campaignId] = combined;
+    writeCampaignsCache({ membersByCampaign: cache.membersByCampaign });
+    return combined;
+  }catch(err){
+    if(isNetworkFailure(err)){
+      campaignsOfflineMode = true;
+      const cache = readCampaignsCache();
+      return Array.isArray(cache.membersByCampaign[campaignId]) ? cache.membersByCampaign[campaignId] : [];
+    }
+    throw err;
+  }
+}
+
+async function loadCampaignEvents(campaignId){
+  requireCampaignSession();
+  if(!campaignId) return [];
+  try{
+    const res = await sbFetch(
+      `/rest/v1/campaign_events?campaign_id=eq.${encodeURIComponent(campaignId)}&select=id,campaign_id,author_id,target_character_id,event_type,title,details,created_at&order=created_at.desc&limit=50`
+    );
+    if(!res.ok){
+      const msg = await parseSbError(res, 'Не удалось загрузить ленту событий');
+      const err = new Error(msg);
+      err.isServerError = true;
+      throw err;
+    }
+    const rows = await res.json();
+    const list = Array.isArray(rows) ? rows : [];
+    campaignsOfflineMode = false;
+    const cache = readCampaignsCache();
+    cache.eventsByCampaign[campaignId] = list;
+    writeCampaignsCache({ eventsByCampaign: cache.eventsByCampaign });
+    return list;
+  }catch(err){
+    if(isNetworkFailure(err)){
+      campaignsOfflineMode = true;
+      const cache = readCampaignsCache();
+      return Array.isArray(cache.eventsByCampaign[campaignId]) ? cache.eventsByCampaign[campaignId] : [];
+    }
+    throw err;
+  }
+}
+
+async function postCampaignEvent(campaignId, eventType, title, details, targetCharacterId){
+  requireCampaignSession();
+  const allowedTypes = ['announcement', 'event', 'reward_item', 'reward_exp', 'stat_change', 'system'];
+  const safeType = allowedTypes.includes(eventType) ? eventType : 'announcement';
+  const cleanTitle = String(title || '').trim();
+  if(!cleanTitle){
+    const err = new Error('Введите заголовок события');
+    err.isServerError = true;
+    throw err;
+  }
+  const payload = {
+    campaign_id: campaignId,
+    event_type: safeType,
+    title: cleanTitle.slice(0, 200),
+    details: (details && typeof details === 'object') ? details : {},
+    target_character_id: targetCharacterId || null
+  };
+  const res = await sbFetch('/rest/v1/campaign_events', {
+    method: 'POST',
+    headers: { 'Prefer': 'return=representation' },
+    body: JSON.stringify(payload)
+  });
+  if(!res.ok){
+    const msg = await parseSbError(res, 'Не удалось записать событие в ленту');
+    const err = new Error(msg);
+    err.isServerError = true;
+    throw err;
+  }
+  const rows = await res.json();
+  campaignsOfflineMode = false;
+  return Array.isArray(rows) ? rows[0] : rows;
+}
+
+async function regenerateInviteCode(campaignId){
+  requireCampaignSession();
+  const res = await sbFetch('/rest/v1/rpc/regenerate_campaign_invite_code', {
+    method: 'POST',
+    body: JSON.stringify({ p_campaign_id: campaignId })
+  });
+  if(!res.ok){
+    const msg = await parseSbError(res, 'Не удалось обновить код приглашения');
+    const err = new Error(msg);
+    err.isServerError = true;
+    throw err;
+  }
+  campaignsOfflineMode = false;
+  return await res.json();
+}
+
+async function setCampaignActive(campaignId, isActive){
+  requireCampaignSession();
+  const res = await sbFetch(`/rest/v1/campaigns?id=eq.${encodeURIComponent(campaignId)}`, {
+    method: 'PATCH',
+    headers: { 'Prefer': 'return=representation' },
+    body: JSON.stringify({ is_active: Boolean(isActive) })
+  });
+  if(!res.ok){
+    const msg = await parseSbError(res, 'Не удалось изменить статус набора');
+    const err = new Error(msg);
+    err.isServerError = true;
+    throw err;
+  }
+  const rows = await res.json();
+  campaignsOfflineMode = false;
+  return Array.isArray(rows) ? rows[0] : rows;
+}
+
+/* ==========================================================================
+   ПАТЧ 8Б: ИНТЕРФЕЙС ОКНА «КАМПАНИИ», СОЗДАНИЕ И ВСТУПЛЕНИЕ ПО КОДУ
+   ========================================================================== */
+
+let campaignsListState = [];
+
+function canCreateCampaigns(){
+  return Boolean(currentProfile && (currentProfile.role === 'gm' || currentProfile.role === 'admin'));
+}
+
+function isLocalCharSyncedForUser(ch, userId){
+  if(!ch || !userId) return false;
+  if(String(ch._ownerId || '') !== String(userId)) return false;
+  if(ch._dirty) return false;
+  if(!ch._baseCloudUpdatedAt) return false;
+  return true;
+}
+
+function updateJoinCharSyncWarning(){
+  const sel = document.getElementById('camp_join_char');
+  const warn = document.getElementById('campJoinSyncWarn');
+  if(!sel || !warn) return;
+  const session = getSavedSession();
+  const uidVal = session && session.user ? session.user.id : null;
+  const ch = characters.find(x => x.id === sel.value);
+  if(!ch){
+    warn.style.display = 'none';
+    return;
+  }
+  warn.style.display = isLocalCharSyncedForUser(ch, uidVal) ? 'none' : 'block';
+}
+
+function populateJoinCharSelect(){
+  const sel = document.getElementById('camp_join_char');
+  if(!sel) return;
+  if(!characters || characters.length === 0){
+    sel.innerHTML = `<option value="">— Сначала создайте персонажа —</option>`;
+    updateJoinCharSyncWarning();
+    return;
+  }
+  sel.innerHTML = characters.map(c =>
+    `<option value="${attr(c.id)}">${escapeHtml(c.name || 'Безымянный')} (Ур. ${escapeHtml(c.level || 1)})</option>`
+  ).join('');
+  updateJoinCharSyncWarning();
+}
+
+function renderCampaignCardHtml(camp, showGmDetails){
+  const statusCls = camp.is_active ? 'is-open' : 'is-closed';
+  const statusText = camp.is_active ? 'Открыт' : 'Закрыт';
+  const worldLine = camp.world ? `🌌 ${camp.world}` : 'Мир не указан';
+  return `
+    <div class="camp-card" data-camp-id="${attr(camp.id)}">
+      <div class="camp-card-head">
+        <div class="camp-card-title">${escapeHtml(camp.title || 'Без названия')}</div>
+        <span style="color:var(--ink-3); font-size:18px; line-height:1;">›</span>
+      </div>
+      <div class="camp-card-world">${escapeHtml(worldLine)}</div>
+      ${camp.description ? `<div class="camp-card-desc">${escapeHtml(camp.description)}</div>` : ''}
+      ${showGmDetails ? `
+        <div class="camp-card-meta">
+          <span class="camp-code-pill">${escapeHtml(camp.invite_code || '—')}</span>
+          <span class="camp-status-pill ${statusCls}">Набор: ${statusText}</span>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function renderCampaignsModalBody(){
+  const session = getSavedSession();
+  const loggedIn = Boolean(session && session.user && session.user.id);
+  const authBox = document.getElementById('campAuthBox');
+  const mainCtrl = document.getElementById('campMainControls');
+  const offBanner = document.getElementById('campOfflineBanner');
+  const btnCreate = document.getElementById('btnCampToggleCreate');
+  const btnJoin = document.getElementById('btnCampToggleJoin');
+  const roleHint = document.getElementById('campPlayerRoleHint');
+  const listWrap = document.getElementById('campListsContainer');
+
+  if(!loggedIn){
+    if(authBox) authBox.style.display = 'block';
+    if(mainCtrl) mainCtrl.style.display = 'none';
+    if(offBanner) offBanner.style.display = 'none';
+    return;
+  }
+
+  if(authBox) authBox.style.display = 'none';
+  if(mainCtrl) mainCtrl.style.display = 'flex';
+  if(offBanner) offBanner.style.display = campaignsOfflineMode ? 'block' : 'none';
+
+  const isStaff = canCreateCampaigns();
+  if(btnCreate){
+    btnCreate.style.display = isStaff ? 'inline-block' : 'none';
+    btnCreate.disabled = campaignsOfflineMode;
+    btnCreate.title = campaignsOfflineMode ? 'Недоступно без сети' : '';
+  }
+  if(roleHint){
+    roleHint.style.display = isStaff ? 'none' : 'block';
+  }
+  if(btnJoin){
+    btnJoin.disabled = campaignsOfflineMode;
+    btnJoin.title = campaignsOfflineMode ? 'Недоступно без сети' : '';
+  }
+
+  if(!listWrap) return;
+  const userId = session.user.id;
+  const isAdminUser = Boolean(currentProfile && currentProfile.role === 'admin');
+  const gmCampaigns = [];
+  const memberCampaigns = [];
+
+  (campaignsListState || []).forEach(c => {
+    if(!c || typeof c !== 'object') return;
+    if(campaignRoleOf(c, userId) === 'gm'){
+      gmCampaigns.push(c);
+    } else {
+      memberCampaigns.push(c);
+    }
+  });
+
+  const gmHtml = gmCampaigns.length > 0
+    ? gmCampaigns.map(c => renderCampaignCardHtml(c, true)).join('')
+    : `<div class="empty-state-box" style="padding:14px;"><div class="empty-state-text">${isStaff ? 'Вы пока не ведёте ни одной кампании. Нажмите «+ Создать кампанию».' : 'Здесь появляются кампании, где вы выступаете мастером.'}</div></div>`;
+
+  const memberHtml = memberCampaigns.length > 0
+    ? memberCampaigns.map(c => renderCampaignCardHtml(c, isAdminUser)).join('')
+    : `<div class="empty-state-box" style="padding:14px;"><div class="empty-state-text">Вы пока не состоите в кампаниях. Попросите код у мастера и нажмите «Вступить по коду».</div></div>`;
+
+  listWrap.innerHTML = `
+    <div class="camp-section-label">Я мастер (${gmCampaigns.length})</div>
+    ${gmHtml}
+    <div class="camp-section-label">Я участник (${memberCampaigns.length})</div>
+    ${memberHtml}
+  `;
+
+  listWrap.querySelectorAll('.camp-card[data-camp-id]').forEach(card => {
+    card.addEventListener('click', ()=>{
+      const campId = card.dataset.campId;
+      const found = campaignsListState.find(x => String(x.id) === String(campId));
+      if(!found) return;
+      if(typeof openCampaignDetail === 'function'){
+        openCampaignDetail(found);
+      } else {
+        showToast('Экран кампании будет доступен после установки Части 8В');
+      }
+    });
+  });
+}
+
+async function refreshCampaignsList(opts = {}){
+  const session = getSavedSession();
+  if(!session || !session.user){
+    campaignsListState = [];
+    renderCampaignsModalBody();
+    return;
+  }
+
+  const loader = document.getElementById('campLoadingIndicator');
+  const listWrap = document.getElementById('campListsContainer');
+  if(loader) loader.style.display = 'block';
+  if(listWrap) listWrap.style.opacity = '0.5';
+
+  try{
+    if(!currentProfile){
+      await fetchUserProfile();
+    }
+    campaignsListState = await loadMyCampaigns();
+    renderCampaignsModalBody();
+    if(campaignsOfflineMode && !opts.silent){
+      showToast('Нет сети. Показаны сохранённые кампании');
+    }
+  }catch(err){
+    renderCampaignsModalBody();
+    showToast((err && err.message) || 'Не удалось загрузить кампании');
+  }finally{
+    if(loader) loader.style.display = 'none';
+    if(listWrap) listWrap.style.opacity = '1';
+  }
+}
+
+function openCampaignsModal(){
+  const modal = document.getElementById('modalCampaigns');
+  if(!modal) return;
+  const createForm = document.getElementById('campCreateForm');
+  const joinForm = document.getElementById('campJoinForm');
+  if(createForm) createForm.classList.add('hidden');
+  if(joinForm) joinForm.classList.add('hidden');
+
+  renderCampaignsModalBody();
+  modal.classList.remove('hidden');
+  refreshCampaignsList({ silent: true });
+}
+
+(function initCampaignsModalUI(){
+  const btnQuick = document.getElementById('btnQuickCampaigns');
+  const modal = document.getElementById('modalCampaigns');
+  const btnClose = document.getElementById('btnCloseCampaigns');
+  const btnRefresh = document.getElementById('btnCampRefresh');
+  const btnOpenCloud = document.getElementById('btnCampOpenCloud');
+
+  const createForm = document.getElementById('campCreateForm');
+  const joinForm = document.getElementById('campJoinForm');
+  const btnToggleCreate = document.getElementById('btnCampToggleCreate');
+  const btnToggleJoin = document.getElementById('btnCampToggleJoin');
+  const btnCreateCancel = document.getElementById('btnCampCreateCancel');
+  const btnCreateSubmit = document.getElementById('btnCampCreateSubmit');
+  const btnJoinCancel = document.getElementById('btnCampJoinCancel');
+  const btnJoinSubmit = document.getElementById('btnCampJoinSubmit');
+  const joinCharSel = document.getElementById('camp_join_char');
+
+  if(btnQuick) btnQuick.addEventListener('click', openCampaignsModal);
+  if(btnClose && modal) btnClose.addEventListener('click', ()=> modal.classList.add('hidden'));
+  if(btnRefresh) btnRefresh.addEventListener('click', ()=> refreshCampaignsList({ silent: false }));
+
+  if(btnOpenCloud && modal){
+    btnOpenCloud.addEventListener('click', ()=>{
+      modal.classList.add('hidden');
+      openCloudModal();
+    });
+  }
+
+  if(btnToggleCreate){
+    btnToggleCreate.addEventListener('click', ()=>{
+      if(campaignsOfflineMode){
+        showToast('Нет сети: создание кампании недоступно');
+        return;
+      }
+      if(joinForm) joinForm.classList.add('hidden');
+      if(createForm) createForm.classList.toggle('hidden');
+    });
+  }
+  if(btnCreateCancel && createForm){
+    btnCreateCancel.addEventListener('click', ()=> createForm.classList.add('hidden'));
+  }
+
+  if(btnCreateSubmit){
+    btnCreateSubmit.addEventListener('click', async ()=>{
+      if(campaignsOfflineMode){
+        showToast('Нет сети: действие недоступно');
+        return;
+      }
+      const titleInp = document.getElementById('camp_new_title');
+      const worldInp = document.getElementById('camp_new_world');
+      const descInp = document.getElementById('camp_new_desc');
+      const title = titleInp ? titleInp.value.trim() : '';
+      if(!title){
+        showToast('Введите название кампании');
+        return;
+      }
+      btnCreateSubmit.disabled = true;
+      try{
+        const created = await createCampaign(title, descInp ? descInp.value : '', worldInp ? worldInp.value : '');
+        if(titleInp) titleInp.value = '';
+        if(worldInp) worldInp.value = '';
+        if(descInp) descInp.value = '';
+        if(createForm) createForm.classList.add('hidden');
+        const codeStr = created && created.invite_code ? ` · Код: ${created.invite_code}` : '';
+        showToast(`Кампания создана${codeStr}`);
+        await refreshCampaignsList({ silent: true });
+      }catch(err){
+        showToast((err && err.message) || 'Не удалось создать кампанию');
+      }finally{
+        btnCreateSubmit.disabled = false;
+      }
+    });
+  }
+
+  if(btnToggleJoin){
+    btnToggleJoin.addEventListener('click', ()=>{
+      if(campaignsOfflineMode){
+        showToast('Нет сети: вступление по коду недоступно');
+        return;
+      }
+      if(createForm) createForm.classList.add('hidden');
+      populateJoinCharSelect();
+      if(joinForm) joinForm.classList.toggle('hidden');
+    });
+  }
+  if(btnJoinCancel && joinForm){
+    btnJoinCancel.addEventListener('click', ()=> joinForm.classList.add('hidden'));
+  }
+  if(joinCharSel){
+    joinCharSel.addEventListener('change', updateJoinCharSyncWarning);
+  }
+
+  if(btnJoinSubmit){
+    btnJoinSubmit.addEventListener('click', async ()=>{
+      if(campaignsOfflineMode){
+        showToast('Нет сети: действие недоступно');
+        return;
+      }
+      const codeInp = document.getElementById('camp_join_code');
+      const rawCode = codeInp ? codeInp.value : '';
+      const normCode = normalizeInviteCode(rawCode);
+      if(!normCode){
+        showToast('Неверный формат кода (нужен WRLD-XXXX-XXXX или 8 символов)');
+        return;
+      }
+      const localCharId = joinCharSel ? joinCharSel.value : '';
+      if(!localCharId){
+        showToast('Сначала выберите персонажа');
+        return;
+      }
+
+      btnJoinSubmit.disabled = true;
+      try{
+        const res = await joinCampaignByCode(normCode, localCharId);
+        if(codeInp) codeInp.value = '';
+        if(joinForm) joinForm.classList.add('hidden');
+        const title = (res && res.title) ? `«${res.title}»` : 'кампанию';
+        showToast(res && res.already_member ? `Вы уже участвуете в ${title}` : `Вы вступили в ${title}`);
+        await refreshCampaignsList({ silent: true });
+      }catch(err){
+        showToast((err && err.message) || 'Не удалось вступить в кампанию');
+      }finally{
+        btnJoinSubmit.disabled = false;
+      }
+    });
+  }
+})();
+
+/* ==========================================================================
+   ПАТЧ 8В: ЭКРАН КАМПАНИИ (УЧАСТНИКИ, СВОДКА, ЛЕНТА, ВКЛАДКА МАСТЕРА)
+   ========================================================================== */
+
+let activeCampaign = null;
+let activeCampaignTab = 'members';
+let activeCampaignMembers = [];
+let activeCampaignEvents = [];
+
+function isCurrentUserGmOf(camp){
+  const session = getSavedSession();
+  const userId = session && session.user ? session.user.id : null;
+  if(!camp || !userId) return false;
+  if(currentProfile && currentProfile.role === 'admin') return true;
+  return campaignRoleOf(camp, userId) === 'gm';
+}
+
+async function copyTextSafe(text){
+  const str = String(text || '');
+  if(!str) return false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(str);
+      return true;
+    }
+  }catch(e){}
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = str;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  }catch(e){
+    return false;
+  }
+}
+
+function formatEventDate(iso){
+  if(!iso) return '—';
+  try{
+    return new Date(iso).toLocaleString('ru-RU', {
+      day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
+    });
+  }catch(e){
+    return String(iso);
+  }
+}
+
+function eventTypeMeta(evType){
+  const map = {
+    announcement: { icon: '📢', label: 'Объявление' },
+    event:        { icon: '📜', label: 'Событие' },
+    reward_item:  { icon: '🎁', label: 'Предмет' },
+    reward_exp:   { icon: '⭐', label: 'Награда' },
+    stat_change:  { icon: '✨', label: 'Изменение' },
+    system:       { icon: '⚙️', label: 'Система' }
+  };
+  return map[evType] || { icon: '📌', label: 'Запись' };
+}
+
+function openGmSummaryModal(member){
+  if(!member || !member.characterRow){
+    showToast('Данные листа недоступны');
+    return;
+  }
+  const row = member.characterRow;
+  const d = (row.data && typeof row.data === 'object') ? row.data : {};
+  const sum = summarizeCharacterForGm(row);
+  const titleEl = document.getElementById('gmSummaryTitle');
+  const bodyEl = document.getElementById('gmSummaryBody');
+  if(titleEl) titleEl.textContent = sum.name || 'Персонаж';
+  if(!bodyEl) return;
+
+  const hpPct = (sum.hpMax && sum.hpMax > 0 && sum.hpCur !== null)
+    ? Math.max(0, Math.min(100, (sum.hpCur / sum.hpMax) * 100))
+    : 0;
+  const manaPct = (sum.manaMax && sum.manaMax > 0 && sum.manaCur !== null)
+    ? Math.max(0, Math.min(100, (sum.manaCur / sum.manaMax) * 100))
+    : 0;
+
+  const metaParts = [
+    sum.player ? `Игрок: ${sum.player}` : (member.displayName ? `Игрок: ${member.displayName}` : ''),
+    sum.level !== null ? `Ур. ${sum.level}` : '',
+    d.race ? String(d.race) : '',
+    d.charClass ? (String(d.charClass) + (d.subclass ? ' · ' + String(d.subclass) : '')) : '',
+    (row.world || d.world) ? `🌌 ${row.world || d.world}` : ''
+  ].filter(Boolean);
+
+  const statsObj = (d.stats && typeof d.stats === 'object') ? d.stats : {};
+  const bonusObj = (d.statBonus && typeof d.statBonus === 'object') ? d.statBonus : {};
+
+  const statsHtml = STAT_KEYS.map(k => {
+    const base = parseInt(statsObj[k], 10);
+    const bVal = isNaN(base) ? 10 : base;
+    const bonus = parseInt(bonusObj[k], 10) || 0;
+    const eff = bVal + bonus;
+    const mod = modFor(eff);
+    return `
+      <div class="gm-sum-stat-cell">
+        <div style="font-size:9.5px; text-transform:uppercase; color:var(--ink-2); font-weight:700;">${escapeHtml(statLabel(k))}</div>
+        <div style="font-size:18px; font-weight:850; font-family:var(--font-mono); color:var(--ink); margin:2px 0;">${fmtMod(mod)}</div>
+        <div style="font-size:10.5px; font-family:var(--font-mono); color:var(--ink-3);">${eff}${bonus !== 0 ? ` (${bVal}${bonus > 0 ? '+' + bonus : bonus})` : ''}</div>
+      </div>
+    `;
+  }).join('');
+
+  const abilities = Array.isArray(d.detailedAbilities) ? d.detailedAbilities : [];
+  const abilitiesHtml = abilities.length === 0
+    ? `<div class="small-note" style="margin:0;">Способностей нет</div>`
+    : abilities.map(a => {
+        if(!a || typeof a !== 'object') return '';
+        const tLbl = abilityTierLabel(a.tier, a.story);
+        const sub = [a.type, a.mana ? `Мана ${a.mana}` : '', a.cooldown ? `КД ${a.cooldown}` : ''].filter(Boolean).join(' · ');
+        return `
+          <div class="gm-sum-list-row">
+            <div>
+              ${tLbl ? `<span class="ab-tier-badge${a.story ? ' is-story' : ''}">${escapeHtml(tLbl)}</span>` : ''}
+              <strong>${escapeHtml(a.name || 'Без названия')}</strong>
+            </div>
+            ${sub ? `<div style="font-size:11px; color:var(--ink-2); font-family:var(--font-mono);">${escapeHtml(sub)}</div>` : ''}
+            ${a.desc ? `<div style="font-size:11.5px; color:var(--ink-2); margin-top:2px;">${escapeHtml(a.desc)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+  const items = Array.isArray(d.items) ? d.items : [];
+  const itemsHtml = items.length === 0
+    ? `<div class="small-note" style="margin:0;">Инвентарь пуст</div>`
+    : items.map(it => {
+        if(!it || typeof it !== 'object') return '';
+        const qty = (it.qty === undefined || it.qty === '') ? 1 : it.qty;
+        const rarStr = (it.rarity !== undefined && it.rarity !== null && String(it.rarity).trim() !== '') ? String(it.rarity).trim() : '';
+        const rarName = rarStr ? craftRarityName(rarStr) : '';
+        const rarCls = getRarityTextClass(rarStr);
+        return `
+          <div class="gm-sum-list-row">
+            <div style="display:flex; justify-content:space-between; gap:8px;">
+              <strong class="${rarCls}">${escapeHtml(it.name || 'Предмет')}</strong>
+              <span style="font-family:var(--font-mono); font-size:11.5px; color:var(--ink-2); flex-shrink:0;">×${escapeHtml(qty)}${it.mass ? ` · ${escapeHtml(it.mass)} кг` : ''}</span>
+            </div>
+            ${rarStr ? `<div style="font-size:11px; color:var(--ink-2);">Редкость ${escapeHtml(rarStr)}${rarName ? ' — ' + escapeHtml(rarName) : ''}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+  const effects = Array.isArray(d.effects) ? d.effects : [];
+  const effectsHtml = effects.length === 0
+    ? `<div class="small-note" style="margin:0;">Эффектов нет</div>`
+    : effects.map(ef => {
+        if(!ef || typeof ef !== 'object') return '';
+        const active = ef.active !== false;
+        const dur = (ef.turns !== '' && ef.turns !== null && ef.turns !== undefined)
+          ? `${ef.turns} х.`
+          : (ef.duration ? String(ef.duration) : '∞');
+        return `
+          <div class="gm-sum-list-row" style="${active ? '' : 'opacity:0.55;'}">
+            <strong>${escapeHtml(ef.name || 'Эффект')}</strong>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--ink-2);"> · ${escapeHtml(dur)}${active ? '' : ' (неактивен)'}</span>
+            ${ef.desc ? `<div style="font-size:11.5px; color:var(--ink-2); margin-top:2px;">${escapeHtml(ef.desc)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+
+  bodyEl.innerHTML = `
+    <div class="gm-sum-block">
+      <div style="font-size:12.5px; color:var(--ink-2); line-height:1.45;">${escapeHtml(metaParts.join(' · ') || 'Нет метаданных')}</div>
+      <div class="camp-member-stats" style="margin-top:8px; margin-bottom:6px;">
+        <span class="camp-stat-chip">🛡 КЗ: ${sum.defense !== null ? sum.defense : '—'}</span>
+        <span class="camp-stat-chip">⚒ Мастерство: ${escapeHtml(d.craftMastery || 0)}</span>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; margin-top:8px;">
+        <div>
+          <div class="char-mini-pool-lbl"><span>HP</span><span>${sum.hpCur !== null ? sum.hpCur : '—'}/${sum.hpMax !== null ? sum.hpMax : '—'}</span></div>
+          <div class="char-mini-track" style="height:7px; margin-top:3px;"><div class="char-mini-fill-hp" style="width:${hpPct}%;"></div></div>
+        </div>
+        <div>
+          <div class="char-mini-pool-lbl"><span>Мана</span><span>${sum.manaCur !== null ? sum.manaCur : '—'}/${sum.manaMax !== null ? sum.manaMax : '—'}</span></div>
+          <div class="char-mini-track" style="height:7px; margin-top:3px;"><div class="char-mini-fill-mana" style="width:${manaPct}%;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gm-sum-block">
+      <div class="gm-sum-title">Характеристики</div>
+      <div class="gm-sum-stat-grid">${statsHtml}</div>
+    </div>
+
+    <div class="gm-sum-block">
+      <div class="gm-sum-title">Способности (${abilities.length})</div>
+      ${abilitiesHtml}
+    </div>
+
+    <div class="gm-sum-block">
+      <div class="gm-sum-title">Инвентарь (${items.length})</div>
+      ${itemsHtml}
+    </div>
+
+    <div class="gm-sum-block">
+      <div class="gm-sum-title">Эффекты (${effects.length})</div>
+      ${effectsHtml}
+    </div>
+  `;
+
+  document.getElementById('modalGmSummary').classList.remove('hidden');
+}
+
+function renderCampaignMembersTab(bodyEl){
+  const session = getSavedSession();
+  const userId = session && session.user ? session.user.id : null;
+  const isGm = isCurrentUserGmOf(activeCampaign);
+
+  if(!activeCampaignMembers || activeCampaignMembers.length === 0){
+    bodyEl.innerHTML = `<div class="empty-state-box"><div class="empty-state-icon">🛡️</div><div class="empty-state-title">Участников пока нет</div><div class="empty-state-text">${isGm ? 'Поделитесь кодом приглашения со вкладки «Мастер», чтобы игроки могли вступить.' : 'В этой кампании пока нет участников.'}</div></div>`;
+    return;
+  }
+
+  bodyEl.innerHTML = activeCampaignMembers.map((m, idx) => {
+    const isOwn = Boolean(userId && String(m.userId) === String(userId));
+    const sum = m.summary;
+    const nameText = (sum && sum.name) || m.displayName || 'Участник кампании';
+    const playerText = (sum && sum.player) || m.displayName || '';
+    const hpCur = sum && sum.hpCur !== null ? sum.hpCur : null;
+    const hpMax = sum && sum.hpMax !== null ? sum.hpMax : null;
+    const hpPct = (hpCur !== null && hpMax && hpMax > 0) ? Math.max(0, Math.min(100, (hpCur / hpMax) * 100)) : 0;
+
+    if(isGm){
+      return `
+        <div class="camp-member-card">
+          <div class="camp-member-head">
+            <div style="min-width:0; flex:1;">
+              <div class="camp-member-name">${escapeHtml(nameText)}</div>
+              <div class="camp-member-sub">${playerText ? `Игрок: ${escapeHtml(playerText)}` : 'Игрок не указан'}${isOwn ? ' · (Вы)' : ''}</div>
+            </div>
+            ${sum && sum.level !== null ? `<span class="char-badge">Ур. ${sum.level}</span>` : ''}
+          </div>
+          ${sum ? `
+            <div class="char-mini-pool-lbl" style="margin-bottom:3px;"><span>HP</span><span>${hpCur !== null ? hpCur : '—'}/${hpMax !== null ? hpMax : '—'}</span></div>
+            <div class="char-mini-track" style="height:7px; margin-bottom:8px;"><div class="char-mini-fill-hp" style="width:${hpPct}%;"></div></div>
+            <div class="camp-member-stats">
+              <span class="camp-stat-chip">Мана: ${sum.manaCur !== null ? sum.manaCur : '—'}/${sum.manaMax !== null ? sum.manaMax : '—'}</span>
+              <span class="camp-stat-chip">КЗ: ${sum.defense !== null ? sum.defense : '—'}</span>
+              <span class="camp-stat-chip">Навыки: ${sum.abilityCount}</span>
+              <span class="camp-stat-chip">Вещи: ${sum.itemCount}</span>
+            </div>
+          ` : `<div class="small-note" style="margin:4px 0;">Лист персонажа не загружен.</div>`}
+          <div class="camp-member-actions">
+            <button type="button" class="btn-secondary" data-gm-summary="${idx}" ${!m.characterRow ? 'disabled' : ''}>Сводка</button>
+            <button type="button" class="btn-primary" data-gm-reward="${idx}" ${campaignsOfflineMode ? 'disabled title="Недоступно без сети"' : ''}>Выдать…</button>
+          </div>
+          ${isOwn ? `
+            <div class="camp-member-actions">
+              <button type="button" class="btn-secondary" data-camp-leave-ask="${idx}" style="color:#ff8589;" ${campaignsOfflineMode ? 'disabled title="Недоступно без сети"' : ''}>Покинуть кампанию</button>
+            </div>
+            <div class="camp-inline-confirm hidden" id="campLeaveConfirm_${idx}">
+              <div style="margin-bottom:7px; font-weight:700;">Покинуть кампанию этим персонажем?</div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn-secondary" data-camp-leave-cancel="${idx}" style="flex:1; padding:7px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">Отмена</button>
+                <button type="button" class="btn-primary" data-camp-leave-yes="${idx}" style="flex:1; padding:7px; border-radius:8px; font-size:12px; font-weight:750; cursor:pointer; background:var(--danger) !important; color:#fff !important;">Покинуть</button>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    /* Вид для игрока: только имя, уровень и HP (без деталей чужих листов) */
+    return `
+      <div class="camp-member-card">
+        <div class="camp-member-head">
+          <div style="min-width:0; flex:1;">
+            <div class="camp-member-name">${escapeHtml(nameText)}${isOwn ? ' (Вы)' : ''}</div>
+            ${!sum ? `<div class="camp-member-sub">Участник кампании</div>` : ''}
+          </div>
+          ${sum && sum.level !== null ? `<span class="char-badge">Ур. ${sum.level}</span>` : ''}
+        </div>
+        ${sum ? `
+          <div class="char-mini-pool-lbl" style="margin-bottom:3px;"><span>HP</span><span>${hpCur !== null ? hpCur : '—'}/${hpMax !== null ? hpMax : '—'}</span></div>
+          <div class="char-mini-track" style="height:7px;"><div class="char-mini-fill-hp" style="width:${hpPct}%;"></div></div>
+        ` : ''}
+        ${isOwn ? `
+          <div class="camp-member-actions">
+            <button type="button" class="btn-secondary" data-camp-leave-ask="${idx}" style="color:#ff8589;" ${campaignsOfflineMode ? 'disabled title="Недоступно без сети"' : ''}>Покинуть кампанию</button>
+          </div>
+          <div class="camp-inline-confirm hidden" id="campLeaveConfirm_${idx}">
+            <div style="margin-bottom:7px; font-weight:700;">Покинуть кампанию этим персонажем?</div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-secondary" data-camp-leave-cancel="${idx}" style="flex:1; padding:7px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">Отмена</button>
+              <button type="button" class="btn-primary" data-camp-leave-yes="${idx}" style="flex:1; padding:7px; border-radius:8px; font-size:12px; font-weight:750; cursor:pointer; background:var(--danger) !important; color:#fff !important;">Покинуть</button>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
+
+  bodyEl.querySelectorAll('button[data-gm-summary]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const m = activeCampaignMembers[parseInt(btn.dataset.gmSummary, 10)];
+      if(m) openGmSummaryModal(m);
+    });
+  });
+
+  bodyEl.querySelectorAll('button[data-gm-reward]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      if(campaignsOfflineMode){
+        showToast('Нет сети: выдача наград недоступна');
+        return;
+      }
+      const m = activeCampaignMembers[parseInt(btn.dataset.gmReward, 10)];
+      if(!m) return;
+      if(typeof openGmRewardModal === 'function'){
+        openGmRewardModal(activeCampaign, m);
+      } else {
+        showToast('Окно выдачи наград будет доступно после установки Части 8Г');
+      }
+    });
+  });
+
+  bodyEl.querySelectorAll('button[data-camp-leave-ask]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const idx = btn.dataset.campLeaveAsk;
+      const box = document.getElementById('campLeaveConfirm_' + idx);
+      if(box) box.classList.toggle('hidden');
+    });
+  });
+
+  bodyEl.querySelectorAll('button[data-camp-leave-cancel]').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const idx = btn.dataset.campLeaveCancel;
+      const box = document.getElementById('campLeaveConfirm_' + idx);
+      if(box) box.classList.add('hidden');
+    });
+  });
+
+  bodyEl.querySelectorAll('button[data-camp-leave-yes]').forEach(btn => {
+    btn.addEventListener('click', async ()=>{
+      const idx = parseInt(btn.dataset.campLeaveYes, 10);
+      const m = activeCampaignMembers[idx];
+      if(!m || !m.memberId) return;
+      btn.disabled = true;
+      try{
+        await leaveCampaign(m.memberId);
+        showToast('Вы покинули кампанию');
+        const isStillGm = isCurrentUserGmOf(activeCampaign);
+        await refreshCampaignsList({ silent: true });
+        if(isStillGm){
+          await reloadActiveCampaignData({ silent: true });
+        } else {
+          document.getElementById('modalCampaignDetail').classList.add('hidden');
+          activeCampaign = null;
+        }
+      }catch(err){
+        showToast((err && err.message) || 'Не удалось покинуть кампанию');
+        btn.disabled = false;
+      }
+    });
+  });
+}
+
+function renderCampaignEventsTab(bodyEl){
+  const list = activeCampaignEvents || [];
+  if(list.length === 0){
+    bodyEl.innerHTML = `<div class="empty-state-box"><div class="empty-state-icon">📜</div><div class="empty-state-title">Лента пока пуста</div><div class="empty-state-text">Здесь будут появляться объявления мастера, события и выданные награды.</div></div>`;
+    return;
+  }
+
+  bodyEl.innerHTML = list.map(ev => {
+    const meta = eventTypeMeta(ev.event_type);
+    const authorLabel = ev.event_type === 'system' ? 'Система' : 'Мастер';
+    const d = (ev.details && typeof ev.details === 'object') ? ev.details : {};
+    const detailLines = [];
+    if(d.character_name) detailLines.push(`Персонаж: ${d.character_name}`);
+    if(d.text) detailLines.push(String(d.text));
+    else if(d.note) detailLines.push(String(d.note));
+
+    return `
+      <div class="camp-event-card">
+        <div class="camp-event-head">
+          <span>${meta.icon} ${escapeHtml(meta.label)} · ${escapeHtml(authorLabel)}</span>
+          <span>${escapeHtml(formatEventDate(ev.created_at))}</span>
+        </div>
+        <div class="camp-event-title">${escapeHtml(ev.title || 'Событие')}</div>
+        ${detailLines.length > 0 ? `<div class="camp-event-details">${escapeHtml(detailLines.join('\n'))}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderCampaignGmTab(bodyEl){
+  if(!activeCampaign || !isCurrentUserGmOf(activeCampaign)){
+    bodyEl.innerHTML = `<div class="small-note">Доступно только мастеру этой кампании.</div>`;
+    return;
+  }
+  const off = campaignsOfflineMode;
+  const isOpen = Boolean(activeCampaign.is_active);
+
+  bodyEl.innerHTML = `
+    <div class="camp-gm-code-box">
+      <div class="camp-gm-form-title" style="margin-bottom:4px;">Код приглашения</div>
+      <div class="camp-gm-code-big" id="campGmInviteCodeText">${escapeHtml(activeCampaign.invite_code || '—')}</div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-primary" id="btnCampCopyCode" style="flex:1; padding:9px; border-radius:10px; font-size:12.5px; font-weight:750; cursor:pointer;">Копировать</button>
+        <button type="button" class="btn-secondary" id="btnCampRegenAsk" style="flex:1; padding:9px; border-radius:10px; font-size:12.5px; font-weight:750; cursor:pointer;" ${off ? 'disabled title="Недоступно без сети"' : ''}>Новый код</button>
+      </div>
+      <div class="camp-inline-confirm hidden" id="campRegenConfirmBox" style="text-align:left;">
+        <div style="margin-bottom:7px; font-weight:700;">Сгенерировать новый код? Старый код перестанет работать.</div>
+        <div style="display:flex; gap:6px;">
+          <button type="button" class="btn-secondary" id="btnCampRegenCancel" style="flex:1; padding:7px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;">Отмена</button>
+          <button type="button" class="btn-primary" id="btnCampRegenYes" style="flex:1; padding:7px; border-radius:8px; font-size:12px; font-weight:750; cursor:pointer;">Обновить код</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="camp-gm-form-box" style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+      <div>
+        <div class="camp-gm-form-title" style="margin-bottom:2px;">Статус набора</div>
+        <div style="font-size:12px; color:var(--ink-2);">${isOpen ? 'Новые игроки могут вступить по коду' : 'Вступление по коду закрыто'}</div>
+      </div>
+      <button type="button" class="toggle-chip ${isOpen ? 'on' : 'off'}" id="btnCampToggleActive" ${off ? 'disabled title="Недоступно без сети"' : ''}>${isOpen ? '● Открыт' : '○ Закрыт'}</button>
+    </div>
+
+    <div class="camp-gm-form-box">
+      <div class="camp-gm-form-title">📢 Объявление в ленту</div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Заголовок (до 200 симв.)</label>
+        <input type="text" id="camp_ann_title" maxlength="200" placeholder="Например, Сбор в пятницу в 19:00" ${off ? 'disabled' : ''}>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Текст</label>
+        <textarea id="camp_ann_text" placeholder="Подробности объявления..." ${off ? 'disabled' : ''}></textarea>
+      </div>
+      <button type="button" class="btn-primary" id="btnCampSendAnn" style="width:100%; padding:10px; border-radius:10px; font-size:13px; font-weight:750; cursor:pointer;" ${off ? 'disabled title="Недоступно без сети"' : ''}>Опубликовать объявление</button>
+    </div>
+
+    <div class="camp-gm-form-box">
+      <div class="camp-gm-form-title">📜 Событие в ленту</div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Заголовок (до 200 симв.)</label>
+        <input type="text" id="camp_evt_title" maxlength="200" placeholder="Например, Переход в Северные земли" ${off ? 'disabled' : ''}>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Описание</label>
+        <textarea id="camp_evt_text" placeholder="Что произошло в мире..." ${off ? 'disabled' : ''}></textarea>
+      </div>
+      <button type="button" class="btn-secondary" id="btnCampSendEvt" style="width:100%; padding:10px; border-radius:10px; font-size:13px; font-weight:750; cursor:pointer;" ${off ? 'disabled title="Недоступно без сети"' : ''}>Записать событие</button>
+    </div>
+  `;
+
+  const btnCopy = document.getElementById('btnCampCopyCode');
+  if(btnCopy){
+    btnCopy.addEventListener('click', async ()=>{
+      const ok = await copyTextSafe(activeCampaign.invite_code || '');
+      showToast(ok ? `Код скопирован: ${activeCampaign.invite_code}` : 'Не удалось скопировать код');
+    });
+  }
+
+  const regenBox = document.getElementById('campRegenConfirmBox');
+  const btnRegenAsk = document.getElementById('btnCampRegenAsk');
+  const btnRegenCancel = document.getElementById('btnCampRegenCancel');
+  const btnRegenYes = document.getElementById('btnCampRegenYes');
+  if(btnRegenAsk && regenBox){
+    btnRegenAsk.addEventListener('click', ()=> regenBox.classList.toggle('hidden'));
+  }
+  if(btnRegenCancel && regenBox){
+    btnRegenCancel.addEventListener('click', ()=> regenBox.classList.add('hidden'));
+  }
+  if(btnRegenYes){
+    btnRegenYes.addEventListener('click', async ()=>{
+      btnRegenYes.disabled = true;
+      try{
+        const newCode = await regenerateInviteCode(activeCampaign.id);
+        activeCampaign.invite_code = newCode;
+        const inList = campaignsListState.find(x => String(x.id) === String(activeCampaign.id));
+        if(inList) inList.invite_code = newCode;
+        renderCampaignDetailBody();
+        renderCampaignsModalBody();
+        showToast(`Новый код: ${newCode}`);
+      }catch(err){
+        showToast((err && err.message) || 'Не удалось обновить код');
+        btnRegenYes.disabled = false;
+      }
+    });
+  }
+
+  const btnToggleAct = document.getElementById('btnCampToggleActive');
+  if(btnToggleAct){
+    btnToggleAct.addEventListener('click', async ()=>{
+      btnToggleAct.disabled = true;
+      try{
+        const nextVal = !activeCampaign.is_active;
+        const updated = await setCampaignActive(activeCampaign.id, nextVal);
+        activeCampaign.is_active = updated ? Boolean(updated.is_active) : nextVal;
+        const inList = campaignsListState.find(x => String(x.id) === String(activeCampaign.id));
+        if(inList) inList.is_active = activeCampaign.is_active;
+        renderCampaignDetailBody();
+        renderCampaignsModalBody();
+        showToast(activeCampaign.is_active ? 'Набор в кампанию открыт' : 'Набор в кампанию закрыт');
+      }catch(err){
+        showToast((err && err.message) || 'Не удалось изменить статус набора');
+        btnToggleAct.disabled = false;
+      }
+    });
+  }
+
+  async function submitGmEventForm(evType, titleId, textId, btnEl, okMsg){
+    const titleInp = document.getElementById(titleId);
+    const textInp = document.getElementById(textId);
+    const title = titleInp ? titleInp.value.trim() : '';
+    const text = textInp ? textInp.value.trim() : '';
+    if(!title){
+      showToast('Введите заголовок');
+      return;
+    }
+    btnEl.disabled = true;
+    try{
+      await postCampaignEvent(activeCampaign.id, evType, title, text ? { text } : {}, null);
+      if(titleInp) titleInp.value = '';
+      if(textInp) textInp.value = '';
+      showToast(okMsg);
+      activeCampaignEvents = await loadCampaignEvents(activeCampaign.id);
+    }catch(err){
+      showToast((err && err.message) || 'Не удалось сохранить запись');
+    }finally{
+      btnEl.disabled = false;
+    }
+  }
+
+  const btnAnn = document.getElementById('btnCampSendAnn');
+  if(btnAnn){
+    btnAnn.addEventListener('click', ()=> submitGmEventForm('announcement', 'camp_ann_title', 'camp_ann_text', btnAnn, 'Объявление опубликовано'));
+  }
+  const btnEvt = document.getElementById('btnCampSendEvt');
+  if(btnEvt){
+    btnEvt.addEventListener('click', ()=> submitGmEventForm('event', 'camp_evt_title', 'camp_evt_text', btnEvt, 'Событие записано в ленту'));
+  }
+}
+
+function renderCampaignDetailBody(){
+  if(!activeCampaign) return;
+  const titleEl = document.getElementById('campDetailTitle');
+  const worldEl = document.getElementById('campDetailWorld');
+  const offBanner = document.getElementById('campDetailOfflineBanner');
+  const gmTabBtn = document.getElementById('btnCampTabGm');
+  const bodyEl = document.getElementById('campDetailBody');
+
+  if(titleEl) titleEl.textContent = activeCampaign.title || 'Кампания';
+  if(worldEl) worldEl.textContent = activeCampaign.world || 'Мир не указан';
+  if(offBanner) offBanner.style.display = campaignsOfflineMode ? 'block' : 'none';
+
+  const isGm = isCurrentUserGmOf(activeCampaign);
+  if(gmTabBtn) gmTabBtn.style.display = isGm ? 'block' : 'none';
+  if(!isGm && activeCampaignTab === 'gm') activeCampaignTab = 'members';
+
+  document.querySelectorAll('#campDetailTabs .camp-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.campTab === activeCampaignTab);
+  });
+
+  if(!bodyEl) return;
+  if(activeCampaignTab === 'members') renderCampaignMembersTab(bodyEl);
+  else if(activeCampaignTab === 'events') renderCampaignEventsTab(bodyEl);
+  else if(activeCampaignTab === 'gm') renderCampaignGmTab(bodyEl);
+}
+
+async function reloadActiveCampaignData(opts = {}){
+  if(!activeCampaign) return;
+  const loader = document.getElementById('campDetailLoading');
+  const bodyEl = document.getElementById('campDetailBody');
+  if(loader) loader.style.display = 'block';
+  if(bodyEl) bodyEl.style.opacity = '0.5';
+
+  try{
+    const [members, events] = await Promise.all([
+      loadCampaignMembers(activeCampaign.id),
+      loadCampaignEvents(activeCampaign.id)
+    ]);
+    activeCampaignMembers = members;
+    activeCampaignEvents = events;
+    renderCampaignDetailBody();
+    if(campaignsOfflineMode && !opts.silent){
+      showToast('Нет сети. Показаны последние загруженные данные');
+    }
+  }catch(err){
+    renderCampaignDetailBody();
+    showToast((err && err.message) || 'Не удалось обновить данные кампании');
+  }finally{
+    if(loader) loader.style.display = 'none';
+    if(bodyEl) bodyEl.style.opacity = '1';
+  }
+}
+
+function openCampaignDetail(camp){
+  if(!camp || !camp.id) return;
+  activeCampaign = camp;
+  activeCampaignTab = 'members';
+  activeCampaignMembers = [];
+  activeCampaignEvents = [];
+  renderCampaignDetailBody();
+  document.getElementById('modalCampaignDetail').classList.remove('hidden');
+  reloadActiveCampaignData({ silent: true });
+}
+
+(function initCampaignDetailUI(){
+  const modal = document.getElementById('modalCampaignDetail');
+  const btnClose = document.getElementById('btnCloseCampaignDetail');
+  const btnRefresh = document.getElementById('btnCampDetailRefresh');
+
+  if(btnClose && modal){
+    btnClose.addEventListener('click', ()=>{
+      modal.classList.add('hidden');
+      activeCampaign = null;
+    });
+  }
+  if(btnRefresh){
+    btnRefresh.addEventListener('click', ()=> reloadActiveCampaignData({ silent: false }));
+  }
+
+  document.querySelectorAll('#campDetailTabs .camp-tab-btn').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const next = btn.dataset.campTab;
+      if(!next || next === activeCampaignTab) return;
+      activeCampaignTab = next;
+      renderCampaignDetailBody();
+    });
+  });
+
+  const sumModal = document.getElementById('modalGmSummary');
+  const btnCloseSum = document.getElementById('btnCloseGmSummary');
+  if(btnCloseSum && sumModal){
+    btnCloseSum.addEventListener('click', ()=> sumModal.classList.add('hidden'));
+  }
+  if(sumModal){
+    sumModal.addEventListener('click', (ev)=>{
+      if(ev.target === sumModal) sumModal.classList.add('hidden');
+    });
+  }
+})();
+
+/* ==========================================================================
+   ПАТЧ 8Г: ВЫДАЧА НАГРАД МАСТЕРОМ (ОПТИМИСТИЧНОЕ СОХРАНЕНИЕ И ЛЕНТА)
+   ========================================================================== */
+
+let gmRewardCtx = {
+  campaign: null,
+  member: null,
+  kind: 'item',
+  levelDelta: 1,
+  masteryDelta: 1,
+  hpDelta: 5,
+  manaDelta: 10,
+  itemDraft: { name: '', rarity: '3', qty: 1, mass: '', uniqueness: '', desc: '', effects: '' },
+  abilityDraft: { name: '', desc: '' }
+};
+
+function eventTypeForRewardKind(kind){
+  if(kind === 'item') return 'reward_item';
+  if(kind === 'level' || kind === 'hp' || kind === 'mana' || kind === 'craftMastery') return 'stat_change';
+  if(kind === 'storyAbility') return 'event';
+  return 'announcement';
+}
+
+function buildCurrentRewardPayload(){
+  const k = gmRewardCtx.kind;
+  if(k === 'item'){
+    return {
+      kind: 'item',
+      item: {
+        name: String(gmRewardCtx.itemDraft.name || '').trim(),
+        qty: Math.max(1, parseInt(gmRewardCtx.itemDraft.qty, 10) || 1),
+        mass: String(gmRewardCtx.itemDraft.mass || '').trim(),
+        rarity: String(gmRewardCtx.itemDraft.rarity || '3').trim(),
+        uniqueness: String(gmRewardCtx.itemDraft.uniqueness || '').trim(),
+        desc: String(gmRewardCtx.itemDraft.desc || '').trim(),
+        effects: String(gmRewardCtx.itemDraft.effects || '').trim()
+      }
+    };
+  }
+  if(k === 'level') return { kind: 'level', delta: gmRewardCtx.levelDelta };
+  if(k === 'hp') return { kind: 'hp', delta: parseInt(gmRewardCtx.hpDelta, 10) || 0 };
+  if(k === 'mana') return { kind: 'mana', delta: parseInt(gmRewardCtx.manaDelta, 10) || 0 };
+  if(k === 'craftMastery') return { kind: 'craftMastery', delta: gmRewardCtx.masteryDelta };
+  if(k === 'storyAbility'){
+    return {
+      kind: 'storyAbility',
+      name: String(gmRewardCtx.abilityDraft.name || '').trim(),
+      desc: String(gmRewardCtx.abilityDraft.desc || '').trim()
+    };
+  }
+  return { kind: '' };
+}
+
+function updateGmRewardPreview(){
+  const previewEl = document.getElementById('gmRewardPreviewText');
+  const submitBtn = document.getElementById('btnGmRewardSubmit');
+  if(!previewEl) return;
+
+  const row = gmRewardCtx.member && gmRewardCtx.member.characterRow;
+  const baseData = (row && row.data && typeof row.data === 'object') ? row.data : {};
+  const rw = buildCurrentRewardPayload();
+  const k = rw.kind;
+  let valid = true;
+  let text = '—';
+
+  if(k === 'item'){
+    const name = rw.item.name;
+    if(!name){
+      valid = false;
+      text = 'Введите название предмета или выберите его из библиотеки.';
+    } else {
+      const copyBefore = migrateChar(JSON.parse(JSON.stringify(baseData)));
+      const targetLower = name.toLowerCase();
+      const rarStr = rw.item.rarity;
+      const existing = (copyBefore.items || []).find(it =>
+        it &&
+        String(it.name || '').trim().toLowerCase() === targetLower &&
+        String(it.rarity === undefined || it.rarity === null ? '' : it.rarity).trim() === rarStr
+      );
+      const beforeQty = existing ? (parseInt(existing.qty, 10) || 1) : 0;
+      const afterQty = beforeQty + rw.item.qty;
+      const rarName = craftRarityName(rarStr);
+      const rarPart = rarStr ? ` (редк. ${rarStr}${rarName ? ' — ' + rarName : ''})` : '';
+      text = beforeQty > 0
+        ? `«${name}»${rarPart}: ×${beforeQty} → ×${afterQty}`
+        : `Новый предмет «${name}»${rarPart}: 0 → ×${afterQty}`;
+    }
+  } else if(k === 'level'){
+    const before = Math.max(1, Math.min(20, parseInt(baseData.level, 10) || (row && parseInt(row.level, 10)) || 1));
+    const applied = applyGmReward(baseData, rw);
+    text = `Уровень: ${before} → ${applied.data.level}`;
+  } else if(k === 'hp'){
+    const copyBefore = migrateChar(JSON.parse(JSON.stringify(baseData)));
+    const beforeCur = parseInt(copyBefore.hp && copyBefore.hp.cur, 10) || 0;
+    const maxHp = parseInt(copyBefore.hp && copyBefore.hp.max, 10) || 0;
+    const applied = applyGmReward(baseData, rw);
+    const delta = rw.delta;
+    if(delta === 0) valid = false;
+    text = `HP: ${beforeCur}/${maxHp} → ${applied.data.hp.cur}/${maxHp} (${delta >= 0 ? '+' : ''}${delta})`;
+  } else if(k === 'mana'){
+    const copyBefore = migrateChar(JSON.parse(JSON.stringify(baseData)));
+    const beforeCur = parseInt(copyBefore.mana && copyBefore.mana.cur, 10) || 0;
+    const maxMana = parseInt(copyBefore.mana && copyBefore.mana.max, 10) || 0;
+    const applied = applyGmReward(baseData, rw);
+    const delta = rw.delta;
+    if(delta === 0) valid = false;
+    text = `Мана: ${beforeCur}/${maxMana} → ${applied.data.mana.cur}/${maxMana} (${delta >= 0 ? '+' : ''}${delta})`;
+  } else if(k === 'craftMastery'){
+    const copyBefore = migrateChar(JSON.parse(JSON.stringify(baseData)));
+    const before = parseInt(copyBefore.craftMastery, 10) || 0;
+    const applied = applyGmReward(baseData, rw);
+    text = `Мастерство крафта: ${before} → ${applied.data.craftMastery}`;
+  } else if(k === 'storyAbility'){
+    if(!rw.name){
+      valid = false;
+      text = 'Введите название сюжетной способности.';
+    } else {
+      const beforeCnt = Array.isArray(baseData.detailedAbilities) ? baseData.detailedAbilities.length : 0;
+      text = `Способности: ${beforeCnt} → ${beforeCnt + 1} (+ сюжетная «${rw.name}», вне лимита слотов)`;
+    }
+  }
+
+  previewEl.textContent = text;
+  if(submitBtn){
+    submitBtn.disabled = !valid || campaignsOfflineMode;
+  }
+}
+
+function renderGmRewardFields(){
+  const wrap = document.getElementById('gmRewardFieldsWrap');
+  if(!wrap) return;
+
+  document.querySelectorAll('#gmRewardKindTabs .gm-rw-kind-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.rwKind === gmRewardCtx.kind);
+  });
+
+  const k = gmRewardCtx.kind;
+
+  if(k === 'item'){
+    const libItems = (libraryState && Array.isArray(libraryState.entries))
+      ? libraryState.entries.filter(e => e && e.category === 'item')
+      : [];
+    wrap.innerHTML = `
+      <div class="field" style="margin-bottom:8px;">
+        <label>Выбрать из библиотеки шаблонов (необязательно)</label>
+        <select id="gm_rw_lib_item">
+          <option value="">— Ввести вручную —</option>
+          ${libItems.map(e => {
+            const rar = (e.data && e.data.rarity) ? ` [редк. ${e.data.rarity}]` : '';
+            return `<option value="${attr(e.id)}">${escapeHtml(e.name)}${escapeHtml(rar)}</option>`;
+          }).join('')}
+        </select>
+      </div>
+      <div class="field" style="margin-bottom:8px;">
+        <label>Название предмета</label>
+        <input type="text" id="gm_rw_item_name" value="${attr(gmRewardCtx.itemDraft.name)}" placeholder="Например, Стальной меч">
+      </div>
+      <div class="field-row">
+        <div class="field" style="flex:1.4;">
+          <label>Редкость (1–8)</label>
+          <select id="gm_rw_item_rarity">${rarityOptionsHtml(gmRewardCtx.itemDraft.rarity || 3)}</select>
+        </div>
+        <div class="field" style="flex:0.7;">
+          <label>Кол-во</label>
+          <input type="text" inputmode="numeric" id="gm_rw_item_qty" value="${attr(gmRewardCtx.itemDraft.qty || 1)}">
+        </div>
+      </div>
+    `;
+
+    const libSel = document.getElementById('gm_rw_lib_item');
+    const nameInp = document.getElementById('gm_rw_item_name');
+    const rarSel = document.getElementById('gm_rw_item_rarity');
+    const qtyInp = document.getElementById('gm_rw_item_qty');
+
+    if(libSel){
+      libSel.addEventListener('change', ()=>{
+        const entry = libItems.find(x => String(x.id) === String(libSel.value));
+        if(!entry) return;
+        const tpl = makeItemFromTemplate(entry, gmRewardCtx.itemDraft.qty || 1);
+        gmRewardCtx.itemDraft = {
+          name: tpl.name,
+          rarity: tpl.rarity || '3',
+          qty: gmRewardCtx.itemDraft.qty || 1,
+          mass: tpl.mass || '',
+          uniqueness: tpl.uniqueness || '',
+          desc: tpl.desc || '',
+          effects: tpl.effects || ''
+        };
+        if(nameInp) nameInp.value = gmRewardCtx.itemDraft.name;
+        if(rarSel) rarSel.value = gmRewardCtx.itemDraft.rarity;
+        updateGmRewardPreview();
+      });
+    }
+    if(nameInp){
+      nameInp.addEventListener('input', ()=>{
+        gmRewardCtx.itemDraft.name = nameInp.value;
+        updateGmRewardPreview();
+      });
+    }
+    if(rarSel){
+      rarSel.addEventListener('change', ()=>{
+        gmRewardCtx.itemDraft.rarity = rarSel.value;
+        updateGmRewardPreview();
+      });
+    }
+    if(qtyInp){
+      qtyInp.addEventListener('input', ()=>{
+        const q = parseInt(qtyInp.value, 10);
+        gmRewardCtx.itemDraft.qty = (isNaN(q) || q < 1) ? 1 : q;
+        updateGmRewardPreview();
+      });
+    }
+  } else if(k === 'level'){
+    wrap.innerHTML = `
+      <div class="gm-rw-step-row">
+        <button type="button" class="${gmRewardCtx.levelDelta === -1 ? 'btn-primary' : 'btn-secondary'}" id="gm_rw_lvl_minus">−1 уровень</button>
+        <button type="button" class="${gmRewardCtx.levelDelta === 1 ? 'btn-primary' : 'btn-secondary'}" id="gm_rw_lvl_plus">+1 уровень</button>
+      </div>
+      <div class="small-note" style="margin:0;">Уровень ограничивается диапазоном 1–20.</div>
+    `;
+    document.getElementById('gm_rw_lvl_minus').addEventListener('click', ()=>{
+      gmRewardCtx.levelDelta = -1;
+      renderGmRewardFields();
+    });
+    document.getElementById('gm_rw_lvl_plus').addEventListener('click', ()=>{
+      gmRewardCtx.levelDelta = 1;
+      renderGmRewardFields();
+    });
+  } else if(k === 'hp'){
+    wrap.innerHTML = `
+      <div class="field" style="margin-bottom:8px;">
+        <label>Изменение HP (положительное — лечение, отрицательное — урон)</label>
+        <input type="text" id="gm_rw_hp_delta" value="${attr(gmRewardCtx.hpDelta)}" placeholder="-10 или +15">
+      </div>
+      <div class="gm-rw-step-row">
+        <button type="button" class="btn-secondary" data-hp-preset="-10">-10</button>
+        <button type="button" class="btn-secondary" data-hp-preset="-5">-5</button>
+        <button type="button" class="btn-secondary" data-hp-preset="5">+5</button>
+        <button type="button" class="btn-secondary" data-hp-preset="10">+10</button>
+      </div>
+    `;
+    const inp = document.getElementById('gm_rw_hp_delta');
+    if(inp){
+      inp.addEventListener('input', ()=>{
+        gmRewardCtx.hpDelta = parseSignedMod(inp.value);
+        updateGmRewardPreview();
+      });
+    }
+    wrap.querySelectorAll('button[data-hp-preset]').forEach(btn => {
+      btn.addEventListener('click', ()=>{
+        gmRewardCtx.hpDelta = parseInt(btn.dataset.hpPreset, 10) || 0;
+        if(inp) inp.value = String(gmRewardCtx.hpDelta);
+        updateGmRewardPreview();
+      });
+    });
+  } else if(k === 'mana'){
+    wrap.innerHTML = `
+      <div class="field" style="margin-bottom:8px;">
+        <label>Изменение маны (+ восстановить, − списать)</label>
+        <input type="text" id="gm_rw_mana_delta" value="${attr(gmRewardCtx.manaDelta)}" placeholder="-15 или +20">
+      </div>
+      <div class="gm-rw-step-row">
+        <button type="button" class="btn-secondary" data-mana-preset="-20">-20</button>
+        <button type="button" class="btn-secondary" data-mana-preset="-10">-10</button>
+        <button type="button" class="btn-secondary" data-mana-preset="10">+10</button>
+        <button type="button" class="btn-secondary" data-mana-preset="20">+20</button>
+      </div>
+    `;
+    const inp = document.getElementById('gm_rw_mana_delta');
+    if(inp){
+      inp.addEventListener('input', ()=>{
+        gmRewardCtx.manaDelta = parseSignedMod(inp.value);
+        updateGmRewardPreview();
+      });
+    }
+    wrap.querySelectorAll('button[data-mana-preset]').forEach(btn => {
+      btn.addEventListener('click', ()=>{
+        gmRewardCtx.manaDelta = parseInt(btn.dataset.manaPreset, 10) || 0;
+        if(inp) inp.value = String(gmRewardCtx.manaDelta);
+        updateGmRewardPreview();
+      });
+    });
+  } else if(k === 'craftMastery'){
+    wrap.innerHTML = `
+      <div class="gm-rw-step-row">
+        <button type="button" class="${gmRewardCtx.masteryDelta === -1 ? 'btn-primary' : 'btn-secondary'}" id="gm_rw_cm_minus">−1 мастерство</button>
+        <button type="button" class="${gmRewardCtx.masteryDelta === 1 ? 'btn-primary' : 'btn-secondary'}" id="gm_rw_cm_plus">+1 мастерство</button>
+      </div>
+      <div class="small-note" style="margin:0;">Мастерство крафта ограничивается диапазоном 0–5.</div>
+    `;
+    document.getElementById('gm_rw_cm_minus').addEventListener('click', ()=>{
+      gmRewardCtx.masteryDelta = -1;
+      renderGmRewardFields();
+    });
+    document.getElementById('gm_rw_cm_plus').addEventListener('click', ()=>{
+      gmRewardCtx.masteryDelta = 1;
+      renderGmRewardFields();
+    });
+  } else if(k === 'storyAbility'){
+    wrap.innerHTML = `
+      <div class="field" style="margin-bottom:8px;">
+        <label>Название сюжетной способности</label>
+        <input type="text" id="gm_rw_ab_name" value="${attr(gmRewardCtx.abilityDraft.name)}" placeholder="Например, Печать Разлома">
+      </div>
+      <div class="field">
+        <label>Описание</label>
+        <textarea id="gm_rw_ab_desc" placeholder="Эффект, условия применения...">${attrText(gmRewardCtx.abilityDraft.desc)}</textarea>
+      </div>
+    `;
+    const nInp = document.getElementById('gm_rw_ab_name');
+    const dInp = document.getElementById('gm_rw_ab_desc');
+    if(nInp){
+      nInp.addEventListener('input', ()=>{
+        gmRewardCtx.abilityDraft.name = nInp.value;
+        updateGmRewardPreview();
+      });
+    }
+    if(dInp){
+      dInp.addEventListener('input', ()=>{
+        gmRewardCtx.abilityDraft.desc = dInp.value;
+      });
+    }
+  }
+
+  updateGmRewardPreview();
+}
+
+function openGmRewardModal(campaign, member){
+  if(!campaign || !member || !member.characterId){
+    showToast('Не выбран участник кампании');
+    return;
+  }
+  if(!isCurrentUserGmOf(campaign)){
+    showToast('Выдача наград доступна только мастеру этой кампании');
+    return;
+  }
+  if(String(member.campaignId || '') !== String(campaign.id)){
+    showToast('Персонаж не относится к этой кампании');
+    return;
+  }
+  if(campaignsOfflineMode){
+    showToast('Нет сети: выдача наград недоступна');
+    return;
+  }
+
+  gmRewardCtx = {
+    campaign: campaign,
+    member: member,
+    kind: 'item',
+    levelDelta: 1,
+    masteryDelta: 1,
+    hpDelta: 5,
+    manaDelta: 10,
+    itemDraft: { name: '', rarity: '3', qty: 1, mass: '', uniqueness: '', desc: '', effects: '' },
+    abilityDraft: { name: '', desc: '' }
+  };
+
+  const titleEl = document.getElementById('gmRewardTargetName');
+  const charName = (member.summary && member.summary.name) || member.displayName || 'Персонаж';
+  if(titleEl) titleEl.textContent = charName;
+
+  renderGmRewardFields();
+  document.getElementById('modalGmReward').classList.remove('hidden');
+}
+
+async function applyAndSaveGmReward(){
+  const camp = gmRewardCtx.campaign;
+  const member = gmRewardCtx.member;
+  if(!camp || !member || !member.characterId) return;
+  if(!isCurrentUserGmOf(camp) || String(member.campaignId || '') !== String(camp.id)){
+    showToast('Нет прав на выдачу награды этому участнику');
+    return;
+  }
+  if(campaignsOfflineMode){
+    showToast('Нет сети: действие недоступно');
+    return;
+  }
+
+  const reward = buildCurrentRewardPayload();
+  const submitBtn = document.getElementById('btnGmRewardSubmit');
+  if(submitBtn) submitBtn.disabled = true;
+
+  try{
+    requireCampaignSession();
+    const charUuid = member.characterId;
+
+    /* Шаг 1: Загружаем свежую строку листа с точным updated_at */
+    const getRes = await sbFetch(
+      `/rest/v1/characters?id=eq.${encodeURIComponent(charUuid)}&select=id,client_id,name,level,data,updated_at`
+    );
+    if(!getRes.ok){
+      const msg = await parseSbError(getRes, 'Не удалось загрузить свежий лист персонажа');
+      throw new Error(msg);
+    }
+    const freshRows = await getRes.json();
+    const freshRow = Array.isArray(freshRows) && freshRows[0] ? freshRows[0] : null;
+    if(!freshRow || !freshRow.updated_at){
+      throw new Error('Лист персонажа не найден в облаке');
+    }
+
+    /* Шаг 2: Вычисляем newData чистой функцией applyGmReward */
+    const applied = applyGmReward(freshRow.data || {}, reward);
+    const newData = applied.data;
+    const summary = applied.summary || 'Изменение листа мастером';
+
+    /* Шаг 3: Оптимистичный PATCH с проверкой точного updated_at */
+    const patchRes = await sbFetch(
+      `/rest/v1/characters?id=eq.${encodeURIComponent(charUuid)}&updated_at=eq.${encodeURIComponent(freshRow.updated_at)}`,
+      {
+        method: 'PATCH',
+        headers: { 'Prefer': 'return=representation' },
+        body: JSON.stringify({ data: newData })
+      }
+    );
+    if(!patchRes.ok){
+      const msg = await parseSbError(patchRes, 'Не удалось сохранить награду в лист игрока');
+      throw new Error(msg);
+    }
+    const patchedRows = await patchRes.json();
+    if(!Array.isArray(patchedRows) || patchedRows.length === 0){
+      showToast('Лист игрока изменился. Обновите данные и повторите');
+      return;
+    }
+
+    /* Шаг 4: Только при успехе записываем событие в ленту */
+    const evType = eventTypeForRewardKind(reward.kind);
+    const charName = freshRow.name || (member.summary && member.summary.name) || 'Персонаж';
+    const details = {
+      character_name: charName,
+      reward_kind: reward.kind
+    };
+    if(reward.kind === 'storyAbility' && reward.desc){
+      details.text = reward.desc;
+    }
+
+    try{
+      await postCampaignEvent(camp.id, evType, summary, details, charUuid);
+      showToast(`Готово: ${summary}`);
+    }catch(evErr){
+      /* Шаг 5: Лист обновлён, событие не записалось — предупреждаем, не откатываем */
+      showToast('Награда выдана, но лента событий не обновилась');
+    }
+
+    document.getElementById('modalGmReward').classList.add('hidden');
+    await reloadActiveCampaignData({ silent: true });
+  }catch(err){
+    showToast((err && err.message) || 'Не удалось выдать награду');
+  }finally{
+    if(submitBtn) submitBtn.disabled = false;
+  }
+}
+
+(function initGmRewardModalUI(){
+  const modal = document.getElementById('modalGmReward');
+  const btnClose = document.getElementById('btnCloseGmReward');
+  const btnCancel = document.getElementById('btnGmRewardCancel');
+  const btnSubmit = document.getElementById('btnGmRewardSubmit');
+
+  if(btnClose && modal) btnClose.addEventListener('click', ()=> modal.classList.add('hidden'));
+  if(btnCancel && modal) btnCancel.addEventListener('click', ()=> modal.classList.add('hidden'));
+  if(btnSubmit) btnSubmit.addEventListener('click', applyAndSaveGmReward);
+
+  document.querySelectorAll('#gmRewardKindTabs .gm-rw-kind-btn').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const next = btn.dataset.rwKind;
+      if(!next || next === gmRewardCtx.kind) return;
+      gmRewardCtx.kind = next;
+      renderGmRewardFields();
+    });
   });
 })();
 
